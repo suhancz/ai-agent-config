@@ -213,6 +213,8 @@ jobs:
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch || 'main' }}
           ENABLE_GITHUB_ACTIONS_GROUP_TITLE: true
           ENABLE_GITHUB_ACTIONS_STEP_SUMMARY: true
+          CREATE_LOG_FILE: true
+          SAVE_SUPER_LINTER_OUTPUT: true
           SAVE_SUPER_LINTER_SUMMARY: true
           MULTI_STATUS: false
           ENABLE_GITHUB_PULL_REQUEST_SUMMARY_COMMENT: false
@@ -231,6 +233,50 @@ jobs:
           VALIDATE_PYTHON_RUFF: true
           VALIDATE_YAML: true
           YAML_CONFIG_FILE: .yaml-lint.yml
+      - name: Mask and collect the Super-Linter log
+        if: ${{ always() }}
+        shell: bash
+        # Only the masked log is uploaded; if masking fails, nothing of the raw log is published.
+        # set +e keeps the step going, so a collection problem never hides the lint result.
+        run: |
+          set +e
+          set -u
+          sudo chown -R "$(id -u):$(id -g)" . 2>/dev/null
+          mkdir -p "$RUNNER_TEMP/lint-result"
+          result="$RUNNER_TEMP/lint-result"
+          : > "$result/raw.log"
+          for file in super-linter.log super-linter-summary.md; do
+            if [[ -f "$file" ]]; then
+              printf '\n=== %s ===\n' "$file" >> "$result/raw.log"
+              cat "$file" >> "$result/raw.log"
+            fi
+          done
+          if [[ -d super-linter-output ]]; then
+            while IFS= read -r -d '' file; do
+              printf '\n=== %s ===\n' "$file" >> "$result/raw.log"
+              cat "$file" >> "$result/raw.log"
+            done < <(find super-linter-output -type f -print0 | sort -z)
+          fi
+          esc="$(printf '\033')"
+          sed -E "s/${esc}\[[0-9;]*[A-Za-z]//g" "$result/raw.log" > "$result/plain.log"
+          if ! bash helpers/mask-log.sh < "$result/plain.log" > "$result/masked.log"; then
+            echo 'masking failed, log withheld' > "$result/masked.log"
+          fi
+          {
+            echo '=== Excerpt: findings ==='
+            grep -n -i -e error -e fail -e violation -e warn "$result/masked.log" | head -n 300
+            echo
+            echo '=== Full log (masked) ==='
+            cat "$result/masked.log"
+          } > "$result/lint.log"
+          exit 0
+      - name: Upload the masked lint log
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: lint-log
+          path: ${{ runner.temp }}/lint-result/lint.log
+          if-no-files-found: warn
 
   tests:
     name: Run regression tests after successful Super-Linter
@@ -251,7 +297,9 @@ jobs:
       - name: Test explicit executable intent and fail-closed validation
         shell: bash
         run: |
-          python3 - <<'PY'
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/test-result"
+          python3 - <<'PY' 2>&1 | tee -a "$RUNNER_TEMP/test-result/tests.log"
           import os
           from pathlib import Path
           import subprocess
@@ -306,4 +354,89 @@ jobs:
               subprocess.run(["python3", "-c", code], cwd=root, env=dict(os.environ, REPAIR_SCRIPT_MODES="0"), check=True)
           PY
       - name: Run the full regression suite
-        run: python3 -m unittest discover -s helpers -p 'test_*.py'
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/test-result"
+          python3 -m unittest discover -s helpers -p 'test_*.py' -v 2>&1 | tee -a "$RUNNER_TEMP/test-result/tests.log"
+      - name: Mask and collect the regression test log
+        if: ${{ always() }}
+        shell: bash
+        # Only the masked log is uploaded; if masking fails, nothing of the raw log is published
+        run: |
+          set +e
+          result="$RUNNER_TEMP/test-result"
+          mkdir -p "$result"
+          touch "$result/tests.log"
+          if ! bash helpers/mask-log.sh < "$result/tests.log" > "$result/masked.log"; then
+            echo 'masking failed, log withheld' > "$result/masked.log"
+          fi
+          {
+            echo '=== Excerpt: failures and recap ==='
+            grep -n -e FAIL -e ERROR -e Error -e Traceback -e 'Ran ' -e OK "$result/masked.log" | tail -n 120
+            echo
+            echo '=== Full log (masked) ==='
+            cat "$result/masked.log"
+          } > "$result/test.log"
+          exit 0
+      - name: Upload the masked test log
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-log
+          path: ${{ runner.temp }}/test-result/test.log
+          if-no-files-found: warn
+
+  report:
+    name: Publish the masked logs on the ci-results branch
+    needs: [check-permissions, lint, tests]
+    # Pull requests from forks only get a read-only token
+    if: ${{ always() && needs.lint.result != 'skipped' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download the masked logs
+        uses: actions/download-artifact@v4
+        with:
+          pattern: '*-log'
+          merge-multiple: true
+          path: result
+      - name: Push the masked logs to the ci-results branch
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LINT_RESULT: ${{ needs.lint.result }}
+          TEST_RESULT: ${{ needs.tests.result }}
+          COMMIT_SHA: ${{ needs.check-permissions.outputs.sha }}
+          BRANCH_NAME: ${{ github.head_ref || github.ref_name }}
+          EVENT_NAME: ${{ github.event_name }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -eu
+          git init -q publish
+          cd publish
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git checkout -q -b ci-results
+          for file in ../result/*.log; do
+            [ -f "$file" ] || continue
+            name="$(basename "$file")"
+            {
+              echo "result of the lint job: ${LINT_RESULT}"
+              echo "result of the regression tests: ${TEST_RESULT}"
+              echo "tested commit: ${COMMIT_SHA}"
+              echo "branch: ${BRANCH_NAME}"
+              echo "event: ${EVENT_NAME}"
+              echo "run: ${RUN_URL}"
+              echo
+              cat "$file"
+            } > "$name"
+            git add "$name"
+          done
+          if git diff --cached --quiet; then
+            echo 'No logs to publish.'
+            exit 0
+          fi
+          git commit -q -m "CI results of ${COMMIT_SHA}"
+          git push --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-results
