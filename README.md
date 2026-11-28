@@ -13,11 +13,11 @@ No credentials, private addresses, account identities, endpoints, user info, run
 | [AGENTS.md](AGENTS.md) | Load list, instruction-loading rules, and pointers to the instructions directory |
 | [Global preferences](instructions/global-preferences.instructions.md) | Shared preferences entry point |
 | [All-agent contract](instructions/all-agents.instructions.md) | Entry file with the required behavior: reporting, quota, budget checks, work-status marks, lint-compliant writing, fetch first, instruction placement, Git, CI wait, trusted suggestions, and the links to its section files |
-| [CI and trusted suggestions](instructions/all-agents-ci-and-suggestions.instructions.md) | Section of the all-agent contract: waiting for CI runs, suggestions from trusted sources |
+| [CI and trusted suggestions](instructions/all-agents-ci-and-suggestions.instructions.md) | Section of the all-agent contract: waiting for CI runs, masked CI log branch, generic pipelines in non-work repositories, Markdown link check, suggestions from trusted sources |
 | [Budget and work status](instructions/all-agents-budget-and-status.instructions.md) | Section of the all-agent contract: budget checks, unfinished-work handoff, work-status marks, README link to the status index |
 | [Lint-compliant writing](instructions/all-agents-lint-writing.instructions.md) | Section of the all-agent contract: writing to the linters in advance |
 | [Fetch and placement](instructions/all-agents-fetch-and-placement.instructions.md) | Section of the all-agent contract: fetching origin first, where instructions live |
-| [Scripts and quota](instructions/all-agents-scripts-and-quota.instructions.md) | Section of the all-agent contract: executable intent, generic quota and forecast interface |
+| [Scripts and quota](instructions/all-agents-scripts-and-quota.instructions.md) | Section of the all-agent contract: executable intent through shebangs, generic quota and forecast interface |
 | [Environment and assumptions](instructions/all-agents-environment-and-assumptions.instructions.md) | Section of the all-agent contract: environment settings and private configuration, untestable environments |
 | [Operating policies](instructions/operating-policies.instructions.md) | Preference application, timestamps, mail routing, memory and sensitive data, managed files, Git changes, small files and split status files |
 | [Shared memory](memory/MEMORY.md) | Durable non-private preferences and backup-loader policy |
@@ -25,7 +25,6 @@ No credentials, private addresses, account identities, endpoints, user info, run
 | [Reporting](REPORTING.md) | Completion reports, mail config, quota handling |
 | [Mail routing](MAIL-ROUTING.md) | Identity resolution and connector-first routing |
 | [Git safety](GIT-CONFIG-SAFETY.md) | Latest-config comparison and executable script requirements |
-| [Executable intent](.github/executable-files.txt) | Tracked entry points allowed to have executable Git modes |
 
 Read root instructions, shared memory, applicable policies, and the agent's entry instructions at each task boundary. Private local backups override repository preferences as documented in shared memory, subject to current explicit instructions and platform permissions.
 
@@ -64,15 +63,15 @@ Product names below identify the relevant adapter; product-specific paths and co
 python3.12 -m unittest discover -s helpers -p 'test_*.py'
 ```
 
-The CI flow is permission-first. A read-only job checks the submitted commit against .github/executable-files.txt and reports whether its modes are correct. Invalid manifests fail closed.
+The CI flow is permission-first. A read-only job checks the modes of the tracked regular files of the submitted commit: a file that starts with a shebang must have Git mode 100755, and an executable file without a shebang fails the run.
 
 Permission checks and repairs use a lightweight python:3.12-alpine image with only Git. Each job builds its own image. Super-Linter is not pulled by these jobs.
 
-If permissions are wrong, CI automatically repairs only the manifest-defined modes, commits and pushes the mode-only changes, and dispatches a new workflow run. The repair job needs contents: write and actions: write; branch protections can still block writes and must be reported.
+If permissions are wrong, CI automatically repairs only the modes of files that start with a shebang, commits and pushes the mode-only changes, and dispatches a new workflow run. The repair job needs contents: write and actions: write; branch protections can still block writes and must be reported.
 
 If permissions are correct, the lint job runs only Super-Linter. Repository-owned validator configs remain supported. Super-Linter covers Bash, GitHub Actions, JavaScript, Markdown, Python Ruff, and YAML.
 
-Only exact tracked regular entry points in .github/executable-files.txt get mode 100755; all other regular files get 100644. Shebangs and extensions alone don't establish intent. Listed entry points need a shebang. Symlink and submodule modes are preserved. All agents must maintain the manifest and stage intended Git modes when changing entry points.
+Every file that might be executed individually has a shebang and Git mode 100755; CI sets the mode when the shebang exists and never strips an executable bit. Files that cannot run on their own, such as imported libraries, sourced shell helpers, documentation, and configuration, have neither. Symlink and submodule modes are preserved. All agents must add the shebang and stage the intended Git mode when adding such a file.
 
 Fork PRs remain read-only. Correct fork modes permit Super-Linter and tests; incorrect modes fail with a contributor-action message. No pull_request_target or privileged fork-code execution. Same-repository branches are the write-enabled repair boundary.
 
