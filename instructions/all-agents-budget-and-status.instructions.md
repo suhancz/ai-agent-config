@@ -22,6 +22,7 @@ Part of the all-agent contract in [all-agents.instructions.md](all-agents.instru
 - Update the status file immediately. Whatever is already done is marked done in the same step, and whatever starts waiting for CI or becomes uncertain is marked in progress in the same step. Do not batch status updates for later and do not leave the file behind the real state at the end of a task.
 - A commit that changes the work also carries the update of the status file. Do not push the status update as a separate commit afterwards. When a CI result arrives later, update the file in the next commit, or in a status-only commit when no other change is due.
 - Never record an item as done to make a report look complete. Report in-progress items separately from done items, together with what is missing.
+- Link the status index from the README: whenever a WIP/TODO status index exists in a repository, its README links to it. Add the link in the commit that creates the index and remove it in the commit that deletes the index, so the README never holds a broken link. A repository without a README does not need one created for this.
 - A repository or the user may add more states or narrower rules in its own instructions only with the user's explicit approval; the three states here stay valid.
 - Keep sensitive data out of the file, as the sensitive-data rules require.
 - This applies to work in every repository and project, including those whose own instructions do not mention it.
