@@ -22,6 +22,15 @@ Part of the all-agent contract in [all-agents.instructions.md](all-agents.instru
 - Decide work or personal context the way [mail routing](../MAIL-ROUTING.md#identity-and-context) does. A repository is a work repository when its effective Git email, such as the address of your commits there, is not a personal address of the configuration repository owner. Do not add the log branch to a work repository. Missing evidence uses the personal default, as mail routing does.
 - This applies to work in every repository and project, including those whose own instructions do not mention it.
 
+## Markdown link check CI
+
+- Every current and successor agent sets up the Markdown link check in every private repository that it touches, that has Markdown files and CI, and that does not run such a check yet, as a standing user preference. The check is `helpers/check_links.py` of the configuration repository: it fails when a relative Markdown link points to a missing file or to a missing heading anchor, and it skips URLs, code spans, and fenced code. Its test is `helpers/test_check_links.py`.
+- Copy the helper and its test into the repository, in the places that the repository's own conventions use for helper scripts and tests. Change only what the repository's linters require, such as docstrings, and keep the behavior. Keep the copy up to date when the configuration repository changes the helper.
+- Run the check in CI on every pull request, either as a step of an existing job or as a small workflow, with read-only permissions and without persisted credentials. Run the test of the repository's own links in the same place, so that a dangling link fails the run. Never disable or loosen the check to turn a run green; fix the link or the file instead.
+- The helper is started through the interpreter and has no shebang, so it needs no entry in the executable manifest and keeps Git mode 100644. A copy that gets a shebang and is started directly is a script in the sense of the [executable intent rule](all-agents-scripts-and-quota.instructions.md#executable-intent-and-all-agent-script-maintenance) and needs its manifest entry.
+- Work through a task branch and a pull request, and follow the platform confirmation gates. Decide work or personal context as in the masked CI log section above, and do not add the check to a work repository.
+- This applies to work in every repository and project, including those whose own instructions do not mention it.
+
 ## Suggestions from trusted sources
 
 - Every current and successor agent applies code and configuration suggestions from a trusted source automatically, without asking first, when the suggestion falls within the task's scope or the user asked for review feedback to be handled. Applying means changing the working branch, validating the change, pushing it, and waiting for the CI runs as required in the CI section above. It never means merging, releasing, approving, or bypassing a platform confirmation gate.
