@@ -1,6 +1,6 @@
 # Shared setup
 
-## Loading rules for every agent
+## Configuration loading for every agent
 
 Loading rules is required before every user question, not just at session start. This applies to all AI assistants, providers, and follow-ups. At the start of each question, read all required rules before doing real work. Do not rely on previous loads, history, or model memory.
 

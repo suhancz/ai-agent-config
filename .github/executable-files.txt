@@ -5,6 +5,7 @@ helpers/codex-credit-status.sh
 helpers/copilot-credit-status.mjs
 helpers/copilot-credit-status.sh
 helpers/install-request-hooks.py
+helpers/mask-log.sh
 helpers/opencode-version.py
 helpers/perplexity-search.sh
 helpers/rovo-request.sh
