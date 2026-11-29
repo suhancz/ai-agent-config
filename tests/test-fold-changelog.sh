@@ -11,6 +11,8 @@ ok()  { pass=$((pass+1)); echo "ok   - $1"; }
 bad() { fail=$((fail+1)); echo "FAIL - $1"; }
 check() { local good="$1" msg="$2"; shift 2; if "$@"; then ok "$good"; else bad "$msg"; fi; }
 count() { grep -c -- "$1" CHANGELOG.md || true; }
+clean_end() { [ -n "$(tail -c1 CHANGELOG.md)" ] && return 1; [ -n "$(tail -n1 CHANGELOG.md)" ]; }
+no_double_blank() { ! awk 'prev == "" && $0 == "" && NR > 1 { found = 1 } { prev = $0 } END { exit !found }' CHANGELOG.md; }
 
 mkdir changelog.d
 printf '## Summary (ELI5)\nTODO-FILL\n' > changelog.d/TEMPLATE.md
@@ -20,10 +22,12 @@ git add -A; git commit -qm init
 bash "$script" >/dev/null
 check "title first when the changelog did not exist" "title missing" test "$(head -n1 CHANGELOG.md)" = "# Changelog"
 check "unreleased section created" "unreleased section missing" grep -qx '## Unreleased' CHANGELOG.md
-check "headings demoted" "headings not demoted" grep -qxF '### Summary (ELI5)' CHANGELOG.md
+check "fragment gets its own heading" "fragment heading missing" grep -qx '### a' CHANGELOG.md
+check "fragment headings demoted twice" "headings not demoted" grep -qxF '#### Summary (ELI5)' CHANGELOG.md
 check "fragment removed" "fragment still present" test ! -e changelog.d/20261101-a.md
 check "template kept" "template removed" test -e changelog.d/TEMPLATE.md
 check "template not folded" "template leaked" test "$(count TODO-FILL)" = 0
+check "file ends with one newline" "bad end of file" clean_end
 
 git add -A; git commit -qm one
 printf '## Summary (ELI5)\nSecond thing.\n' > changelog.d/20261102-b.md
@@ -31,6 +35,8 @@ git add -A; git commit -qm two
 bash "$script" >/dev/null
 check "second fragment joins the same section" "unreleased duplicated" test "$(count '^## Unreleased$')" = 1
 check "both fragments present" "a fragment is missing" test "$(count 'First thing\.\|Second thing\.')" = 2
+check "equal headings sit under different fragment headings" "equal headings are siblings" test "$(count '^#### Summary (ELI5)$')" = 2
+check "no double blank lines" "double blank line" no_double_blank
 
 before="$(sha256sum CHANGELOG.md)"
 git add -A; git commit -qm three
@@ -49,6 +55,8 @@ bash "$script" >/dev/null
 a="$(grep -nx '## Unreleased' CHANGELOG.md | head -n1 | cut -d: -f1)"; b="$(grep -n '^## 1.0.0 - ' CHANGELOG.md | head -n1 | cut -d: -f1)"
 check "new unreleased section above the last version" "section order wrong ($a vs $b)" test "$a" -lt "$b"
 check "exactly one title" "title duplicated" test "$(count '^# Changelog$')" = 1
+check "no double blank lines after a second section" "double blank line" no_double_blank
+check "file still ends with one newline" "bad end of file" clean_end
 
 git add -A; git commit -qm five
 printf '## Summary (ELI5)\nFourth thing.\n' > changelog.d/20261104-d.md
