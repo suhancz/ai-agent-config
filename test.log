@@ -1,0 +1,57 @@
+result of the lint job: success
+result of the regression tests: success
+tested commit: 71728ab518edec88982a92bca3bad5234b899334
+branch: feature/ci-log-history
+event: workflow_dispatch
+run: https://github.com/suhancz/ai-agent-config/actions/runs/46288716440
+
+=== Excerpt: failures and recap ===
+43:Ran 33 tests in 0.778s
+45:OK
+
+=== Full log (masked) ===
+test_forecast_warning_is_saved_in_local_report (test_agent_usage.AgentUsageTests.test_forecast_warning_is_saved_in_local_report) ... ok
+test_malformed_usage_log_is_reported (test_agent_usage.AgentUsageTests.test_malformed_usage_log_is_reported) ... ok
+test_parse_codex_limits (test_agent_usage.AgentUsageTests.test_parse_codex_limits) ... ok
+test_parse_copilot_metrics (test_agent_usage.AgentUsageTests.test_parse_copilot_metrics) ... ok
+test_quota_replenishment_starts_a_new_trend (test_agent_usage.AgentUsageTests.test_quota_replenishment_starts_a_new_trend) ... ok
+test_usage_log_is_private_and_round_trips (test_agent_usage.AgentUsageTests.test_usage_log_is_private_and_round_trips) ... ok
+test_warns_when_linear_usage_reaches_zero_before_midnight (test_agent_usage.AgentUsageTests.test_warns_when_linear_usage_reaches_zero_before_midnight) ... ok
+test_code_and_urls_are_ignored (test_check_links.CheckLinksTest.test_code_and_urls_are_ignored)
+Code spans, code fences and web links are not checked. ... ok
+test_missing_file_and_anchor_fail (test_check_links.CheckLinksTest.test_missing_file_and_anchor_fail)
+A missing file and a missing heading are both reported. ... ok
+test_repository_links_resolve (test_check_links.CheckLinksTest.test_repository_links_resolve)
+Every relative link of this repository resolves. ... ok
+test_symlink_resolves_from_real_directory (test_check_links.CheckLinksTest.test_symlink_resolves_from_real_directory)
+A link in a symlinked file resolves from the real directory. ... ok
+test_valid_links_pass (test_check_links.CheckLinksTest.test_valid_links_pass)
+Links to existing files and headings pass. ... ok
+test_double_cr_and_bare_lf_rejected (test_completion_report.ReportTests.test_double_cr_and_bare_lf_rejected) ... ok
+test_empty_body_rejected (test_completion_report.ReportTests.test_empty_body_rejected) ... ok
+test_generic_250_is_not_claimed_as_queued (test_completion_report.ReportTests.test_generic_250_is_not_claimed_as_queued) ... ok
+test_long_unicode_body_and_links_survive_wrapping (test_completion_report.ReportTests.test_long_unicode_body_and_links_survive_wrapping) ... ok
+test_missing_address_file_falls_back_to_ssmtp_sender_mapping (test_completion_report.ReportTests.test_missing_address_file_falls_back_to_ssmtp_sender_mapping) ... ok
+test_missing_address_file_uses_ssmtp_root_mailbox (test_completion_report.ReportTests.test_missing_address_file_uses_ssmtp_root_mailbox) ... ok
+test_sendmail_transports_validated_message_and_confirms_queue (test_completion_report.ReportTests.test_sendmail_transports_validated_message_and_confirms_queue) ... ok
+test_cli_environment_and_private_roundtrip (test_generic_agent_usage.GenericQuotaTests.test_cli_environment_and_private_roundtrip) ... ok
+test_forecast_is_agent_isolated (test_generic_agent_usage.GenericQuotaTests.test_forecast_is_agent_isolated) ... ok
+test_generic_metric_and_legacy_parser (test_generic_agent_usage.GenericQuotaTests.test_generic_metric_and_legacy_parser) ... ok
+test_rejects_invalid_identity_and_builtin_replacement (test_generic_agent_usage.GenericQuotaTests.test_rejects_invalid_identity_and_builtin_replacement) ... ok
+test_unavailable_does_not_invent_metrics (test_generic_agent_usage.GenericQuotaTests.test_unavailable_does_not_invent_metrics) ... ok
+test_plain_text_is_kept (test_mask_log.MaskLogTest.test_plain_text_is_kept) ... ok
+test_secrets_are_masked (test_mask_log.MaskLogTest.test_secrets_are_masked) ... ok
+test_rejected_versions (test_opencode.OpenCodeVersionTests.test_rejected_versions)
+Reject unknown, development, prerelease, and ambiguous output. ... ok
+test_stable_versions (test_opencode.OpenCodeVersionTests.test_stable_versions)
+Recognize supported stable major versions and build metadata. ... ok
+test_files_of_other_runs_survive (test_publish_ci_log.PublishCiLogTest.test_files_of_other_runs_survive) ... ok
+test_first_run_creates_the_branch (test_publish_ci_log.PublishCiLogTest.test_first_run_creates_the_branch) ... ok
+test_history_is_kept_and_nothing_is_forced (test_publish_ci_log.PublishCiLogTest.test_history_is_kept_and_nothing_is_forced) ... ok
+test_missing_arguments_fail (test_publish_ci_log.PublishCiLogTest.test_missing_arguments_fail) ... ok
+test_unchanged_files_make_no_commit (test_publish_ci_log.PublishCiLogTest.test_unchanged_files_make_no_commit) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 0.778s
+
+OK
