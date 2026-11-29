@@ -243,9 +243,49 @@ jobs:
           if ! bash helpers/mask-log.sh < "$result/plain.log" > "$result/masked.log"; then
             echo 'masking failed, log withheld' > "$result/masked.log"
           fi
+          python3 - <<'PY' > "$result/failed.raw" 2>&1
+          import json
+          import pathlib
+
+          root = pathlib.Path("super-linter-output")
+
+
+          def records(text):
+              try:
+                  data = json.loads(text)
+              except ValueError:
+                  data = []
+                  for line in text.splitlines():
+                      line = line.strip()
+                      if line.startswith("{"):
+                          try:
+                              data.append(json.loads(line))
+                          except ValueError:
+                              pass
+              if isinstance(data, dict):
+                  data = [data]
+              return [item for item in data if isinstance(item, dict)]
+
+
+          for path in sorted(root.rglob("super-linter-worker-results-*.json")):
+              for item in records(path.read_text(errors="replace")):
+                  if str(item.get("Exitval", 0)) != "0":
+                      print("=== FAILED " + str(item.get("Command")) + " exit " + str(item.get("Exitval")))
+                      print(item.get("Stdout") or "")
+                      print(item.get("Stderr") or "")
+          PY
+          if ! bash helpers/mask-log.sh < "$result/failed.raw" | sed -E "s/${esc}\[[0-9;]*[A-Za-z]//g" > "$result/failed.log"; then
+            echo 'masking failed, output withheld' > "$result/failed.log"
+          fi
           {
-            echo '=== Excerpt: findings ==='
-            grep -n -i -e error -e fail -e violation -e warn "$result/masked.log" | head -n 300
+            echo '=== Excerpt: failed linters and their output ==='
+            head -n 600 "$result/failed.log"
+            echo
+            echo '=== Excerpt: Super-Linter result lines ==='
+            grep -n -i -e 'super-linter summary' -e 'linted successfully' -e 'failed checks:' "$result/masked.log" | head -n 60
+            echo
+            echo '=== Excerpt: other findings, warnings last ==='
+            grep -n -i -e error -e fail -e violation -e warn "$result/masked.log" | head -n 100
             echo
             echo '=== Full log (masked) ==='
             cat "$result/masked.log"
