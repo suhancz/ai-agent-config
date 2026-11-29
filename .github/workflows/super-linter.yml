@@ -274,7 +274,8 @@ jobs:
                       print(item.get("Stdout") or "")
                       print(item.get("Stderr") or "")
           PY
-          if ! bash helpers/mask-log.sh < "$result/failed.raw" | sed -E "s/${esc}\[[0-9;]*[A-Za-z]//g" > "$result/failed.log"; then
+          sed -E "s/${esc}\[[0-9;]*[A-Za-z]//g" "$result/failed.raw" > "$result/failed.plain"
+          if ! bash helpers/mask-log.sh < "$result/failed.plain" > "$result/failed.log"; then
             echo 'masking failed, output withheld' > "$result/failed.log"
           fi
           {
