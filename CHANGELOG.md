@@ -11,54 +11,60 @@ This is the first published release of the shared AI-agent configuration. It cov
 - CI and logs: Super-Linter runs with the latest tag. Masked logs are published on the ci-results branch with history kept, failed linters shown first and one log file per release. A link checker, a deduplicated shared memory and a helper sync script are included.
 - Releases: date versions (YYYY.MM.DD.N), a workflow that publishes a release when VERSION changes, a test runner, changelog notes with a check that requires them, and a fix for the tag check that stopped the first release attempt.
 
-### Details of the last pull requests
+### ci-log-history
 
-### Summary (ELI5)
+#### Summary (ELI5)
 
 The robot that saves cleaned-up CI logs on the ci-results branch used to throw the old branch away and start again on every run, so only the newest log survived. Now it adds each log on top of what is already there, like adding a page to a notebook, so every older log stays readable. The rules for all repositories now say the same.
 
-### What changed
+#### What changed
 
 - New helper `helpers/publish-ci-log.sh` adds log files to the log branch as a normal commit, never rewrites history, and retries when another run pushed first. It has a regression test.
 - The CI instructions no longer say that a newer run may overwrite the branch. They require the helper, forbid force-pushing the log branch, and name release logs `releases/<version>.log`.
 - The Super-Linter workflow publishes its logs through the helper.
 
-### What you need to do
+#### What you need to do
 
 Nothing
 
-### Summary (ELI5)
+### fix-release-tag-check
+
+#### Summary (ELI5)
 
 The release robot tried to check whether a release label already existed. When it did not exist, GitHub answered in a way the robot did not expect, so the robot stopped before publishing. Now it understands that answer and carries on. The version number moves to 2026.11.29.2 so that merging this starts the release by itself. The robot also writes down what it did and leaves a cleaned-up copy, with secrets removed, on the ci-results branch, so a failed release can be read without digging through Actions. Each release gets its own file there, so an old release log is never replaced by a newer one.
 
-### What changed
+#### What changed
 
 - The release workflow now treats a missing tag as "not there yet" for both 404 and 422 answers from GitHub.
 - `VERSION` is now 2026.11.29.2. Version 2026.11.29.1 was never published, so that number stays unused.
 - The release workflow publishes its masked log as `releases/<version>.log` on the `ci-results` branch, using the same masking helper as the lint and test logs. It adds the file through `helpers/publish-ci-log.sh`, as a normal commit on top of the branch history.
 
-### What you need to do
+#### What you need to do
 
 Nothing
 
-### Summary (ELI5)
+### log-every-automated-action
+
+#### Summary (ELI5)
 
 Every robot job in your repositories must now leave a cleaned-up log on the ci-results branch, so you can read what it did without opening Actions. The shared log helpers also travel with the helper sync, so other repositories get the same tools. Work repositories stay out of this.
 
-### What changed
+#### What changed
 
 - Agent instructions: new section file `all-agents-ci-logging.instructions.md` with the rule "Log every automated action", linked from the CI file and from the index in `all-agents.instructions.md`. It includes the rule that every future shared helper joins the helper sync.
 - `scripts/sync-helpers.sh`: now also syncs `helpers/mask-log.sh` and `helpers/publish-ci-log.sh` and sets their executable mode.
 
-### What you need to do
+#### What you need to do
 
 Nothing
 
-### Summary (ELI5)
+### shared-helpers-and-tests
+
+#### Summary (ELI5)
 
 Every change to this repository now has to come with a short, plain-language note that explains what changed. If a pull request has no note, an automatic check turns red. This change also adds scripts that fix missing 'run me' permissions, copy the newest helpers into other repositories, tests that check all of these scripts, and a way to publish dated releases.
 
-### What changed
+#### What changed
 
 - Added a note template (changelog.d/TEMPLATE.md) that every change note starts from.
 - Added a changelog check script and its workflow, which fails a pull request that has no filled-in note.
@@ -70,6 +76,6 @@ Every change to this repository now has to come with a short, plain-language not
 - Added VERSION (2026.11.29.1) and RELEASING.md, which explains the release steps.
 - Added a shared rule for all agents: use date versions YYYY.MM.DD.N unless the user or the repository says otherwise.
 
-### What you need to do
+#### What you need to do
 
 Mark the changelog-check, exec-permissions and tests checks as required in branch protection.

@@ -2,6 +2,8 @@
 set -euo pipefail
 
 # Folds every changelog fragment into CHANGELOG.md and removes the fragment.
+# Each fragment becomes "### <name>" with its own headings one level lower, so equal
+# headings of different fragments are not siblings (markdownlint MD024 siblings_only).
 # A fragment whose text is already in CHANGELOG.md is only removed, never added twice.
 # Usage: fold-changelog.sh [version]
 #   no version: the notes go into the "## Unreleased" section
@@ -10,9 +12,11 @@ set -euo pipefail
 ver="${1:-}"
 title="# Changelog"
 
+shifted() { sed 's/^## /#### /' "$1"; }
+
 already_in_changelog() {
   [ -f CHANGELOG.md ] || return 1
-  FRAGMENT="$(sed 's/^## /### /' "$1")" \
+  FRAGMENT="$(shifted "$1")" \
     awk 'BEGIN { RS = "\001" } index($0, ENVIRON["FRAGMENT"]) { found = 1 } END { exit !found }' CHANGELOG.md
 }
 
@@ -38,7 +42,8 @@ tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
 block="$tmp/block"; out="$tmp/out"
 : > "$block"
 for f in "${new[@]}"; do
-  sed 's/^## /### /' "$f" >> "$block"; echo >> "$block"
+  name="$(basename "$f" .md | sed 's/^[0-9]*-//')"
+  { echo "### $name"; echo; shifted "$f"; echo; } >> "$block"
 done
 
 if [ -n "$ver" ]; then heading="## $ver - $(date +%F)"; else heading="## Unreleased"; fi
@@ -71,7 +76,8 @@ else
   ' "$tmp/base" > "$out"
 fi
 
-mv -f "$out" CHANGELOG.md
+sed -e :a -e '/^\n*$/{$d;N;ba' -e '}' "$out" > "$tmp/final"
+mv -f "$tmp/final" CHANGELOG.md
 all=("${new[@]}" "${known[@]}")
 [ "${#all[@]}" -eq 0 ] || git rm -q -- "${all[@]}"
 echo "Folded ${#new[@]} fragment(s), removed ${#known[@]} already present, under: $heading"
