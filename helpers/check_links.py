@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """Check that relative Markdown links and heading anchors resolve."""
 
 import os

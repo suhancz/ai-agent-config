@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """Regression checks: python3.12 -m unittest discover -s helpers -p test_completion_report.py"""
 
 import importlib.util

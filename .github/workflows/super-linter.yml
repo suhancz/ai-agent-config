@@ -17,60 +17,41 @@ env:
   PERMISSION_IMAGE: ai-agent-permissions:local
   SCRIPT_MODE_CODE: |
     import os
-    from pathlib import PurePosixPath
     import subprocess
     import sys
 
     repair = os.environ.get("REPAIR_SCRIPT_MODES") == "1"
     raw = subprocess.check_output(["git", "ls-files", "--stage", "-z"])
-    entries = {}
+    changes = []
+    missing = []
     for entry in raw.split(b"\0"):
         if not entry:
             continue
         metadata, raw_path = entry.split(b"\t", 1)
-        mode, oid, stage = metadata.split()
+        mode, _, stage = metadata.split()
         if stage != b"0":
             raise SystemExit("Unmerged index; refusing permission changes")
-        entries[os.fsdecode(raw_path)] = (mode, oid)
-    manifest = ".github/executable-files.txt"
-    if manifest not in entries or entries[manifest][0] not in (b"100644", b"100755"):
-        raise SystemExit("Executable manifest must be a tracked regular file")
-    text = subprocess.check_output(["git", "show", ":" + manifest]).decode("utf-8")
-    allowed = set()
-    for line in text.splitlines():
-        if not line.strip() or line.lstrip().startswith("#"):
-            continue
-        path = PurePosixPath(line)
-        if line != line.strip() or path.is_absolute() or path.as_posix() != line or ".." in path.parts or any(char in line for char in "*?[]\\"):
-            raise SystemExit("Manifest requires exact repository-relative paths")
-        if line in allowed:
-            raise SystemExit("Duplicate executable manifest entry")
-        allowed.add(line)
-    if not allowed:
-        raise SystemExit("Executable manifest must not be empty")
-    for path in allowed:
-        if path not in entries or entries[path][0] not in (b"100644", b"100755"):
-            raise SystemExit("Manifest entry must be a tracked regular file: " + path)
-        blob = subprocess.check_output(["git", "cat-file", "blob", entries[path][1].decode()])
-        if not blob.startswith(b"#!"):
-            raise SystemExit("Executable entry point needs a shebang: " + path)
-    changes = []
-    for path, (mode, _) in entries.items():
         if mode not in (b"100644", b"100755"):
             continue
-        wanted = b"100755" if path in allowed else b"100644"
-        if mode != wanted:
-            if os.path.islink(path) or not os.path.isfile(path):
-                raise SystemExit("Working tree file is not regular: " + path)
-            changes.append((path, wanted))
-    for path, wanted in changes:
+        path = os.fsdecode(raw_path)
+        if os.path.islink(path) or not os.path.isfile(path):
+            raise SystemExit("Working tree file is not regular: " + path)
+        with open(path, "rb") as stream:
+            shebang = stream.read(2) == b"#!"
+        if shebang and mode != b"100755":
+            changes.append(path)
+        elif mode == b"100755" and not shebang:
+            missing.append(path)
+    for path in changes:
         if repair:
-            bits = os.stat(path).st_mode & ~0o111
-            os.chmod(path, bits | (0o111 if wanted == b"100755" else 0))
-            flag = "--chmod=+x" if wanted == b"100755" else "--chmod=-x"
-            subprocess.run(["git", "update-index", flag, "--", path], check=True)
-        print(("Fixed " if repair else "Expected ") + wanted.decode() + ": " + repr(path))
-    print(f"Executable manifest audit: {len(changes)} " + ("fixed" if repair else "incorrect"))
+            os.chmod(path, os.stat(path).st_mode | 0o111)
+            subprocess.run(["git", "update-index", "--chmod=+x", "--", path], check=True)
+        print(("Fixed " if repair else "Expected 100755: ") + repr(path))
+    for path in missing:
+        print("Executable without shebang: " + repr(path))
+    print(f"Shebang mode audit: {len(changes)} " + ("fixed" if repair else "incorrect") + f", {len(missing)} without shebang")
+    if missing:
+        sys.exit(1)
     report = os.environ.get("MODE_CHECK_OUTPUT")
     if report:
         with open(report, "a", encoding="utf-8") as stream:
@@ -104,7 +85,7 @@ jobs:
           printf 'FROM python:3.12-alpine\nRUN apk add --no-cache git\n' > "$context/Dockerfile"
           docker build --pull --tag "$PERMISSION_IMAGE" "$context"
           docker image inspect --format 'Permission helper image: {{.Id}} ({{.Size}} bytes)' "$PERMISSION_IMAGE"
-      - name: Check manifest modes in the lightweight read-only container
+      - name: Check the modes of files with a shebang in the lightweight read-only container
         id: check
         shell: bash
         run: |
@@ -143,7 +124,7 @@ jobs:
           printf 'FROM python:3.12-alpine\nRUN apk add --no-cache git\n' > "$context/Dockerfile"
           docker build --pull --tag "$PERMISSION_IMAGE" "$context"
           docker image inspect --format 'Permission helper image: {{.Id}} ({{.Size}} bytes)' "$PERMISSION_IMAGE"
-      - name: Repair only manifest-defined modes and commit to the branch
+      - name: Repair the modes of files with a shebang and commit to the branch
         shell: bash
         env:
           TARGET_BRANCH: ${{ github.head_ref || github.ref_name }}
@@ -180,7 +161,7 @@ jobs:
           fi
           git -c user.name='github-actions[bot]' \
             -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-            commit -m 'Apply reviewed executable-file manifest modes'
+            commit -m 'Apply the executable mode of files with a shebang'
           git push origin "HEAD:refs/heads/$TARGET_BRANCH"
           docker run --rm --network none --user "$(id -u):$(id -g)" \
             --volume "$PWD:/workspace:ro" --workdir /workspace \
@@ -294,7 +275,7 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - name: Test explicit executable intent and fail-closed validation
+      - name: Test the shebang mode check
         shell: bash
         run: |
           set -o pipefail
@@ -308,50 +289,49 @@ jobs:
           code = os.environ["SCRIPT_MODE_CODE"]
           with tempfile.TemporaryDirectory() as directory:
               root = Path(directory)
+
               def git(*args):
                   return subprocess.check_output(["git", *args], cwd=root)
+
+              def run(repair, **extra):
+                  env = dict(os.environ, REPAIR_SCRIPT_MODES=repair, **extra)
+                  return subprocess.run(["python3", "-c", code], cwd=root, env=env, capture_output=True)
+
+              def modes():
+                  return {line.split(b"\t", 1)[1].decode(): line.split()[0] for line in git("ls-files", "--stage").splitlines()}
+
               git("init", "-q")
               examples = {
                   "run.sh": "#!/bin/sh\nexit 0\n",
                   "run.py": "#!/usr/bin/env python3\npass\n",
-                  "run.mjs": "#!/usr/bin/env node\n",
-                  "unlisted.sh": "#!/bin/sh\nexit 0\n",
-                  "test_module.py": "import unittest\n",
+                  "run.ps1": "#!/usr/bin/env pwsh\n",
                   "library.py": "VALUE = 1\n",
                   "config.mjs": "export default [];\n",
                   "sourced.sh": "value=1\n",
               }
               for name, text in examples.items():
                   (root / name).write_text(text)
-                  (root / name).chmod(0o755 if name in ("unlisted.sh", "test_module.py") else 0o644)
+                  (root / name).chmod(0o644)
               (root / "linked-script").symlink_to("run.sh")
-              (root / ".github").mkdir()
-              manifest = root / ".github/executable-files.txt"
-              good = "run.sh\nrun.py\nrun.mjs\n"
-              manifest.write_text(good)
               git("add", ".")
-              content = git("diff", "--cached", "--numstat")
-              env = dict(os.environ, REPAIR_SCRIPT_MODES="1")
-              subprocess.run(["python3", "-c", code], cwd=root, env=env, check=True)
-              modes = {line.split(b"\t", 1)[1].decode(): line.split()[0] for line in git("ls-files", "--stage").splitlines()}
-              for name in ("run.sh", "run.py", "run.mjs"):
-                  assert modes[name] == b"100755"
-              for name in ("unlisted.sh", "test_module.py", "library.py", "config.mjs", "sourced.sh"):
-                  assert modes[name] == b"100644"
-              assert modes["linked-script"] == b"120000"
-              assert git("diff", "--cached", "--numstat") == content
-              result = subprocess.check_output(["python3", "-c", code], cwd=root, env=env)
-              assert b"0 fixed" in result
-              for invalid in ("run.sh\nrun.sh\n", "missing.sh\n", "linked-script\n", "library.py\n", "../run.sh\n", "*.sh\n", ""):
-                  manifest.write_text(invalid)
-                  git("add", ".github/executable-files.txt")
-                  before = git("ls-files", "--stage")
-                  failed = subprocess.run(["python3", "-c", code], cwd=root, env=env, capture_output=True)
-                  assert failed.returncode != 0
-                  assert git("ls-files", "--stage") == before
-              manifest.write_text(good)
-              git("add", ".github/executable-files.txt")
-              subprocess.run(["python3", "-c", code], cwd=root, env=dict(os.environ, REPAIR_SCRIPT_MODES="0"), check=True)
+              checked = run("0", MODE_CHECK_OUTPUT=str(root / "out.txt"))
+              assert checked.returncode == 0
+              assert "correct=false" in (root / "out.txt").read_text()
+              assert run("0").returncode == 1
+              assert run("1").returncode == 0
+              found = modes()
+              for name in ("run.sh", "run.py", "run.ps1"):
+                  assert found[name] == b"100755"
+              for name in ("library.py", "config.mjs", "sourced.sh"):
+                  assert found[name] == b"100644"
+              assert found["linked-script"] == b"120000"
+              assert run("0").returncode == 0
+              (root / "library.py").chmod(0o755)
+              git("add", "library.py")
+              failed = run("0")
+              assert failed.returncode == 1
+              assert b"without shebang" in failed.stdout
+              assert modes()["library.py"] == b"100755"
           PY
       - name: Run the full regression suite
         shell: bash
