@@ -24,6 +24,7 @@ Part of the all-agent contract in [all-agents.instructions.md](all-agents.instru
 - Set up the same publishing in every non-work repository that has CI and no such branch, as a standing user preference. Upload only masked output, withhold the whole log when masking fails, give only the publishing job a write token, and skip pull requests from forks. Work through a task branch and a pull request, and follow the platform confirmation gates.
 - Copy the masking script and the publishing helper into each such repository. They keep their shebang and get Git mode 100755, as the [executable intent rule](all-agents-scripts-and-quota.instructions.md#executable-intent-and-all-agent-script-maintenance) requires, and CI sets the mode when the shebang exists. Keep each script and its mode in the same commit.
 - Decide work or personal context the way [mail routing](../MAIL-ROUTING.md#identity-and-context) does. A repository is a work repository when its effective Git email, such as the address of your commits there, is not a personal address of the configuration repository owner. Do not add the log branch to a work repository. Missing evidence uses the personal default, as mail routing does.
+- Every automated action of a non-work repository is logged on this branch, not only lint and tests: follow [log every automated action](all-agents-ci-logging.instructions.md#log-every-automated-action).
 - This applies to work in every repository and project, including those whose own instructions do not mention it.
 
 ## Generic pipelines in non-work repositories

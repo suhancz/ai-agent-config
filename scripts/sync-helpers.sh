@@ -3,11 +3,15 @@ set -euo pipefail
 
 main() {
   local repo="suhancz/ai-agent-config"
+  # Keep this list explicit: add every new shared repository helper in the
+  # same change that introduces it. Do not distribute agent-local helpers.
   local files=(
     scripts/check-changelog.sh
     scripts/compile-changelog.sh
     scripts/fix-exec-perms.sh
     scripts/sync-helpers.sh
+    helpers/mask-log.sh
+    helpers/publish-ci-log.sh
     changelog.d/TEMPLATE.md
     .github/workflows/changelog-check.yml
     .github/workflows/exec-permissions.yml
@@ -23,12 +27,12 @@ main() {
   for f in "${files[@]}"; do
     mkdir -p "$(dirname "$f")"
     cp -- "$tmp/$f" "$f.new"
-    case "$f" in scripts/*.sh) chmod +x "$f.new";; esac
+    case "$f" in scripts/*.sh|helpers/*.sh) chmod +x "$f.new";; esac
     mv -f -- "$f.new" "$f"
-    case "$f" in scripts/*.sh) git update-index --add --chmod=+x -- "$f";; esac
+    case "$f" in scripts/*.sh|helpers/*.sh) git update-index --add --chmod=+x -- "$f";; esac
   done
 
-  git status --short -- scripts changelog.d .github/workflows
+  git status --short -- scripts helpers changelog.d .github/workflows
   exit 0
 }
 
