@@ -36,76 +36,158 @@ jobs:
     outputs:
       release_url: ${{ steps.publish.outputs.release_url }}
     steps:
+      - name: Check out the released commit for the log masking helper
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
       - name: Validate version and publish release
         id: publish
         uses: actions/github-script@v7
         env:
           RELEASE_VERSION: ${{ inputs.version }}
+          RESULT_DIR: ${{ runner.temp }}/release-result
         with:
           script: |
-            const repo = {owner: context.repo.owner, repo: context.repo.repo};
-            const read = async (path) => {
-              try {
-                const {data} = await github.rest.repos.getContent({
-                  ...repo, path, ref: context.sha
-                });
-                if (Array.isArray(data) || data.type !== 'file' || data.encoding !== 'base64') {
-                  return null;
-                }
-                return Buffer.from(data.content, 'base64').toString('utf8');
-              } catch (error) {
-                if (error.status === 404) return null;
-                throw error;
-              }
+            const fs = require('fs');
+            const lines = [];
+            const log = (message) => {
+              lines.push(message);
+              core.info(message);
             };
-            let tag = (process.env.RELEASE_VERSION || '').trim();
-            if (!tag) {
-              const text = await read('VERSION');
-              if (text === null) throw new Error('VERSION must be a readable file');
-              tag = text.trim();
-            }
-            const pattern = /^\d{4}\.(0[1-9]|1[0-2])\.(0[1-9]|[12]\d|3[01])\.[1-9]\d*(?:-(rc\.\d+))?$/;
-            const match = tag.match(pattern);
-            if (!match) throw new Error(`Invalid release version: ${tag}`);
+            const repo = {owner: context.repo.owner, repo: context.repo.repo};
             try {
-              const {data} = await github.rest.repos.getReleaseByTag({...repo, tag});
-              core.info(`Release ${tag} already exists; leaving it unchanged.`);
+              const read = async (path) => {
+                try {
+                  const {data} = await github.rest.repos.getContent({
+                    ...repo, path, ref: context.sha
+                  });
+                  if (Array.isArray(data) || data.type !== 'file' || data.encoding !== 'base64') {
+                    return null;
+                  }
+                  return Buffer.from(data.content, 'base64').toString('utf8');
+                } catch (error) {
+                  if (error.status === 404) return null;
+                  throw error;
+                }
+              };
+              let tag = (process.env.RELEASE_VERSION || '').trim();
+              if (!tag) {
+                const text = await read('VERSION');
+                if (text === null) throw new Error('VERSION must be a readable file');
+                tag = text.trim();
+              }
+              log(`Release version: ${tag}`);
+              const pattern = /^\d{4}\.(0[1-9]|1[0-2])\.(0[1-9]|[12]\d|3[01])\.[1-9]\d*(?:-(rc\.\d+))?$/;
+              const match = tag.match(pattern);
+              if (!match) throw new Error(`Invalid release version: ${tag}`);
+              try {
+                const {data} = await github.rest.repos.getReleaseByTag({...repo, tag});
+                log(`Release ${tag} already exists; leaving it unchanged.`);
+                core.setOutput('release_url', data.html_url);
+                return;
+              } catch (error) {
+                if (error.status !== 404) throw error;
+              }
+              try {
+                const {data} = await github.rest.repos.getCommit({...repo, ref: `refs/tags/${tag}`});
+                if (data.sha !== context.sha) {
+                  throw new Error(`Tag ${tag} already points to ${data.sha}, not ${context.sha}`);
+                }
+              } catch (error) {
+                // GitHub answers 422 (not 404) when the ref does not exist
+                if (![404, 422].includes(error.status)) throw error;
+              }
+              let body = '';
+              const changelog = await read('CHANGELOG.md');
+              if (changelog !== null) {
+                const changelogLines = changelog.split('\n');
+                const start = changelogLines.findIndex((l) => l.startsWith(`## ${tag} - `));
+                if (start >= 0) {
+                  let end = changelogLines.findIndex((l, i) => i > start && l.startsWith('## '));
+                  if (end < 0) end = changelogLines.length;
+                  body = changelogLines.slice(start + 1, end).join('\n').trim();
+                }
+              }
+              if (body.includes('TODO-FILL')) {
+                throw new Error(`Changelog section for ${tag} still contains TODO-FILL`);
+              }
+              log(body ? 'Using the changelog section as release notes.' : 'No changelog section; using generated release notes.');
+              const {data} = await github.rest.repos.createRelease({
+                ...repo,
+                tag_name: tag,
+                target_commitish: context.sha,
+                name: tag,
+                ...(body ? {body} : {generate_release_notes: true}),
+                draft: false,
+                prerelease: Boolean(match[3])
+              });
               core.setOutput('release_url', data.html_url);
-              return;
+              log(`Published ${data.html_url} at ${context.sha}`);
             } catch (error) {
-              if (error.status !== 404) throw error;
+              log(`FAILED status=${error.status ?? 'none'} name=${error.name} message=${error.message}`);
+              throw error;
+            } finally {
+              fs.mkdirSync(process.env.RESULT_DIR, {recursive: true});
+              fs.writeFileSync(`${process.env.RESULT_DIR}/release.raw`, `${lines.join('\n')}\n`);
             }
-            try {
-              const {data} = await github.rest.repos.getCommit({...repo, ref: `refs/tags/${tag}`});
-              if (data.sha !== context.sha) {
-                throw new Error(`Tag ${tag} already points to ${data.sha}, not ${context.sha}`);
-              }
-            } catch (error) {
-              // GitHub answers 422 (not 404) when the ref does not exist
-              if (![404, 422].includes(error.status)) throw error;
-            }
-            let body = '';
-            const changelog = await read('CHANGELOG.md');
-            if (changelog !== null) {
-              const lines = changelog.split('\n');
-              const start = lines.findIndex((l) => l.startsWith(`## ${tag} - `));
-              if (start >= 0) {
-                let end = lines.findIndex((l, i) => i > start && l.startsWith('## '));
-                if (end < 0) end = lines.length;
-                body = lines.slice(start + 1, end).join('\n').trim();
-              }
-            }
-            if (body.includes('TODO-FILL')) {
-              throw new Error(`Changelog section for ${tag} still contains TODO-FILL`);
-            }
-            const {data} = await github.rest.repos.createRelease({
-              ...repo,
-              tag_name: tag,
-              target_commitish: context.sha,
-              name: tag,
-              ...(body ? {body} : {generate_release_notes: true}),
-              draft: false,
-              prerelease: Boolean(match[3])
-            });
-            core.setOutput('release_url', data.html_url);
-            core.info(`Published ${data.html_url} at ${context.sha}`);
+      - name: Mask the release log
+        if: ${{ always() }}
+        shell: bash
+        env:
+          RESULT_DIR: ${{ runner.temp }}/release-result
+        # Only the masked log is published; if masking fails, nothing of the raw log is published.
+        run: |
+          set +e
+          mkdir -p "$RESULT_DIR"
+          touch "$RESULT_DIR/release.raw"
+          esc="$(printf '\033')"
+          sed -E "s/${esc}\[[0-9;]*[A-Za-z]//g" "$RESULT_DIR/release.raw" > "$RESULT_DIR/release.plain"
+          if ! bash helpers/mask-log.sh < "$RESULT_DIR/release.plain" > "$RESULT_DIR/release.log"; then
+            echo 'masking failed, log withheld' > "$RESULT_DIR/release.log"
+          fi
+          exit 0
+      - name: Publish the masked release log on the ci-results branch
+        if: ${{ always() }}
+        continue-on-error: true
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RESULT_DIR: ${{ runner.temp }}/release-result
+          JOB_RESULT: ${{ job.status }}
+          COMMIT_SHA: ${{ github.sha }}
+          EVENT_NAME: ${{ github.event_name }}
+          REPOSITORY: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -eu
+          remote="https://x-access-token:${GITHUB_TOKEN}@github.com/${REPOSITORY}.git"
+          git init -q publish
+          cd publish
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          for _ in 1 2 3; do
+            if git fetch -q --depth=1 "$remote" ci-results; then
+              git checkout -q -B ci-results FETCH_HEAD
+            else
+              git checkout -q -B ci-results
+            fi
+            {
+              echo "result of the release job: ${JOB_RESULT}"
+              echo "commit: ${COMMIT_SHA}"
+              echo "event: ${EVENT_NAME}"
+              echo "run: ${RUN_URL}"
+              echo
+              cat "$RESULT_DIR/release.log"
+            } > release.log
+            git add release.log
+            if git diff --cached --quiet; then
+              echo 'No log changes to publish.'
+              exit 0
+            fi
+            git commit -q -m "Release log of ${COMMIT_SHA}"
+            if git push -q "$remote" ci-results; then
+              exit 0
+            fi
+          done
+          exit 1
