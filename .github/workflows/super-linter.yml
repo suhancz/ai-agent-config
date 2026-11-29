@@ -417,13 +417,18 @@ jobs:
     permissions:
       contents: write
     steps:
+      - name: Check out the tested commit for the publishing helper
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.check-permissions.outputs.sha }}
+          persist-credentials: false
       - name: Download the masked logs
         uses: actions/download-artifact@v4
         with:
           pattern: '*-log'
           merge-multiple: true
           path: result
-      - name: Push the masked logs to the ci-results branch
+      - name: Add the masked logs to the ci-results branch history
         shell: bash
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -435,12 +440,8 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -eu
-          git init -q publish
-          cd publish
-          git config user.name github-actions[bot]
-          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git checkout -q -b ci-results
-          for file in ../result/*.log; do
+          mkdir publish-files
+          for file in result/*.log; do
             [ -f "$file" ] || continue
             name="$(basename "$file")"
             {
@@ -452,12 +453,6 @@ jobs:
               echo "run: ${RUN_URL}"
               echo
               cat "$file"
-            } > "$name"
-            git add "$name"
+            } > "publish-files/$name"
           done
-          if git diff --cached --quiet; then
-            echo 'No logs to publish.'
-            exit 0
-          fi
-          git commit -q -m "CI results of ${COMMIT_SHA}"
-          git push --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-results
+          bash helpers/publish-ci-log.sh publish-files "CI results of ${COMMIT_SHA}"
