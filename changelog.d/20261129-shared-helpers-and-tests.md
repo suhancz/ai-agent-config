@@ -16,4 +16,4 @@ Every change to this repository now has to come with a short, plain-language not
 
 ## What you need to do
 
-Set the executable bit on the scripts in scripts/ and tests/, then mark the changelog-check, exec-permissions and tests checks as required in branch protection.
+Mark the changelog-check, exec-permissions and tests checks as required in branch protection.
