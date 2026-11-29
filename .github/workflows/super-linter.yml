@@ -282,10 +282,10 @@ jobs:
             head -n 600 "$result/failed.log"
             echo
             echo '=== Excerpt: Super-Linter result lines ==='
-            grep -n -i -e 'super-linter summary' -e 'linted successfully' -e 'failed checks:' "$result/masked.log" | head -n 60
+            grep -n -i -e 'super-linter summary' -e 'linted successfully' -e 'failed checks:' "$result/masked.log" | grep -v '^[0-9]*:{' | head -n 60
             echo
             echo '=== Excerpt: other findings, warnings last ==='
-            grep -n -i -e error -e fail -e violation -e warn "$result/masked.log" | head -n 100
+            grep -n -i -e error -e fail -e violation -e warn "$result/masked.log" | grep -v '^[0-9]*:{' | head -n 100
             echo
             echo '=== Full log (masked) ==='
             cat "$result/masked.log"
