@@ -26,6 +26,12 @@ if [ -z "$added" ] && [ -n "$deleted" ] && [ -n "$changed_cl" ]; then
   exit 0
 fi
 
+changed_all="$(git diff --name-only "$mb"...HEAD)"
+if [ "$changed_all" = "VERSION" ]; then
+  echo "Version-only commit: exempt"
+  exit 0
+fi
+
 [ -n "$added" ] || { echo "::error::No changelog fragment added/changed vs $base"; exit 1; }
 
 fail=0

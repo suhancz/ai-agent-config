@@ -8,3 +8,12 @@ Default for every repository. It does not apply when the user instructs otherwis
 - Never reject an older date or a skipped counter. Patch releases of earlier lines are allowed.
 - An existing scheme wins. If the repository already has releases, tags, a version file or a documented policy that uses another scheme, keep it. Migrate only when the user asks.
 - An explicit user instruction overrides this file within its stated scope.
+
+## Changelog fragments
+
+- Every change adds a note file in `changelog.d/`, started from `changelog.d/TEMPLATE.md`. Never edit `CHANGELOG.md` by hand for a normal change, and never delete note files by hand.
+- In a repository that uses this toolset, the Fold changelog workflow moves the notes into the `## Unreleased` section of `CHANGELOG.md` on every merge to the default branch and deletes the note files. When `VERSION` changes, it turns that section into the version section, commits, and the release runs on that commit.
+- A release is a pull request that changes only `VERSION`.
+- A repository with this toolset that lacks `scripts/fold-changelog.sh` or `.github/workflows/fold-changelog.yml` gets both from this repository, with the `ref` input of `.github/workflows/release.yml`, in the next task that touches it or in a catch-up pull request per repository. Reloading these instructions does not change a repository.
+- When the workflow fails, read `workflows/fold-changelog.log` on `ci-results`, fix the cause, and never skip or loosen the check to turn a run green.
+- This applies to work in every repository that uses this toolset, including those whose own instructions do not mention it.

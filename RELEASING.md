@@ -12,22 +12,33 @@ Older dates and skipped numbers are allowed, so earlier lines can get patch rele
 
 ## The normal way
 
-1. Run `scripts/compile-changelog.sh <version>`. Use the version without a leading `v`. It writes the release section into `CHANGELOG.md` and removes the compiled fragments.
-2. Put the new version in `VERSION`, one line.
-3. Commit both changes in the pull request you want to release.
-4. Wait for the required checks, then merge into the default branch.
-5. Open Actions, find Publish release, and check it succeeded.
+1. Every pull request adds a note file in `changelog.d/`, started from `changelog.d/TEMPLATE.md`. The changelog-check workflow requires it.
+2. When the pull request is merged, the Fold changelog workflow moves the note into the `## Unreleased` section of `CHANGELOG.md`, deletes the note file and commits the result. Nobody does this by hand.
+3. To release, open a pull request that changes only `VERSION`, one line. The changelog check lets a pull request that changes only `VERSION` pass.
+4. When it is merged, the Fold changelog workflow turns `## Unreleased` into `## <version> - <date>`, commits, and then calls Publish release on that commit.
+5. Open Actions and check that Fold changelog and Publish release succeeded.
 6. Open Releases and check the new version and its notes.
 
-A merge that does not change `VERSION` publishes nothing.
+A merge that changes neither `changelog.d/` nor `VERSION` publishes nothing and folds nothing.
 
-## What the workflow does
+## What the workflows do
 
-- Reads `VERSION` from the merged commit and checks its format.
+Fold changelog:
+
+- Runs on every push to the default branch that changes `changelog.d/` or `VERSION`.
+- Folds the notes with `scripts/fold-changelog.sh`. A note whose text is already in `CHANGELOG.md` is only deleted, never added twice.
+- For a test release (`-rc.N`) the notes stay in `## Unreleased`.
+- Publishes its masked log as `workflows/fold-changelog.log` on `ci-results`.
+
+Publish release:
+
+- Reads `VERSION` from the commit it releases and checks its format.
 - Uses the matching `## <version> - <date>` section of `CHANGELOG.md` as the notes. If the section is missing, GitHub writes the notes.
 - Stops if the notes still contain `TODO-FILL`.
 - Leaves an existing release unchanged.
 - Stops if the tag already points to different code.
+
+`scripts/compile-changelog.sh` still works for a manual compile into a version section, but the normal way does not need it.
 
 ## Publish by hand
 
@@ -38,9 +49,9 @@ A merge that does not change `VERSION` publishes nothing.
 
 ## If it does not work
 
-- Read the error in the failed run.
+- Read the error in the failed run, or `workflows/fold-changelog.log` and `releases/<version>.log` on `ci-results`.
 - Check that `VERSION` has one line in the format above.
-- Check that Actions may write repository contents.
+- Check that Actions may write repository contents and push to the default branch.
 - Check whether the release or tag already exists.
 
-The workflow does not wait for other checks. Make them required before merging.
+The workflows do not wait for other checks. Make them required before merging.
