@@ -81,7 +81,8 @@ jobs:
                 throw new Error(`Tag ${tag} already points to ${data.sha}, not ${context.sha}`);
               }
             } catch (error) {
-              if (error.status !== 404) throw error;
+              // GitHub answers 422 (not 404) when the ref does not exist
+              if (![404, 422].includes(error.status)) throw error;
             }
             let body = '';
             const changelog = await read('CHANGELOG.md');
