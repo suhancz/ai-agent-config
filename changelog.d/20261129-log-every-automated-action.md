@@ -4,7 +4,7 @@ Every robot job in your repositories must now leave a cleaned-up log on the ci-r
 
 ## What changed
 
-- Agent instructions: new section "Log every automated action" in the CI and suggestions contract, including the rule that every future shared helper joins the helper sync.
+- Agent instructions: new section file `all-agents-ci-logging.instructions.md` with the rule "Log every automated action", linked from the CI file and from the index in `all-agents.instructions.md`. It includes the rule that every future shared helper joins the helper sync.
 - `scripts/sync-helpers.sh`: now also syncs `helpers/mask-log.sh` and `helpers/publish-ci-log.sh` and sets their executable mode.
 
 ## What you need to do
