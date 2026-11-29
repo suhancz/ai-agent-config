@@ -1,12 +1,12 @@
 result of the lint job: success
 result of the regression tests: success
-tested commit: ebaef64dc64cd9c9db38ef503197d249b6146689
+tested commit: 8ca782bc46ef6f0fd28b702214df3138d04592d1
 branch: feat/fold-changelog-on-merge
-event: pull_request
-run: https://github.com/suhancz/ai-agent-config/actions/runs/46300281426
+event: push
+run: https://github.com/suhancz/ai-agent-config/actions/runs/46302769481
 
 === Excerpt: failures and recap ===
-43:Ran 33 tests in 0.679s
+43:Ran 33 tests in 0.544s
 45:OK
 
 === Full log (masked) ===
@@ -52,6 +52,6 @@ test_missing_arguments_fail (test_publish_ci_log.PublishCiLogTest.test_missing_a
 test_unchanged_files_make_no_commit (test_publish_ci_log.PublishCiLogTest.test_unchanged_files_make_no_commit) ... ok
 
 ----------------------------------------------------------------------
-Ran 33 tests in 0.679s
+Ran 33 tests in 0.544s
 
 OK
