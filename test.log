@@ -1,12 +1,12 @@
 result of the lint job: success
 result of the regression tests: success
-tested commit: 047fca781d90aba26bec297c36ca1f6778745122
+tested commit: 31ee5ead45018c2c18b91e8d4cf653873334bd1e
 branch: fix/release-tag-check
-event: pull_request
-run: https://github.com/suhancz/ai-agent-config/actions/runs/46290735633
+event: push
+run: https://github.com/suhancz/ai-agent-config/actions/runs/46292318075
 
 === Excerpt: failures and recap ===
-43:Ran 33 tests in 0.635s
+43:Ran 33 tests in 0.529s
 45:OK
 
 === Full log (masked) ===
@@ -52,6 +52,6 @@ test_missing_arguments_fail (test_publish_ci_log.PublishCiLogTest.test_missing_a
 test_unchanged_files_make_no_commit (test_publish_ci_log.PublishCiLogTest.test_unchanged_files_make_no_commit) ... ok
 
 ----------------------------------------------------------------------
-Ran 33 tests in 0.635s
+Ran 33 tests in 0.529s
 
 OK
