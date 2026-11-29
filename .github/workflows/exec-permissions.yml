@@ -1,0 +1,33 @@
+name: exec-permissions
+
+on:
+  pull_request:
+    branches: [main, master]
+
+permissions:
+  contents: write
+
+jobs:
+  exec-permissions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.ref }}
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+
+      - name: Check only (fork PRs)
+        if: github.event.pull_request.head.repo.full_name != github.repository
+        run: bash scripts/fix-exec-perms.sh check
+
+      - name: Fix and push (same-repo PRs)
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        run: |
+          bash scripts/fix-exec-perms.sh fix
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "ci: set executable bit on files with a shebang"
+            git push
+          fi
