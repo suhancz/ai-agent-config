@@ -40,47 +40,7 @@ jobs:
           RESULT_DIR: ${{ runner.temp }}/fold-result
         run: |
           mkdir -p "$RESULT_DIR"
-          set +e
-          {
-            set -eu
-            version="$(git show "${PUSHED_SHA}:VERSION" 2>/dev/null | tr -d '[:space:]' || true)"
-            changed=false
-            if git diff --name-only "$BEFORE" "$PUSHED_SHA" -- VERSION 2>/dev/null | grep -qx VERSION; then
-              changed=true
-            fi
-            release=false
-            if [ "$changed" = true ] && [ -n "$version" ]; then
-              release=true
-            fi
-            echo "VERSION changed in this push: ${changed} (${version:-none})"
-            if [ "$release" = true ] && [[ "$version" != *-rc.* ]]; then
-              bash scripts/fold-changelog.sh "$version"
-            else
-              bash scripts/fold-changelog.sh
-            fi
-            git add -A CHANGELOG.md changelog.d
-            if git diff --cached --quiet; then
-              echo "Nothing to commit"
-            else
-              git config user.name "github-actions[bot]"
-              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-              if [ "$release" = true ]; then
-                git commit -q -m "Fold the changelog for ${version}"
-              else
-                git commit -q -m "Fold changelog fragments into CHANGELOG.md"
-              fi
-              git push "https://x-access-token:${GITHUB_TOKEN}@github.com/${REPO}.git" "HEAD:refs/heads/${BRANCH}"
-              echo "Pushed $(git rev-parse HEAD)"
-            fi
-            {
-              echo "release=${release}"
-              echo "version=${version}"
-              echo "sha=$(git rev-parse HEAD)"
-            } >> "$GITHUB_OUTPUT"
-          } > >(tee "$RESULT_DIR/fold.raw") 2>&1
-          status=$?
-          wait
-          exit "$status"
+          bash scripts/fold-and-push.sh 2>&1 | tee "$RESULT_DIR/fold.raw"
       - name: Mask the fold log
         if: ${{ always() }}
         shell: bash
