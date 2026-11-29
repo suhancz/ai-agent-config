@@ -10,11 +10,13 @@ files=(
   scripts/compile-changelog.sh
   scripts/fix-exec-perms.sh
   scripts/sync-helpers.sh
+  helpers/mask-log.sh
+  helpers/publish-ci-log.sh
   changelog.d/TEMPLATE.md
   .github/workflows/changelog-check.yml
   .github/workflows/exec-permissions.yml
 )
-scripts=(scripts/check-changelog.sh scripts/compile-changelog.sh scripts/fix-exec-perms.sh scripts/sync-helpers.sh)
+scripts=(scripts/check-changelog.sh scripts/compile-changelog.sh scripts/fix-exec-perms.sh scripts/sync-helpers.sh helpers/mask-log.sh helpers/publish-ci-log.sh)
 
 pass=0; fail=0
 ok()  { pass=$((pass+1)); echo "ok   - $1"; }
@@ -57,7 +59,7 @@ make_local() {
 }
 
 run_sync() { (cd "$1" && PATH="$bin:$PATH" UPSTREAM="$2" bash scripts/sync-helpers.sh); }
-sums() { (cd "$1" && find scripts changelog.d .github -type f 2>/dev/null | sort | xargs sha256sum); }
+sums() { (cd "$1" && find scripts helpers changelog.d .github -type f 2>/dev/null | sort | xargs sha256sum); }
 
 up="$tmp/upstream"; make_upstream "$up"
 
