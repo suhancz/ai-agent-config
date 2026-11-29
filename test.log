@@ -1,12 +1,12 @@
 result of the lint job: success
 result of the regression tests: success
-tested commit: 948bf25fca7f735e7a309f63030d887d1d49241a
-branch: docs/shared-workflow-logging
-event: pull_request
-run: https://github.com/suhancz/ai-agent-config/actions/runs/46296226897
+tested commit: 08e744c15ea05d5709743f794efa935116ff5101
+branch: main
+event: push
+run: https://github.com/suhancz/ai-agent-config/actions/runs/46296747898
 
 === Excerpt: failures and recap ===
-43:Ran 33 tests in 0.857s
+43:Ran 33 tests in 0.801s
 45:OK
 
 === Full log (masked) ===
@@ -52,6 +52,6 @@ test_missing_arguments_fail (test_publish_ci_log.PublishCiLogTest.test_missing_a
 test_unchanged_files_make_no_commit (test_publish_ci_log.PublishCiLogTest.test_unchanged_files_make_no_commit) ... ok
 
 ----------------------------------------------------------------------
-Ran 33 tests in 0.857s
+Ran 33 tests in 0.801s
 
 OK
