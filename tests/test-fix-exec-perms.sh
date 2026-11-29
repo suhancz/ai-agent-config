@@ -17,7 +17,7 @@ expect() {
 }
 mode_of() { git ls-files -s -- "$1" | cut -d' ' -f1; }
 expect_mode() {
-  [ "$(mode_of "$1")" = "$2" ] && ok "$3" || bad "$3 (got $(mode_of "$1"), wanted $2)"
+  if [ "$(mode_of "$1")" = "$2" ]; then ok "$3"; else bad "$3 (got $(mode_of "$1"), wanted $2)"; fi
 }
 set_x()   { git rm -q --cached -- "$1"; git add --chmod=+x -- "$1"; }
 unset_x() { git update-index --chmod=-x -- "$1"; }
@@ -52,9 +52,9 @@ else
   ok "only the target is reported, not symlinks"
 fi
 for f in "sub/nested.sh" "sub/deeper/very/deep.sh" "dir with space/spaced script.sh"; do
-  echo "$out" | grep -qF -- "$f" && ok "reported: $f" || bad "not reported: $f"
+  if echo "$out" | grep -qF -- "$f"; then ok "reported: $f"; else bad "not reported: $f"; fi
 done
-echo "$out" | grep -qF "sub/no-shebang.sh" && bad "sub/no-shebang.sh must not be reported" || ok "sub/no-shebang.sh not reported"
+if echo "$out" | grep -qF "sub/no-shebang.sh"; then bad "sub/no-shebang.sh must not be reported"; else ok "sub/no-shebang.sh not reported"; fi
 
 for f in "with-shebang.sh" "sub/nested.sh"; do set_x "$f"; done
 expect "check still fails while deeper files lack the bit" 1 bash "$script" check
@@ -74,8 +74,11 @@ expect_mode already-exec.sh    100755 "already-executable shebang file unchanged
 expect_mode link-to-shebang.sh 120000 "symlink to shebang file stays a symlink"
 expect_mode link-to-plain.sh   120000 "symlink to plain file stays a symlink"
 expect_mode dangling.sh        120000 "dangling symlink stays a symlink"
-[ -L link-to-shebang.sh ] && [ "$(readlink link-to-shebang.sh)" = "with-shebang.sh" ] \
-  && ok "symlink target unchanged on disk" || bad "symlink changed on disk"
+if [ -L link-to-shebang.sh ] && [ "$(readlink link-to-shebang.sh)" = "with-shebang.sh" ]; then
+  ok "symlink target unchanged on disk"
+else
+  bad "symlink changed on disk"
+fi
 
 if git status --porcelain --untracked-files=no | grep -qE 'no-shebang|link-to|dangling'; then
   bad "unexpected changes to no-shebang files or symlinks"

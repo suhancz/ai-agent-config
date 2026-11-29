@@ -19,6 +19,7 @@ scripts=(scripts/check-changelog.sh scripts/compile-changelog.sh scripts/fix-exe
 pass=0; fail=0
 ok()  { pass=$((pass+1)); echo "ok   - $1"; }
 bad() { fail=$((fail+1)); echo "FAIL - $1"; }
+check() { local good="$1" msg="$2"; shift 2; if "$@"; then ok "$good"; else bad "$msg"; fi; }
 
 bin="$tmp/bin"; mkdir -p "$bin"
 cat > "$bin/gh" <<'EOF'
@@ -62,37 +63,36 @@ up="$tmp/upstream"; make_upstream "$up"
 
 loc="$tmp/local1"; make_local "$loc" 0
 rc=0; run_sync "$loc" "$up" >/dev/null 2>&1 || rc=$?
-[ "$rc" -eq 0 ] && ok "sync exits 0 on success" || bad "sync exited $rc"
+check "sync exits 0 on success" "sync exited $rc" test "$rc" -eq 0
 
 for f in "${files[@]}"; do
   [ "$f" = scripts/sync-helpers.sh ] && continue
   if cmp -s "$loc/$f" "$up/$f"; then ok "fetched: $f"; else bad "missing or different: $f"; fi
 done
 
-grep -q 'upstream-marker' "$loc/scripts/sync-helpers.sh" \
-  && ok "script updated itself" || bad "script did not update itself"
+check "script updated itself" "script did not update itself" grep -q 'upstream-marker' "$loc/scripts/sync-helpers.sh"
 
 for f in "${scripts[@]}"; do
-  [ -x "$loc/$f" ] && ok "executable on disk: $f" || bad "not executable on disk: $f"
+  check "executable on disk: $f" "not executable on disk: $f" test -x "$loc/$f"
   m="$(git -C "$loc" ls-files -s -- "$f" | cut -d' ' -f1)"
-  [ "$m" = 100755 ] && ok "index mode 100755: $f" || bad "index mode $m: $f"
+  check "index mode 100755: $f" "index mode $m: $f" test "$m" = 100755
 done
 for f in changelog.d/TEMPLATE.md .github/workflows/changelog-check.yml .github/workflows/exec-permissions.yml; do
-  [ ! -x "$loc/$f" ] && ok "not executable: $f" || bad "wrongly executable: $f"
+  check "not executable: $f" "wrongly executable: $f" test ! -x "$loc/$f"
 done
 
 if find "$loc" -name '*.new' -not -path '*/.git/*' | grep -q .; then bad "leftover .new files"; else ok "no leftover .new files"; fi
 
 rc=0; run_sync "$loc" "$up" >/dev/null 2>&1 || rc=$?
-[ "$rc" -eq 0 ] && ok "second run (using the updated script) exits 0" || bad "second run exited $rc"
+check "second run (using the updated script) exits 0" "second run exited $rc" test "$rc" -eq 0
 
 up2="$tmp/upstream-incomplete"; make_upstream "$up2"
 rm "$up2/.github/workflows/exec-permissions.yml"
 loc2="$tmp/local2"; make_local "$loc2" 1
 before="$(sums "$loc2")"
 rc=0; run_sync "$loc2" "$up2" >/dev/null 2>&1 || rc=$?
-[ "$rc" -ne 0 ] && ok "failed download makes sync exit non-zero" || bad "sync succeeded despite failed download"
-[ "$before" = "$(sums "$loc2")" ] && ok "failed download leaves repo unchanged" || bad "repo changed after failed download"
+check "failed download makes sync exit non-zero" "sync succeeded despite failed download" test "$rc" -ne 0
+check "failed download leaves repo unchanged" "repo changed after failed download" test "$before" = "$(sums "$loc2")"
 if find "$loc2" -name '*.new' -not -path '*/.git/*' | grep -q .; then bad "leftover .new after failure"; else ok "no .new files after failure"; fi
 
 echo "passed=$pass failed=$fail"

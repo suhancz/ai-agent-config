@@ -1,7 +1,9 @@
 ## Summary (ELI5)
+
 Every change to this repository now has to come with a short, plain-language note that explains what changed. If a pull request has no note, an automatic check turns red. This change also adds scripts that fix missing 'run me' permissions, copy the newest helpers into other repositories, tests that check all of these scripts, and a way to publish dated releases.
 
 ## What changed
+
 - Added a note template (changelog.d/TEMPLATE.md) that every change note starts from.
 - Added a changelog check script and its workflow, which fails a pull request that has no filled-in note.
 - Added a script that gathers all notes into CHANGELOG.md when a release is made, keeping the title on top.
@@ -13,4 +15,5 @@ Every change to this repository now has to come with a short, plain-language not
 - Added a shared rule for all agents: use date versions YYYY.MM.DD.N unless the user or the repository says otherwise.
 
 ## What you need to do
+
 Set the executable bit on the scripts in scripts/ and tests/, then mark the changelog-check, exec-permissions and tests checks as required in branch protection.
