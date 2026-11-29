@@ -81,6 +81,7 @@ jobs:
               const pattern = /^\d{4}\.(0[1-9]|1[0-2])\.(0[1-9]|[12]\d|3[01])\.[1-9]\d*(?:-(rc\.\d+))?$/;
               const match = tag.match(pattern);
               if (!match) throw new Error(`Invalid release version: ${tag}`);
+              core.setOutput('version', tag);
               try {
                 const {data} = await github.rest.repos.getReleaseByTag({...repo, tag});
                 log(`Release ${tag} already exists; leaving it unchanged.`);
@@ -147,7 +148,7 @@ jobs:
             echo 'masking failed, log withheld' > "$RESULT_DIR/release.log"
           fi
           exit 0
-      - name: Publish the masked release log on the ci-results branch
+      - name: Add the masked release log to the ci-results branch history
         if: ${{ always() }}
         continue-on-error: true
         shell: bash
@@ -157,37 +158,18 @@ jobs:
           JOB_RESULT: ${{ job.status }}
           COMMIT_SHA: ${{ github.sha }}
           EVENT_NAME: ${{ github.event_name }}
-          REPOSITORY: ${{ github.repository }}
+          RELEASE_TAG: ${{ steps.publish.outputs.version }}
+          RUN_ID: ${{ github.run_id }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -eu
-          remote="https://x-access-token:${GITHUB_TOKEN}@github.com/${REPOSITORY}.git"
-          git init -q publish
-          cd publish
-          git config user.name github-actions[bot]
-          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          for _ in 1 2 3; do
-            if git fetch -q --depth=1 "$remote" ci-results; then
-              git checkout -q -B ci-results FETCH_HEAD
-            else
-              git checkout -q -B ci-results
-            fi
-            {
-              echo "result of the release job: ${JOB_RESULT}"
-              echo "commit: ${COMMIT_SHA}"
-              echo "event: ${EVENT_NAME}"
-              echo "run: ${RUN_URL}"
-              echo
-              cat "$RESULT_DIR/release.log"
-            } > release.log
-            git add release.log
-            if git diff --cached --quiet; then
-              echo 'No log changes to publish.'
-              exit 0
-            fi
-            git commit -q -m "Release log of ${COMMIT_SHA}"
-            if git push -q "$remote" ci-results; then
-              exit 0
-            fi
-          done
-          exit 1
+          mkdir -p publish-files/releases
+          {
+            echo "result of the release job: ${JOB_RESULT}"
+            echo "commit: ${COMMIT_SHA}"
+            echo "event: ${EVENT_NAME}"
+            echo "run: ${RUN_URL}"
+            echo
+            cat "$RESULT_DIR/release.log"
+          } > "publish-files/releases/${RELEASE_TAG:-unversioned-${RUN_ID}}.log"
+          bash helpers/publish-ci-log.sh publish-files "Release log of ${COMMIT_SHA}"
