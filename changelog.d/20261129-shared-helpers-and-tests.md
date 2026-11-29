@@ -1,0 +1,13 @@
+## Summary (ELI5)
+Every change to this repository now has to come with a short, plain-language note that explains what changed. If a pull request has no note, an automatic check turns red. This change also adds scripts that fix missing 'run me' permissions, copy the newest helpers into other repositories, and tests that check all of these scripts.
+
+## What changed
+- Added a note template (changelog.d/TEMPLATE.md) that every change note starts from.
+- Added a changelog check script and its workflow, which fails a pull request that has no filled-in note.
+- Added a script that gathers all notes into CHANGELOG.md when a release is made, keeping the title on top.
+- Added a script and a workflow that find scripts missing their 'run me' permission and fix them on same-repository pull requests.
+- Added a sync script that copies the newest helpers from this repository into another one.
+- Added a test runner, its workflow, and tests for the permission fixer, the sync script and the changelog compiler.
+
+## What you need to do
+Set the executable bit on the scripts in scripts/ and tests/, then mark the changelog-check, exec-permissions and tests checks as required in branch protection.
