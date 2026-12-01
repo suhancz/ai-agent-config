@@ -1,13 +1,13 @@
 result of the lint job: success
 result of the regression tests: success
-tested commit: 991504eaccc0dc0772e51bcb36c10d6a78a7d1a6
+tested commit: 5e3b35205a4cca914de661bd9cb6a4c39fd24aec
 branch: feature/lint-log-split
-event: push
-run: https://github.com/suhancz/ai-agent-config/actions/runs/46546665707
+event: workflow_dispatch
+run: https://github.com/suhancz/ai-agent-config/actions/runs/46547252774
 
 === Excerpt: failures and recap ===
-43:Ran 33 tests in 0.811s
-45:OK
+56:Ran 40 tests in 0.840s
+58:OK
 
 === Full log (masked) ===
 test_forecast_warning_is_saved_in_local_report (test_agent_usage.AgentUsageTests.test_forecast_warning_is_saved_in_local_report) ... ok
@@ -45,13 +45,26 @@ test_rejected_versions (test_opencode.OpenCodeVersionTests.test_rejected_version
 Reject unknown, development, prerelease, and ambiguous output. ... ok
 test_stable_versions (test_opencode.OpenCodeVersionTests.test_stable_versions)
 Recognize supported stable major versions and build metadata. ... ok
+test_clean_removes_files_of_earlier_runs (test_publish_ci_log.PublishCiLogTest.test_clean_removes_files_of_earlier_runs) ... ok
 test_files_of_other_runs_survive (test_publish_ci_log.PublishCiLogTest.test_files_of_other_runs_survive) ... ok
 test_first_run_creates_the_branch (test_publish_ci_log.PublishCiLogTest.test_first_run_creates_the_branch) ... ok
 test_history_is_kept_and_nothing_is_forced (test_publish_ci_log.PublishCiLogTest.test_history_is_kept_and_nothing_is_forced) ... ok
 test_missing_arguments_fail (test_publish_ci_log.PublishCiLogTest.test_missing_arguments_fail) ... ok
 test_unchanged_files_make_no_commit (test_publish_ci_log.PublishCiLogTest.test_unchanged_files_make_no_commit) ... ok
+test_colour_codes_are_removed (test_split_lint_log.SplitLintLogTest.test_colour_codes_are_removed)
+Colour codes do not reach the published text. ... ok
+test_json_lines_and_bad_files (test_split_lint_log.SplitLintLogTest.test_json_lines_and_bad_files)
+JSON lines are read and a file that is no JSON is skipped. ... ok
+test_masking_failure_withholds_text (test_split_lint_log.SplitLintLogTest.test_masking_failure_withholds_text)
+If masking fails, the text is not published. ... ok
+test_one_file_per_linter_run (test_split_lint_log.SplitLintLogTest.test_one_file_per_linter_run)
+Every record gets a log, a JSON file and an index entry. ... ok
+test_summary_lists_only_failures (test_split_lint_log.SplitLintLogTest.test_summary_lists_only_failures)
+The summary names the failed runs and not the passed ones. ... ok
+test_targets_are_confirmed_or_not (test_split_lint_log.SplitLintLogTest.test_targets_are_confirmed_or_not)
+A target is confirmed by the command lines that name it. ... ok
 
 ----------------------------------------------------------------------
-Ran 33 tests in 0.811s
+Ran 40 tests in 0.840s
 
 OK
