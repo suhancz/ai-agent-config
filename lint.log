@@ -2,8 +2,8 @@ result of the lint job: success
 result of the regression tests: success
 tested commit: caa6c3ee803cffd1fa90f2adffb0f95d7c00f6b4
 branch: feature/lint-log-split
-event: push
-run: https://github.com/suhancz/ai-agent-config/actions/runs/46547871083
+event: pull_request
+run: https://github.com/suhancz/ai-agent-config/actions/runs/46548100797
 
 linter runs: 15, failed: 0
 details: index.json, one file per run in lint/linters/
