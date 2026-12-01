@@ -1,0 +1,10 @@
+{
+  "name": "POWERSHELL-8",
+  "group": "POWERSHELL",
+  "tool": "pwsh",
+  "command": "pwsh -NoProfile -NoLogo -Command \"\\$PSStyle.OutputRendering = 'Ansi'; Invoke-ScriptAnalyzer -EnableExit -Settings /github/workspace/.github/linters/.powershell-psscriptanalyzer.psd1 -Path '/github/workspace/helpers/rovo-request.ps1' | Out-String; if (\\${Error}.Count) { exit 1 }\"",
+  "exit": "0",
+  "passed": true,
+  "stdout": "\n",
+  "stderr": ""
+}

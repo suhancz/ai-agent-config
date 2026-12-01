@@ -1,0 +1,10 @@
+{
+  "name": "JAVASCRIPT_ES-1",
+  "group": "JAVASCRIPT_ES",
+  "tool": "eslint",
+  "command": "eslint -c /github/workspace/.github/linters/eslint.config.mjs /github/workspace/opencode/v1.js /github/workspace/opencode/v2.js",
+  "exit": "0",
+  "passed": true,
+  "stdout": "",
+  "stderr": ""
+}
