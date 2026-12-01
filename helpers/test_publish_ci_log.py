@@ -23,7 +23,7 @@ class PublishCiLogTest(unittest.TestCase):
         self.remote = os.path.join(self.root, "remote.git")
         git("init", "-q", "--bare", self.remote, cwd=self.root)
 
-    def publish(self, files, message):
+    def publish(self, files, message, clean=None):
         source = tempfile.mkdtemp(dir=self.root)
         for name, text in files.items():
             path = os.path.join(source, name)
@@ -31,6 +31,8 @@ class PublishCiLogTest(unittest.TestCase):
             with open(path, "w", encoding="utf-8") as stream:
                 stream.write(text)
         env = dict(os.environ, CI_LOG_REMOTE=self.remote)
+        if clean:
+            env["CI_LOG_CLEAN"] = clean
         return subprocess.run(
             ["bash", SCRIPT, source, message], env=env, capture_output=True, text=True
         )
@@ -72,6 +74,15 @@ class PublishCiLogTest(unittest.TestCase):
         result = self.publish({"lint.log": "a\n"}, "again")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(self.messages(), ["first"])
+
+    def test_clean_removes_files_of_earlier_runs(self):
+        self.publish({"lint/old.log": "o\n", "test.log": "t\n"}, "first")
+        result = self.publish({"lint/new.log": "n\n"}, "second", clean="lint")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        names = git("ls-tree", "-r", "--name-only", "ci-results", cwd=self.remote)
+        self.assertIn("lint/new.log", names.splitlines())
+        self.assertNotIn("lint/old.log", names.splitlines())
+        self.assertIn("test.log", names.splitlines())
 
     def test_missing_arguments_fail(self):
         result = subprocess.run(["bash", SCRIPT], capture_output=True, text=True)

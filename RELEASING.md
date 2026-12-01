@@ -14,12 +14,14 @@ Older dates and skipped numbers are allowed, so earlier lines can get patch rele
 
 1. Every pull request adds a note file in `changelog.d/`, started from `changelog.d/TEMPLATE.md`. The changelog-check workflow requires it.
 2. When the pull request is merged, the Fold changelog workflow moves the note into the `## Unreleased` section of `CHANGELOG.md`, deletes the note file and commits the result. Nobody does this by hand.
-3. To release, open a pull request that changes only `VERSION`, one line. The changelog check lets a pull request that changes only `VERSION` pass.
-4. When it is merged, the Fold changelog workflow turns `## Unreleased` into `## <version> - <date>`, commits, and then calls Publish release on that commit.
+3. To release, change `VERSION` to the new version, one line. Do it in one of two ways:
+   - in the pull request that should be released, next to its own note, or
+   - in a separate pull request that changes only `VERSION`. The changelog check lets a pull request that changes only `VERSION` pass.
+4. When the pull request is merged, the Fold changelog workflow folds every note, including the note of that pull request, into `## <version> - <date>`, commits, and then calls Publish release on that commit.
 5. Open Actions and check that Fold changelog and Publish release succeeded.
 6. Open Releases and check the new version and its notes.
 
-A merge that changes neither `changelog.d/` nor `VERSION` publishes nothing and folds nothing.
+A merge that changes neither `changelog.d/` nor `VERSION` publishes nothing and folds nothing. A merge that changes `VERSION` always starts a release, so change `VERSION` only in a pull request that is meant to release. Use a new version that no earlier release has used.
 
 ## What the workflows do
 
@@ -54,4 +56,4 @@ Publish release:
 - Check that Actions may write repository contents and push to the default branch.
 - Check whether the release or tag already exists.
 
-The workflows do not wait for other checks. Make them required before merging.
+The workflows do not wait for other checks. The release runs after the merge, so make the checks required before merging a pull request that changes `VERSION`.

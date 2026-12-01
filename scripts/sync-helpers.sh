@@ -12,6 +12,7 @@ main() {
     scripts/sync-helpers.sh
     helpers/mask-log.sh
     helpers/publish-ci-log.sh
+    helpers/split_lint_log.py
     changelog.d/TEMPLATE.md
     .github/workflows/changelog-check.yml
     .github/workflows/exec-permissions.yml
