@@ -12,6 +12,7 @@ files=(
   scripts/sync-helpers.sh
   helpers/mask-log.sh
   helpers/publish-ci-log.sh
+  helpers/split_lint_log.py
   changelog.d/TEMPLATE.md
   .github/workflows/changelog-check.yml
   .github/workflows/exec-permissions.yml
@@ -79,7 +80,7 @@ for f in "${scripts[@]}"; do
   m="$(git -C "$loc" ls-files -s -- "$f" | cut -d' ' -f1)"
   check "index mode 100755: $f" "index mode $m: $f" test "$m" = 100755
 done
-for f in changelog.d/TEMPLATE.md .github/workflows/changelog-check.yml .github/workflows/exec-permissions.yml; do
+for f in changelog.d/TEMPLATE.md .github/workflows/changelog-check.yml .github/workflows/exec-permissions.yml helpers/split_lint_log.py; do
   check "not executable: $f" "wrongly executable: $f" test ! -x "$loc/$f"
 done
 
