@@ -2,8 +2,8 @@ result of the lint job: success
 result of the regression tests: success
 tested commit: aa354a60fa3680196ab9b869c4c5f795ffb613c8
 branch: macos-linux-compat
-event: workflow_dispatch
-run: https://github.com/suhancz/ai-agent-config/actions/runs/47660745582
+event: pull_request
+run: https://github.com/suhancz/ai-agent-config/actions/runs/47660874573
 
 linter runs: 15, failed: 0
 details: index.json, one file per run in lint/linters/
