@@ -1,0 +1,25 @@
+# Normalize line endings: LF in the repository, explicit eol in working trees.
+* text=auto
+
+# Unix-only files must stay LF, even on Windows checkouts.
+*.sh text eol=lf
+*.bash text eol=lf
+*.py text eol=lf
+*.mjs text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.toml text eol=lf
+*.txt text eol=lf
+LICENSE text eol=lf
+VERSION text eol=lf
+
+# Windows-only files use CRLF in working trees.
+*.ps1 text eol=crlf
+*.psm1 text eol=crlf
+*.psd1 text eol=crlf
+*.ps1xml text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf

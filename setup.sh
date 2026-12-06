@@ -15,6 +15,35 @@ case "${1:-}" in
   *) usage >&2; exit 2 ;;
 esac
 
+# Linux/macOS portability helpers (macOS ships bash 3.2 and BSD userland).
+if [[ "$(uname -s)" == Darwin ]]; then
+  # GNU timeout is provided as gtimeout by Homebrew coreutils.
+  if ! command -v timeout >/dev/null 2>&1 && command -v gtimeout >/dev/null 2>&1; then
+    timeout() { gtimeout "$@"; }
+  fi
+fi
+
+# Portable replacement for `readlink -f` (absent or different on BSD/macOS).
+resolve_path() {
+  local p="$1" dir
+  while [[ -L "$p" ]]; do
+    dir="$(cd -P -- "$(dirname -- "$p")" && pwd)"
+    p="$(readlink -- "$p")"
+    [[ "$p" == /* ]] || p="$dir/$p"
+  done
+  dir="$(cd -P -- "$(dirname -- "$p")" 2>/dev/null && pwd)" || return 1
+  printf '%s/%s\n' "${dir%/}" "$(basename -- "$p")"
+}
+
+# VS Code user data dir: remote/WSL server on Linux, desktop app on macOS.
+vscode_user_dir() {
+  local d="$HOME/.vscode-server/data/User"
+  if [[ ! -d "$d" && "$(uname -s)" == Darwin && -d "$HOME/Library/Application Support/Code/User" ]]; then
+    d="$HOME/Library/Application Support/Code/User"
+  fi
+  printf '%s\n' "$d"
+}
+
 # Check executable availability only; dependency installation is user-managed.
 missing_dependencies=()
 active=()
@@ -37,19 +66,19 @@ report_dependencies() {
   fi
   if [[ -n "${repo:-}" && "$required_missing" == 0 ]]; then
     python3.12 -c 'import sys; sys.path.insert(0, sys.argv.pop(1)); import setup_status; setup_status.report()' \
-      "$repo/helpers" "$repo" "$request" "$status" "${active[@]}" >&2 ||
+      "$repo/helpers" "$repo" "$request" "$status" ${active[@]+"${active[@]}"} >&2 ||
       printf 'Status collection failed; original setup exit status preserved.\n' >&2
   fi
   return "$status"
 }
 trap report_dependencies EXIT
-for utility in dirname cat grep readlink date mv mkdir ln; do
+for utility in dirname cat grep readlink date mv mkdir ln uname basename; do
   check_dependency "$utility" 'required by setup and instruction/backup management' 1
 done
 check_dependency python3.12 'required for Python helpers and instruction setup' 1
 check_dependency bash 'shell-based setup, request hooks and wrappers' 1
 check_dependency git 'backup-loader tracked-file safety checks and repository operations' 1
-check_dependency timeout 'bounded jq-family compatibility probes'
+check_dependency timeout 'bounded jq-family compatibility probes (macOS: brew install coreutils)'
 check_dependency node 'Copilot quota SDK helper'
 check_dependency npm 'optional fallback for locating the Copilot SDK'
 for utility in find sort cut tail awk; do
@@ -100,7 +129,7 @@ selected() {
     kilo) command -v kilo >/dev/null 2>&1 || [[ -f "${XDG_CONFIG_HOME:-$HOME/.config}/kilo/kilo.json" || -f "${XDG_CONFIG_HOME:-$HOME/.config}/kilo/kilo.jsonc" ]] ;;
     rovo) command -v rovo >/dev/null 2>&1 && [[ -f "$HOME/.rovo/config.yml" ]] ;;
     twg) [[ -f "$config/twg-bin" ]] ;;
-    vscode) [[ -d "$HOME/.vscode-server/data/User" ]] ;;
+    vscode) [[ -d "$(vscode_user_dir)" ]] ;;
     *) return 1 ;;
   esac
 }
@@ -108,7 +137,7 @@ selected() {
 link_file() {
   local source="$1" target="$2" backup suffix
   [[ -f "$source" ]] || { printf 'Missing source: %s\n' "$source" >&2; return 1; }
-  if [[ -L "$target" && "$(readlink -f -- "$target" || true)" == "$source" ]]; then return; fi
+  if [[ -L "$target" && "$(resolve_path "$target" || true)" == "$source" ]]; then return; fi
   if [[ -e "$target" || -L "$target" ]]; then
     if ((backup_existing == 0)); then
       printf 'Refusing to replace %s; review it and use --backup-existing if appropriate.\n' "$target" >&2
@@ -184,8 +213,8 @@ for agent in "${active[@]}"; do
       bash "$repo/helpers/twg-setup.sh" "$mode"
       ;;
     vscode)
-      legacy="$HOME/.vscode-server/data/User/instructions/global-codex-preferences.instructions.md"
-      if [[ -L "$legacy" && "$(readlink -f -- "$legacy" || true)" == "$repo/vscode/global-codex-preferences.instructions.md" ]]; then
+      legacy="$(vscode_user_dir)/instructions/global-codex-preferences.instructions.md"
+      if [[ -L "$legacy" && "$(resolve_path "$legacy" || true)" == "$repo/vscode/global-codex-preferences.instructions.md" ]]; then
         ln -sfn -- "$repo/instructions/global-preferences.instructions.md" "$legacy"
       fi
       link_instruction "$repo/instructions/global-preferences.instructions.md" "$legacy"
