@@ -10,8 +10,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: modes-${{ github.event.pull_request.head.repo.full_name || github.repository }}-${{ github.head_ref || github.ref_name }}
-  cancel-in-progress: false
+  group: modes-${{ github.event_name }}-${{ github.event.pull_request.head.repo.full_name || github.repository }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
 
 env:
   PERMISSION_IMAGE: ai-agent-permissions:local
@@ -367,8 +367,8 @@ jobs:
   report:
     name: Publish the masked logs on the ci-results branch
     needs: [check-permissions, lint, tests]
-    # Pull requests from forks only get a read-only token
-    if: ${{ always() && needs.lint.result != 'skipped' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
+    # Pull requests from forks only get a read-only token; cancelled (superseded) runs publish nothing
+    if: ${{ !cancelled() && needs.lint.result != 'skipped' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
     runs-on: ubuntu-latest
     permissions:
       contents: write

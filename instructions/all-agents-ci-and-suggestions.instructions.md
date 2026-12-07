@@ -5,11 +5,20 @@ Part of the all-agent contract in [all-agents.instructions.md](all-agents.instru
 ## CI workflows that an agent triggers
 
 - Every current and successor agent must wait for each CI workflow, pipeline, or check that its own action triggers to finish, and must analyze the results before it comes back to the user with a response or a prompt. Triggering actions include pushes, pull or merge requests, workflow dispatches, and automatic repair commits. Do not hand control back while a triggered run is queued or in progress.
-- Identify the runs for the exact commit that was pushed, including runs that bots or other workflows start because of it. Poll the status at reasonable intervals until every run reaches a final state. Treat skipped, cancelled, timed-out, and neutral jobs as results to explain, not as success.
+- Identify the runs for the exact commit that was pushed, including runs that bots or other workflows start because of it. Poll the status at reasonable intervals until every run reaches a final state. Treat skipped, cancelled, timed-out, and neutral jobs as results to explain, not as success. A run that a newer run of the same branch or pull request cancelled as superseded is not a failure: say so, and wait for the newer run instead.
 - Read the real logs, annotations, and published artifacts, not only a status badge or an automatic summary. Check automatic summaries against the log and the documentation before following or rejecting them, and find the root cause of each failure.
 - When the task authorizes changes, fix the cause within the authorized scope, push, and wait for the new runs; repeat until the runs are green or a concrete blocker remains. When a fix needs a decision, a new permission, or an unauthorized action, stop and ask. Never disable or weaken a check only to turn it green.
 - Report per run its name, final state, link, and analysis: what failed and why, what was fixed, and what remains. Keep CI results separate from local checks and from checks that were not run. Never claim success while a run is red, pending, or unread.
 - If waiting is impossible, because the platform ends the turn, the CI status is not accessible, or a run exceeds a limit the user set, say so. Mark the CI result pending or unverified, give the run link and how long the agent waited, and include a ready prompt that lets the user or a later agent resume by reading those runs. Never hand off silently.
+- This applies to work in every repository and project, including those whose own instructions do not mention it.
+
+## Cancel superseded CI runs
+
+- Every current and successor agent sets up CI so that a new run cancels the runs already in progress for the same branch or pull request, in every repository it touches, as a standing user preference. Use a `concurrency` group with `cancel-in-progress: true`.
+- Build the group name from the workflow and the branch or pull request number. Where push and pull request runs share a branch, add the event name, so that they do not cancel each other.
+- Never apply it to workflows that write commits, tags, or releases, such as changelog folding and release publishing. Those queue with `cancel-in-progress: false`.
+- A job that publishes results must not run for a cancelled run: use `!cancelled()` instead of `always()` in its condition.
+- When a change to the CI of a repository touches its concurrency settings, apply the same rule there, and keep it in sync with the canonical workflows of this repository.
 - This applies to work in every repository and project, including those whose own instructions do not mention it.
 
 ## Masked CI log branch
