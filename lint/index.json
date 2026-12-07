@@ -17,7 +17,7 @@
     "passed": true,
     "log": "linters/GITHUB_ACTIONS-1.log",
     "json": "linters/GITHUB_ACTIONS-1.json",
-    "bytes": 428
+    "bytes": 592
   },
   {
     "name": "JAVASCRIPT_ES-1",
@@ -37,7 +37,7 @@
     "passed": true,
     "log": "linters/MARKDOWN-1.log",
     "json": "linters/MARKDOWN-1.json",
-    "bytes": 2023
+    "bytes": 2077
   },
   {
     "name": "POWERSHELL-1",
@@ -47,7 +47,7 @@
     "passed": true,
     "log": "linters/POWERSHELL-1.log",
     "json": "linters/POWERSHELL-1.json",
-    "bytes": 338
+    "bytes": 356
   },
   {
     "name": "POWERSHELL-2",
@@ -57,7 +57,7 @@
     "passed": true,
     "log": "linters/POWERSHELL-2.log",
     "json": "linters/POWERSHELL-2.json",
-    "bytes": 356
+    "bytes": 338
   },
   {
     "name": "POWERSHELL-3",
@@ -77,7 +77,7 @@
     "passed": true,
     "log": "linters/POWERSHELL-4.log",
     "json": "linters/POWERSHELL-4.json",
-    "bytes": 333
+    "bytes": 331
   },
   {
     "name": "POWERSHELL-5",
@@ -87,7 +87,7 @@
     "passed": true,
     "log": "linters/POWERSHELL-5.log",
     "json": "linters/POWERSHELL-5.json",
-    "bytes": 335
+    "bytes": 333
   },
   {
     "name": "POWERSHELL-6",
@@ -107,7 +107,7 @@
     "passed": true,
     "log": "linters/POWERSHELL-7.log",
     "json": "linters/POWERSHELL-7.json",
-    "bytes": 336
+    "bytes": 335
   },
   {
     "name": "POWERSHELL-8",
@@ -117,7 +117,7 @@
     "passed": true,
     "log": "linters/POWERSHELL-8.log",
     "json": "linters/POWERSHELL-8.json",
-    "bytes": 331
+    "bytes": 336
   },
   {
     "name": "POWERSHELL-9",
@@ -147,6 +147,6 @@
     "passed": true,
     "log": "linters/YAML-1.log",
     "json": "linters/YAML-1.json",
-    "bytes": 540
+    "bytes": 704
   }
 ]

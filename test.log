@@ -1,12 +1,12 @@
 result of the lint job: success
 result of the regression tests: success
-tested commit: 47e2ea01d4a132d7ff99379a2c17a1b9c8c3c990
+tested commit: f0b021b92ffd2acb8872c90b74f6f8cc2d1d9cdd
 branch: ci/split-test-workflows
-event: push
-run: https://github.com/suhancz/ai-agent-config/actions/runs/47837966416
+event: workflow_dispatch
+run: https://github.com/suhancz/ai-agent-config/actions/runs/47841792537
 
 === Excerpt: failures and recap ===
-56:Ran 40 tests in 0.663s
+56:Ran 40 tests in 0.990s
 58:OK
 
 === Full log (masked) ===
@@ -65,6 +65,6 @@ test_targets_are_confirmed_or_not (test_split_lint_log.SplitLintLogTest.test_tar
 A target is confirmed by the command lines that name it. ... ok
 
 ----------------------------------------------------------------------
-Ran 40 tests in 0.663s
+Ran 40 tests in 0.990s
 
 OK

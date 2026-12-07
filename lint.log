@@ -1,9 +1,9 @@
 result of the lint job: success
 result of the regression tests: success
-tested commit: 47e2ea01d4a132d7ff99379a2c17a1b9c8c3c990
+tested commit: f0b021b92ffd2acb8872c90b74f6f8cc2d1d9cdd
 branch: ci/split-test-workflows
-event: push
-run: https://github.com/suhancz/ai-agent-config/actions/runs/47837966416
+event: workflow_dispatch
+run: https://github.com/suhancz/ai-agent-config/actions/runs/47841792537
 
 linter runs: 15, failed: 0
 details: index.json, one file per run in lint/linters/
