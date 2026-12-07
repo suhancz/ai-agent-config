@@ -1,0 +1,30 @@
+name: tests-exec-perms
+
+# Tests of the executable-mode repair, one parallel job per test script.
+# Called by tests.yml, which passes the test names as a JSON array.
+
+on:
+  workflow_call:
+    inputs:
+      tests:
+        description: JSON array of test script names
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  exec-perms:
+    name: ${{ matrix.test }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        test: ${{ fromJSON(inputs.tests) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run the test
+        env:
+          TEST: ${{ matrix.test }}
+        run: bash tests/run-all.sh --only "$TEST"

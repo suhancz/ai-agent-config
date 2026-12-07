@@ -1,5 +1,9 @@
 name: tests
 
+# One reusable workflow per category of tests (tests/categories.txt). Every
+# test script runs as its own job, all at the same time. The job tests is the
+# gate and keeps the name of the check that was there before.
+
 on:
   pull_request:
     branches: [main, master]
@@ -12,8 +16,61 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  tests:
+  plan:
     runs-on: ubuntu-latest
+    outputs:
+      changelog: ${{ steps.plan.outputs.changelog }}
+      exec_perms: ${{ steps.plan.outputs.exec_perms }}
+      sync: ${{ steps.plan.outputs.sync }}
     steps:
       - uses: actions/checkout@v4
-      - run: tests/run-all.sh
+      - name: Check the categories and build the matrices
+        id: plan
+        run: |
+          set -euo pipefail
+          plan="$(bash tests/run-all.sh --plan)"
+          echo "plan: ${plan}"
+          known="changelog exec-perms sync"
+          for c in $(jq -r 'keys[]' <<< "$plan"); do
+            case " $known " in
+              *" $c "*) ;;
+              *) echo "::error::category $c has no workflow"; exit 1 ;;
+            esac
+          done
+          for c in $known; do
+            tests="$(jq -c --arg c "$c" '.[$c] // []' <<< "$plan")"
+            [ "$(jq length <<< "$tests")" -gt 0 ] || { echo "::error::category $c has no tests"; exit 1; }
+            echo "${c//-/_}=${tests}" >> "$GITHUB_OUTPUT"
+          done
+
+  changelog:
+    needs: plan
+    uses: ./.github/workflows/tests-changelog.yml
+    with:
+      tests: ${{ needs.plan.outputs.changelog }}
+
+  exec-perms:
+    needs: plan
+    uses: ./.github/workflows/tests-exec-perms.yml
+    with:
+      tests: ${{ needs.plan.outputs.exec_perms }}
+
+  sync:
+    needs: plan
+    uses: ./.github/workflows/tests-sync.yml
+    with:
+      tests: ${{ needs.plan.outputs.sync }}
+
+  tests:
+    needs: [plan, changelog, exec-perms, sync]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require the plan and every category to pass
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "results: ${RESULTS}"
+          for r in $RESULTS; do
+            [ "$r" = success ] || { echo "::error::a job did not succeed: $r"; exit 1; }
+          done

@@ -21,6 +21,17 @@ Part of the all-agent contract in [all-agents.instructions.md](all-agents.instru
 - When a change to the CI of a repository touches its concurrency settings, apply the same rule there, and keep it in sync with the canonical workflows of this repository.
 - This applies to work in every repository and project, including those whose own instructions do not mention it.
 
+## Split CI test workflows by category
+
+- Every current and successor agent keeps the main test workflow of a repository small, as a standing user preference. The jobs live in reusable workflows (`workflow_call`), one file per category, named `tests-<category>.yml`, and the main workflow calls them with job-level `uses`. Add a new test to the category that fits it; create a new category file only for a new kind of test, not for every test.
+- The main workflow keeps the triggers, the permissions, and the concurrency group; the cancel rule above applies to it. A called workflow sets no concurrency group of its own, because it would clash with the group of its caller.
+- A calling job cannot set `continue-on-error` or `timeout-minutes`: keep them in the called workflow. A called workflow cannot raise permissions: the calling job grants them, per job. Pass results between categories as `workflow_call` inputs and outputs.
+- Calling a reusable workflow changes the names of its checks. Where a repository has required checks, keep a gate job under the old check name that needs every category, uses `!cancelled()`, and fails unless every category succeeded. Report any other check name that changes before the merge.
+- Run tests that do not depend on each other in parallel, as a standing user preference: one job per test script or test case, as a matrix with `fail-fast: false`, instead of a loop in one job. Before doing so, check that the tests share no state: each uses its own temporary directory, its own Git configuration, and no fixed paths, ports, files, or services, and the repository is only read. Keep tests that do depend on each other in one job, in the order they need, and say why in a comment.
+- A test belongs to exactly one category, and a new test must not drop out of CI. Where tests are discovered by a file pattern, keep an explicit list of the categories and let a plan job fail when a test is unassigned or listed twice, when a category has no workflow, or when a category is empty. The plan job also builds the matrices. In this repository that is `tests/categories.txt`, checked by `tests/run-all.sh --plan`.
+- Record the rule in the CI to-do file of the repository, such as `todo/ci.md`, and keep copies in sync with the canonical workflows of this repository.
+- This applies to work in every repository and project, including those whose own instructions do not mention it.
+
 ## Masked CI log branch
 
 - When a repository publishes masked CI logs on a branch named `ci-results`, read that branch first for every CI analysis, before other sources. The logs are plain files such as `lint.log` and `test.log`. Each file starts with the result, the tested commit, the branch, the event, and the run link.
