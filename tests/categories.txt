@@ -1,0 +1,9 @@
+# category  test-script
+# Every tests/test-*.sh is listed exactly once. tests/run-all.sh --plan
+# fails when one is missing, listed twice or not found, and builds the CI
+# matrix of each category from this list.
+changelog   test-compile-changelog.sh
+changelog   test-fold-changelog.sh
+changelog   test-fold-and-push.sh
+exec-perms  test-fix-exec-perms.sh
+sync        test-sync-helpers.sh
