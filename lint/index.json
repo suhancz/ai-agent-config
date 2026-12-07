@@ -37,7 +37,7 @@
     "passed": true,
     "log": "linters/MARKDOWN-1.log",
     "json": "linters/MARKDOWN-1.json",
-    "bytes": 2082
+    "bytes": 2023
   },
   {
     "name": "POWERSHELL-1",
@@ -87,7 +87,7 @@
     "passed": true,
     "log": "linters/POWERSHELL-5.log",
     "json": "linters/POWERSHELL-5.json",
-    "bytes": 328
+    "bytes": 335
   },
   {
     "name": "POWERSHELL-6",
@@ -97,7 +97,7 @@
     "passed": true,
     "log": "linters/POWERSHELL-6.log",
     "json": "linters/POWERSHELL-6.json",
-    "bytes": 335
+    "bytes": 328
   },
   {
     "name": "POWERSHELL-7",
