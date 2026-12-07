@@ -1,9 +1,9 @@
 result of the lint job: success
 result of the regression tests: success
-tested commit: 9584d4a1ba2b0c68823132fbd8b4af961fd82cff
-branch: main
+tested commit: efb2c222742a40cc0a49bf97fa06b56e71295a74
+branch: ci-cancel-superseded-runs
 event: push
-run: https://github.com/suhancz/ai-agent-config/actions/runs/47662191114
+run: https://github.com/suhancz/ai-agent-config/actions/runs/47789377658
 
 linter runs: 15, failed: 0
 details: index.json, one file per run in lint/linters/
