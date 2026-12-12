@@ -1,0 +1,43 @@
+result of the test: success
+test: test-sync-helpers.sh
+category: sync
+commit: 029c8d31740c10a4dcfdae0b9b9b9ea5df8ced04
+run: https://github.com/suhancz/ai-agent-config/actions/runs/48985060947
+
+::group::test-sync-helpers.sh
+ok   - sync exits 0 on success
+ok   - fetched: scripts/check-changelog.sh
+ok   - fetched: scripts/compile-changelog.sh
+ok   - fetched: scripts/fix-exec-perms.sh
+ok   - fetched: helpers/mask-log.sh
+ok   - fetched: helpers/publish-ci-log.sh
+ok   - fetched: helpers/split_lint_log.py
+ok   - fetched: changelog.d/TEMPLATE.md
+ok   - fetched: .github/workflows/changelog-check.yml
+ok   - fetched: .github/workflows/exec-permissions.yml
+ok   - script updated itself
+ok   - executable on disk: scripts/check-changelog.sh
+ok   - index mode 100755: scripts/check-changelog.sh
+ok   - executable on disk: scripts/compile-changelog.sh
+ok   - index mode 100755: scripts/compile-changelog.sh
+ok   - executable on disk: scripts/fix-exec-perms.sh
+ok   - index mode 100755: scripts/fix-exec-perms.sh
+ok   - executable on disk: scripts/sync-helpers.sh
+ok   - index mode 100755: scripts/sync-helpers.sh
+ok   - executable on disk: helpers/mask-log.sh
+ok   - index mode 100755: helpers/mask-log.sh
+ok   - executable on disk: helpers/publish-ci-log.sh
+ok   - index mode 100755: helpers/publish-ci-log.sh
+ok   - not executable: changelog.d/TEMPLATE.md
+ok   - not executable: .github/workflows/changelog-check.yml
+ok   - not executable: .github/workflows/exec-permissions.yml
+ok   - not executable: helpers/split_lint_log.py
+ok   - no leftover .new files
+ok   - second run (using the updated script) exits 0
+ok   - failed download makes sync exit non-zero
+ok   - failed download leaves repo unchanged
+ok   - no .new files after failure
+passed=32 failed=0
+PASS test-sync-helpers.sh
+::endgroup::
+ran=1 failed=0

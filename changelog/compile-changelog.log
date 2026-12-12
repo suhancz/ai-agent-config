@@ -1,0 +1,25 @@
+result of the test: success
+test: test-compile-changelog.sh
+category: changelog
+commit: 029c8d31740c10a4dcfdae0b9b9b9ea5df8ced04
+run: https://github.com/suhancz/ai-agent-config/actions/runs/48985060947
+
+::group::test-compile-changelog.sh
+ok   - title on first line after run 1
+ok   - version heading written
+ok   - fragment headings demoted
+ok   - fragment text included
+ok   - compiled fragment removed
+ok   - template kept
+ok   - template not compiled
+ok   - title still first after run 2
+ok   - exactly one title
+ok   - newest version listed first
+ok   - duplicate version refused
+ok   - changelog unchanged after refusal
+ok   - fragment kept after refusal
+ok   - no fragments makes script fail
+passed=14 failed=0
+PASS test-compile-changelog.sh
+::endgroup::
+ran=1 failed=0

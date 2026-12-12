@@ -1,0 +1,39 @@
+result of the test: success
+test: test-fold-changelog.sh
+category: changelog
+commit: 029c8d31740c10a4dcfdae0b9b9b9ea5df8ced04
+run: https://github.com/suhancz/ai-agent-config/actions/runs/48985060947
+
+::group::test-fold-changelog.sh
+ok   - title first when the changelog did not exist
+ok   - unreleased section created
+ok   - fragment gets its own heading
+ok   - fragment headings demoted twice
+ok   - fragment removed
+ok   - template kept
+ok   - template not folded
+ok   - file ends with one newline
+ok   - second fragment joins the same section
+ok   - both fragments present
+ok   - equal headings sit under different fragment headings
+ok   - no double blank lines
+ok   - no fragments leaves the changelog unchanged
+ok   - unreleased renamed to the version
+ok   - no unreleased left after the version
+ok   - notes kept under the version
+ok   - new unreleased section above the last version
+ok   - exactly one title
+ok   - no double blank lines after a second section
+ok   - file still ends with one newline
+ok   - duplicate version refused
+ok   - changelog unchanged after refusal
+ok   - fragment kept after refusal
+ok   - unreleased notes released without a fragment
+ok   - version without any notes changes nothing
+ok   - fragment already in the changelog is removed
+ok   - known fragment is not added twice
+ok   - new fragment is added
+passed=28 failed=0
+PASS test-fold-changelog.sh
+::endgroup::
+ran=1 failed=0

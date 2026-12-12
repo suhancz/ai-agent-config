@@ -1,0 +1,33 @@
+result of the test: success
+test: test-fix-exec-perms.sh
+category: exec-perms
+commit: 029c8d31740c10a4dcfdae0b9b9b9ea5df8ced04
+run: https://github.com/suhancz/ai-agent-config/actions/runs/48985060947
+
+::group::test-fix-exec-perms.sh
+ok   - check fails: shebang without exec bit
+ok   - only the target is reported, not symlinks
+ok   - reported: sub/nested.sh
+ok   - reported: sub/deeper/very/deep.sh
+ok   - reported: dir with space/spaced script.sh
+ok   - sub/no-shebang.sh not reported
+ok   - check still fails while deeper files lack the bit
+ok   - check passes: all shebang files executable
+ok   - fix mode exits 0
+ok   - fix sets 100755: with-shebang.sh
+ok   - fix sets 100755: sub/nested.sh
+ok   - fix sets 100755: sub/deeper/very/deep.sh
+ok   - fix sets 100755: dir with space/spaced script.sh
+ok   - no-shebang 644 file not auto-fixed
+ok   - subdirectory no-shebang file not auto-fixed
+ok   - no-shebang 755 file not stripped
+ok   - already-executable shebang file unchanged
+ok   - symlink to shebang file stays a symlink
+ok   - symlink to plain file stays a symlink
+ok   - dangling symlink stays a symlink
+ok   - symlink target unchanged on disk
+ok   - no-shebang files and symlinks not modified
+passed=22 failed=0
+PASS test-fix-exec-perms.sh
+::endgroup::
+ran=1 failed=0

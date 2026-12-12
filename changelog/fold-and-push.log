@@ -1,0 +1,28 @@
+result of the test: success
+test: test-fold-and-push.sh
+category: changelog
+commit: 029c8d31740c10a4dcfdae0b9b9b9ea5df8ced04
+run: https://github.com/suhancz/ai-agent-config/actions/runs/48985060947
+
+::group::test-fold-and-push.sh
+ok   - a note push folds without a release
+ok   - notes land under Unreleased
+ok   - the note file is removed on the remote
+ok   - the bot made the commit
+ok   - sha output is the remote head
+ok   - a VERSION change asks for a release
+ok   - version output is set
+ok   - versioned section exists
+ok   - no Unreleased section is left
+ok   - both notes are in the version section
+ok   - release sha is the remote head
+ok   - a test release is requested
+ok   - a test release keeps notes in Unreleased
+ok   - nothing to fold makes no commit
+ok   - no release without a VERSION change
+ok   - an already used version fails
+ok   - a failed fold pushes nothing
+passed=17 failed=0
+PASS test-fold-and-push.sh
+::endgroup::
+ran=1 failed=0
