@@ -1,7 +1,8 @@
 name: tests-changelog
 
 # Tests of the changelog tooling, one parallel job per test script. Called by
-# tests.yml, which passes the test names as a JSON array.
+# tests.yml, which passes the test names as a JSON array. The masked log of
+# every test goes to the folder changelog/ of ci-results.
 
 on:
   workflow_call:
@@ -27,4 +28,14 @@ jobs:
       - name: Run the test
         env:
           TEST: ${{ matrix.test }}
-        run: bash tests/run-all.sh --only "$TEST"
+        run: |
+          set -o pipefail
+          mkdir -p "${RUNNER_TEMP}/raw"
+          bash tests/run-all.sh --only "$TEST" 2>&1 | tee "${RUNNER_TEMP}/raw/${TEST}.raw"
+      - name: Mask the log and upload it
+        if: ${{ always() }}
+        uses: ./.github/actions/test-log
+        with:
+          category: changelog
+          test: ${{ matrix.test }}
+          status: ${{ job.status }}
