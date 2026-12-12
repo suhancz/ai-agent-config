@@ -1,0 +1,9 @@
+result of the release job: success
+commit: 6059d7bc5656709f9456984fd6a74935911ce6a6
+event: push
+run: https://github.com/suhancz/ai-agent-config/actions/runs/48997983384
+
+Released commit: 6059d7bc5656709f9456984fd6a74935911ce6a6
+Release version: 2026.12.12.2
+Using the changelog section as release notes.
+Published https://github.com/suhancz/ai-agent-config/releases/tag/2026.12.12.2 at 6059d7bc5656709f9456984fd6a74935911ce6a6
