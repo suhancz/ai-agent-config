@@ -1,8 +1,8 @@
 result of the test: success
 test: test-compile-changelog.sh
 category: changelog
-commit: 0a3b8c7650e6c084beb6a0af20ae5da6b6995b80
-run: https://github.com/suhancz/ai-agent-config/actions/runs/48987193815
+commit: b4308865d6de1733b60d8a6629f6ce15c3b3c14a
+run: https://github.com/suhancz/ai-agent-config/actions/runs/48987612445
 
 ::group::test-compile-changelog.sh
 ok   - title on first line after run 1
