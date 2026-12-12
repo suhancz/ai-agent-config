@@ -177,14 +177,22 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-    outputs:
-      sha: ${{ steps.checkout.outputs.commit }}
     steps:
-      - name: Check out the commit whose permissions were already correct
-        id: checkout
+      # The commit comes from the event itself and never from a job output, so that no
+      # value derived from a pull request reaches the checkout of a manual or push run,
+      # which may write the cache of the default branch. The permission check already
+      # checked out this same commit.
+      - name: Check out the linted commit of a pull request
+        if: ${{ github.event_name == 'pull_request' }}
         uses: actions/checkout@v6
         with:
-          ref: ${{ needs.check-permissions.outputs.sha }}
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check out the commit of a push or a manual run
+        if: ${{ github.event_name != 'pull_request' }}
+        uses: actions/checkout@v6
+        with:
           fetch-depth: 0
           persist-credentials: false
       - name: Run Super-Linter with repository-owned rules
@@ -263,10 +271,19 @@ jobs:
     permissions:
       contents: read
     steps:
-      - name: Check out the permission-correct linted commit
+      # The commit comes from the event itself and never from a job output, so that no
+      # value derived from a pull request reaches the checkout of a manual or push run,
+      # which may write the cache of the default branch.
+      - name: Check out the linted commit of a pull request
+        if: ${{ github.event_name == 'pull_request' }}
         uses: actions/checkout@v6
         with:
-          ref: ${{ needs.lint.outputs.sha }}
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Check out the commit of a push or a manual run
+        if: ${{ github.event_name != 'pull_request' }}
+        uses: actions/checkout@v6
+        with:
           persist-credentials: false
       - name: Configure Python for regression tests
         uses: actions/setup-python@v6
@@ -373,10 +390,17 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Check out the tested commit for the publishing helper
+      # The commit comes from the event itself and never from a job output.
+      - name: Check out the tested commit of a pull request for the publishing helper
+        if: ${{ github.event_name == 'pull_request' }}
         uses: actions/checkout@v6
         with:
-          ref: ${{ needs.check-permissions.outputs.sha }}
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Check out the tested commit of a push or a manual run for the publishing helper
+        if: ${{ github.event_name != 'pull_request' }}
+        uses: actions/checkout@v6
+        with:
           persist-credentials: false
       - name: Download the masked logs
         uses: actions/download-artifact@v4
@@ -406,7 +430,9 @@ jobs:
             echo
           }
           if [ -f result/test-log/test.log ]; then
-            { header; cat result/test-log/test.log; } > publish-files/test.log
+            # The regression suite of the helpers is the category unit
+            mkdir publish-files/unit
+            { header; cat result/test-log/test.log; } > publish-files/unit/helpers.log
           fi
           if [ -f result/lint-log/lint.log ]; then
             mkdir publish-files/lint

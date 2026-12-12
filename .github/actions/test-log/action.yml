@@ -1,0 +1,54 @@
+name: Test log
+description: Mask the log of one test and upload it as an artifact in the folder of its category.
+
+inputs:
+  category:
+    description: Test category, the folder of the log on ci-results
+    required: true
+  test:
+    description: Test script name, such as test-fold-changelog.sh
+    required: true
+  status:
+    description: Result of the test job
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Mask the log and add the header
+      shell: bash
+      env:
+        CATEGORY: ${{ inputs.category }}
+        TEST: ${{ inputs.test }}
+        TEST_STATUS: ${{ inputs.status }}
+        COMMIT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      # Only the masked log is published; if masking fails, nothing of the raw log is published.
+      run: |
+        set +e
+        raw="${RUNNER_TEMP}/raw/${TEST}.raw"
+        mkdir -p "${RUNNER_TEMP}/raw" "${RUNNER_TEMP}/logs/${CATEGORY}"
+        touch "$raw"
+        esc="$(printf '\033')"
+        sed -E "s/${esc}\[[0-9;]*[A-Za-z]//g" "$raw" > "${raw}.plain"
+        if ! bash helpers/mask-log.sh < "${raw}.plain" > "${raw}.masked"; then
+          echo 'masking failed, log withheld' > "${raw}.masked"
+        fi
+        name="${TEST#test-}"
+        name="${name%.sh}"
+        {
+          echo "result of the test: ${TEST_STATUS}"
+          echo "test: ${TEST}"
+          echo "category: ${CATEGORY}"
+          echo "commit: ${COMMIT_SHA}"
+          echo "run: ${RUN_URL}"
+          echo
+          cat "${raw}.masked"
+        } > "${RUNNER_TEMP}/logs/${CATEGORY}/${name}.log"
+        exit 0
+    - name: Upload the masked log
+      uses: actions/upload-artifact@v4
+      with:
+        name: tests-log-${{ inputs.category }}-${{ inputs.test }}
+        path: ${{ runner.temp }}/logs
+        if-no-files-found: warn
