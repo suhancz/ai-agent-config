@@ -2,7 +2,8 @@ name: tests
 
 # One reusable workflow per category of tests (tests/categories.txt). Every
 # test script runs as its own job, all at the same time. The job tests is the
-# gate and keeps the name of the check that was there before.
+# gate and keeps the name of the check that was there before. The job report
+# adds the masked logs to ci-results, one folder per category.
 
 on:
   pull_request:
@@ -74,3 +75,33 @@ jobs:
           for r in $RESULTS; do
             [ "$r" = success ] || { echo "::error::a job did not succeed: $r"; exit 1; }
           done
+
+  report:
+    needs: [changelog, exec-perms, sync]
+    # Never for pull requests from forks, which get no write token. A failure
+    # to publish never changes the result of the tests.
+    if: ${{ !cancelled() && github.event.pull_request.head.repo.full_name == github.repository }}
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Download the masked test logs
+        uses: actions/download-artifact@v4
+        with:
+          pattern: tests-log-*
+          merge-multiple: true
+          path: publish-files
+      - name: Add the masked test logs to the ci-results branch history
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          COMMIT_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -eu
+          mkdir -p publish-files
+          find publish-files -type f | sort
+          bash helpers/publish-ci-log.sh publish-files "Test logs of ${COMMIT_SHA}"
