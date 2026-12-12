@@ -6,7 +6,8 @@ The test logs on the log branch now go into one folder per kind of test instead 
 
 - The three test workflows (`changelog`, `exec-perms`, `sync`) mask the log of every test and upload it. A new composite action `.github/actions/test-log` does this.
 - A new job `report` in `tests.yml` publishes these logs to `ci-results` as `<category>/<test>.log` with `helpers/publish-ci-log.sh`, only for pull requests from this repository.
-- The CI logging instructions describe the folder layout for test logs, the retired flat names, and how to move a repository to it: publish the new layout first, then remove the flat leftovers once.
+- The Super-Linter workflow publishes the regression suite of the helpers as `unit/helpers.log` instead of `test.log` in the root of the branch.
+- The CI logging instructions describe the folder layout for test logs, the retired flat names, and how to move a repository to it: publish the new layout first, then remove the flat leftovers once. The CI instructions no longer name `test.log` as an example of a log file.
 - The script instructions say that the CI repair of executable modes is only a fallback and that the agent reports when a file still needed it.
 
 ## What you need to do

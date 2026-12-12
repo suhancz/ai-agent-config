@@ -212,8 +212,8 @@ jobs:
           PYTHON_RUFF_CONFIG_FILE: .ruff.toml
           PYTHON_RUFF_FORMAT_CONFIG_FILE: .ruff.toml
           VALIDATE_PYTHON_RUFF: true
-          VALIDATE_YAML: true
           YAML_CONFIG_FILE: .yaml-lint.yml
+          VALIDATE_YAML: true
       - name: Mask and collect the Super-Linter log
         if: ${{ always() }}
         shell: bash
@@ -406,7 +406,9 @@ jobs:
             echo
           }
           if [ -f result/test-log/test.log ]; then
-            { header; cat result/test-log/test.log; } > publish-files/test.log
+            # The regression suite of the helpers is the category unit
+            mkdir publish-files/unit
+            { header; cat result/test-log/test.log; } > publish-files/unit/helpers.log
           fi
           if [ -f result/lint-log/lint.log ]; then
             mkdir publish-files/lint
