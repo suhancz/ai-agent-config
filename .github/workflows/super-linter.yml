@@ -212,8 +212,8 @@ jobs:
           PYTHON_RUFF_CONFIG_FILE: .ruff.toml
           PYTHON_RUFF_FORMAT_CONFIG_FILE: .ruff.toml
           VALIDATE_PYTHON_RUFF: true
-          YAML_CONFIG_FILE: .yaml-lint.yml
           VALIDATE_YAML: true
+          YAML_CONFIG_FILE: .yaml-lint.yml
       - name: Mask and collect the Super-Linter log
         if: ${{ always() }}
         shell: bash
@@ -263,10 +263,19 @@ jobs:
     permissions:
       contents: read
     steps:
-      - name: Check out the permission-correct linted commit
+      # The commit comes from the event itself and never from a job output, so that no
+      # value derived from a pull request reaches the checkout of a manual or push run,
+      # which may write the cache of the default branch.
+      - name: Check out the linted commit of a pull request
+        if: ${{ github.event_name == 'pull_request' }}
         uses: actions/checkout@v6
         with:
-          ref: ${{ needs.lint.outputs.sha }}
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Check out the commit of a push or a manual run
+        if: ${{ github.event_name != 'pull_request' }}
+        uses: actions/checkout@v6
+        with:
           persist-credentials: false
       - name: Configure Python for regression tests
         uses: actions/setup-python@v6
