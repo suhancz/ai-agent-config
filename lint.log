@@ -2,8 +2,8 @@ result of the lint job: success
 result of the regression tests: success
 tested commit: abbe30549fd76a1207e0e06801c431f0495a633d
 branch: feature/test-design-rules
-event: push
-run: https://github.com/suhancz/ai-agent-config/actions/runs/49184967941
+event: pull_request
+run: https://github.com/suhancz/ai-agent-config/actions/runs/49185015600
 
 linter runs: 15, failed: 0
 details: index.json, one file per run in lint/linters/
