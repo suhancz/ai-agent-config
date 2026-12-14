@@ -2,11 +2,11 @@ result of the lint job: success
 result of the regression tests: success
 tested commit: d5a858a977879b0f54818feba98ffc37b56ae549
 branch: feature/ansible-shell-scripts
-event: push
-run: https://github.com/suhancz/ai-agent-config/actions/runs/49267122389
+event: pull_request
+run: https://github.com/suhancz/ai-agent-config/actions/runs/49267210223
 
 === Excerpt: failures and recap ===
-56:Ran 40 tests in 1.001s
+56:Ran 40 tests in 0.681s
 58:OK
 
 === Full log (masked) ===
@@ -65,6 +65,6 @@ test_targets_are_confirmed_or_not (test_split_lint_log.SplitLintLogTest.test_tar
 A target is confirmed by the command lines that name it. ... ok
 
 ----------------------------------------------------------------------
-Ran 40 tests in 1.001s
+Ran 40 tests in 0.681s
 
 OK
