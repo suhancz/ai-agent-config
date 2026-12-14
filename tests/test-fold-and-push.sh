@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+# Tests what scripts/fold-and-push.sh adds around scripts/fold-changelog.sh: it
+# pushes the folded changelog to the remote as the bot, tells the workflow
+# whether to release, and pushes nothing when the fold fails or has nothing to
+# do. How the changelog is folded is tested in tests/test-fold-changelog.sh.
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "$0")/.." && pwd)"
@@ -62,8 +66,6 @@ run_fold "$before" "$pushed"
 check "a VERSION change asks for a release" "release flag wrong" test "$(out release)" = true
 check "version output is set" "version output wrong" test "$(out version)" = 2026.11.29.3
 check "versioned section exists" "no versioned section" bash -c "git --git-dir='$remote' show main:CHANGELOG.md | grep -q '^## 2026.11.29.3 - '"
-check "no Unreleased section is left" "Unreleased left" bash -c "! git --git-dir='$remote' show main:CHANGELOG.md | grep -qx '## Unreleased'"
-check "both notes are in the version section" "a note is missing" bash -c "[ \"\$(git --git-dir='$remote' show main:CHANGELOG.md | grep -c 'First note\.\|Second note\.')\" = 2 ]"
 check "release sha is the remote head" "sha output wrong" test "$(out sha)" = "$(remote_head)"
 
 git pull -q "$remote" main
