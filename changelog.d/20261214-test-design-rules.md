@@ -1,6 +1,6 @@
 ## Summary (ELI5)
 
-Every agent now follows four simple rules for tests: do not test the same thing twice, name a test after what it checks in plain words, delete a test that only existed to look into one problem once, and keep every other clearly named test for later. The tests of this repository follow them now.
+Every agent now follows four simple rules for tests: do not test the same thing twice, name a test after what it checks in plain words, remove everything that a one-time investigation created once you say the investigation is over, and keep every other clearly named test for later. The tests of this repository follow them now.
 
 ## What changed
 
