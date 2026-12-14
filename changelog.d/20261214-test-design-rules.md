@@ -6,7 +6,7 @@ Every agent now follows four simple rules for tests: do not test the same thing 
 
 - A new section file, `instructions/all-agents-test-design.instructions.md`, holds the four rules. The all-agent contract lists it and requires the behavior.
 - `tests/test-fold-and-push.sh` no longer checks again what `tests/test-fold-changelog.sh` already checks in the changelog. It keeps the checks of the push, the release flag and the outputs.
-- `tests/test-fix-exec-perms.sh` no longer has a closing check that repeated the mode checks before it.
+- The other tests of this repository were read against the rules and need no change.
 - `VERSION` is `2026.12.14.1`.
 
 ## What you need to do
