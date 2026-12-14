@@ -1,8 +1,8 @@
 result of the test: success
 test: test-fix-exec-perms.sh
 category: exec-perms
-commit: 5f512955e62fc29b094933776c6db5254aa386a8
-run: https://github.com/suhancz/ai-agent-config/actions/runs/49185891113
+commit: d5a858a977879b0f54818feba98ffc37b56ae549
+run: https://github.com/suhancz/ai-agent-config/actions/runs/49267210408
 
 ::group::test-fix-exec-perms.sh
 ok   - check fails: shebang without exec bit
