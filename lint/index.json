@@ -37,7 +37,7 @@
     "passed": true,
     "log": "linters/MARKDOWN-1.log",
     "json": "linters/MARKDOWN-1.json",
-    "bytes": 2226
+    "bytes": 2231
   },
   {
     "name": "POWERSHELL-1",

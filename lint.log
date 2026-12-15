@@ -1,9 +1,9 @@
 result of the lint job: success
 result of the regression tests: success
-tested commit: b7a7eef5e6bb36b26b18112342ea0ac2f9970e14
-branch: main
-event: push
-run: https://github.com/suhancz/ai-agent-config/actions/runs/49271851672
+tested commit: 66912f143451c04a5b7123f2103c6c2d5147deec
+branch: reality-check-before-handover
+event: pull_request
+run: https://github.com/suhancz/ai-agent-config/actions/runs/49435204654
 
 linter runs: 15, failed: 0
 details: index.json, one file per run in lint/linters/
