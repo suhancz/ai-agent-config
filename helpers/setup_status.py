@@ -15,7 +15,8 @@ from html import escape
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-CLIS = {"codex", "copilot", "opencode", "qwen", "kilo", "rovo", "pplx"}
+CLIS = {"codex", "copilot", "opencode", "qwen", "kilo", "rovo", "pplx", "claude", "gemini", "junie", "goose"}
+SURFACES = {"vscode", "twg", "perplexity", "windsurf", "cline"}
 LIMIT = 262144
 
 
@@ -182,7 +183,7 @@ def _safe_private_state(repo):
 def report():
     repo, request, exit_status, *agents = sys.argv[1:]
     repo = Path(repo)
-    agents = list(dict.fromkeys(a for a in agents if a in CLIS | {"vscode", "twg", "perplexity"}))
+    agents = list(dict.fromkeys(a for a in agents if a in CLIS | SURFACES))
     now = datetime.now(UTC).isoformat()
     lines = [f"Prepared {now}; original setup exit status {int(exit_status)}.",
              "Agent: deterministic setup collector; Model/version: not applicable.",
