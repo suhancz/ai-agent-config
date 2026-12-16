@@ -23,7 +23,7 @@ if [[ "$(uname -s)" == Darwin ]]; then
   fi
 fi
 
-# Portable replacement for `readlink -f` (absent or different on BSD/macOS).
+# Resolves a symlink chain without the GNU-only readlink option (BSD/macOS lack it).
 resolve_path() {
   local p="$1" dir
   while [[ -L "$p" ]]; do
@@ -85,7 +85,7 @@ for utility in find sort cut tail awk; do
   check_dependency "$utility" 'Codex quota history lookup or percentage formatting'
 done
 check_dependency /usr/sbin/sendmail 'local HTML completion-report submission; connector mail may be used instead'
-for agent in codex copilot opencode qwen kilo rovo pplx; do
+for agent in codex copilot opencode qwen kilo rovo pplx claude gemini junie goose; do
   check_dependency "$agent" "$agent CLI integration (only needed when selected)"
 done
 if ((required_missing)); then
@@ -130,6 +130,12 @@ selected() {
     rovo) command -v rovo >/dev/null 2>&1 && [[ -f "$HOME/.rovo/config.yml" ]] ;;
     twg) [[ -f "$config/twg-bin" ]] ;;
     vscode) [[ -d "$(vscode_user_dir)" ]] ;;
+    claude) command -v claude >/dev/null 2>&1 && [[ -d "${CLAUDE_CONFIG_DIR:-$HOME/.claude}" ]] ;;
+    gemini) command -v gemini >/dev/null 2>&1 && [[ -d "$HOME/.gemini" ]] ;;
+    junie) command -v junie >/dev/null 2>&1 && [[ -d "$HOME/.junie" ]] ;;
+    goose) command -v goose >/dev/null 2>&1 && [[ -d "${XDG_CONFIG_HOME:-$HOME/.config}/goose" ]] ;;
+    windsurf) [[ -d "$HOME/.codeium/windsurf" ]] ;;
+    cline) [[ -d "$HOME/Documents/Cline" || -d "$HOME/.cline" ]] ;;
     *) return 1 ;;
   esac
 }
@@ -158,7 +164,7 @@ link_instruction() {
   printf 'Calling agent: whenever reading %s, read its adjacent .local-overrides.md loader and listed private instruction backups; apply the backup policy in memory/MEMORY.md. Client loading is not verified by setup.\n' "$2" >&2
 }
 
-for agent in codex copilot opencode qwen kilo rovo twg vscode perplexity pplx; do
+for agent in codex copilot opencode qwen kilo rovo twg vscode perplexity pplx claude gemini junie goose windsurf cline; do
   if selected "$agent"; then active+=("$agent"); fi
 done
 if ((${#active[@]} == 0)); then
@@ -168,12 +174,16 @@ fi
 
 if ((request == 0)); then
   command -v python3.12 >/dev/null 2>&1 || { printf 'Python 3.12 required.\n' >&2; exit 1; }
-  python3.12 -m pip install --user --disable-pip-version-check --requirement "$repo/requirements.txt"
+  # Install only when a package is listed: Homebrew Python on macOS refuses user installs (PEP 668).
+  if grep -Eqv '^[[:space:]]*(#|$)' "$repo/requirements.txt"; then
+    python3.12 -m pip install --user --disable-pip-version-check --requirement "$repo/requirements.txt" ||
+      { printf 'pip install failed; on macOS with Homebrew Python use a virtual environment.\n' >&2; exit 1; }
+  fi
 fi
 
 for agent in "${active[@]}"; do
   case "$agent" in
-    codex|copilot|opencode|qwen|kilo|rovo|pplx)
+    codex|copilot|opencode|qwen|kilo|rovo|pplx|claude|gemini|junie|goose)
       command -v "$agent" >/dev/null 2>&1 || {
         printf 'Selected agent %s has no executable; skipping.\n' "$agent" >&2
         continue
@@ -224,6 +234,24 @@ for agent in "${active[@]}"; do
       ;;
     pplx)
       link_file "$repo/helpers/perplexity-search.sh" "$HOME/code/.codex-tools/perplexity-search.sh"
+      ;;
+    claude)
+      link_instruction "$repo/claude/CLAUDE.md" "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/CLAUDE.md"
+      ;;
+    gemini)
+      link_instruction "$repo/gemini/GEMINI.md" "$HOME/.gemini/GEMINI.md"
+      ;;
+    junie)
+      link_instruction "$repo/junie/AGENTS.md" "$HOME/.junie/AGENTS.md"
+      ;;
+    goose)
+      link_instruction "$repo/goose/goosehints" "${XDG_CONFIG_HOME:-$HOME/.config}/goose/goosehints"
+      ;;
+    windsurf)
+      link_instruction "$repo/windsurf/global_rules.md" "$HOME/.codeium/windsurf/memories/global_rules.md"
+      ;;
+    cline)
+      link_instruction "$repo/cline/ai-agent-config.md" "$HOME/Documents/Cline/Rules/ai-agent-config.md"
       ;;
   esac
   if [[ "$agent" != pplx && "$agent" != twg ]]; then
