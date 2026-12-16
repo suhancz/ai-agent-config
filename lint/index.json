@@ -137,7 +137,7 @@
     "passed": true,
     "log": "linters/PYTHON_RUFF-1.log",
     "json": "linters/PYTHON_RUFF-1.json",
-    "bytes": 935
+    "bytes": 989
   },
   {
     "name": "YAML-1",

@@ -1,13 +1,13 @@
 result of the lint job: success
 result of the regression tests: success
-tested commit: 699cab67cffae5254a0ad16ecd6dad875098d129
+tested commit: c8271ff7336bbbba53e02aa312911372693653b3
 branch: feature/other-agents
-event: pull_request
-run: https://github.com/suhancz/ai-agent-config/actions/runs/49825759177
+event: push
+run: https://github.com/suhancz/ai-agent-config/actions/runs/49826251497
 
 === Excerpt: failures and recap ===
-72:Ran 48 tests in 0.802s
-74:OK
+78:Ran 51 tests in 0.915s
+80:OK
 
 === Full log (masked) ===
 test_forecast_warning_is_saved_in_local_report (test_agent_usage.AgentUsageTests.test_forecast_warning_is_saved_in_local_report) ... ok
@@ -67,6 +67,12 @@ test_first_run_creates_the_branch (test_publish_ci_log.PublishCiLogTest.test_fir
 test_history_is_kept_and_nothing_is_forced (test_publish_ci_log.PublishCiLogTest.test_history_is_kept_and_nothing_is_forced) ... ok
 test_missing_arguments_fail (test_publish_ci_log.PublishCiLogTest.test_missing_arguments_fail) ... ok
 test_unchanged_files_make_no_commit (test_publish_ci_log.PublishCiLogTest.test_unchanged_files_make_no_commit) ... ok
+test_every_agent_is_reported (test_setup_status_agents.SetupStatusAgentsTest.test_every_agent_is_reported)
+Old and new selectors are in the set that report() keeps. ... ok
+test_new_agents_have_no_quota_adapter (test_setup_status_agents.SetupStatusAgentsTest.test_new_agents_have_no_quota_adapter)
+Only Codex and Copilot have quota scripts; the others say so. ... ok
+test_surfaces_have_no_registry (test_setup_status_agents.SetupStatusAgentsTest.test_surfaces_have_no_registry)
+Editors without a CLI report an unverified connection. ... ok
 test_colour_codes_are_removed (test_split_lint_log.SplitLintLogTest.test_colour_codes_are_removed)
 Colour codes do not reach the published text. ... ok
 test_json_lines_and_bad_files (test_split_lint_log.SplitLintLogTest.test_json_lines_and_bad_files)
@@ -81,6 +87,6 @@ test_targets_are_confirmed_or_not (test_split_lint_log.SplitLintLogTest.test_tar
 A target is confirmed by the command lines that name it. ... ok
 
 ----------------------------------------------------------------------
-Ran 48 tests in 0.802s
+Ran 51 tests in 0.915s
 
 OK
