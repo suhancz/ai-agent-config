@@ -31,7 +31,7 @@ Read root instructions, shared memory, applicable policies, and the agent's entr
 ## Setup
 
 ```sh
-# Linux/WSL
+# Linux/WSL/macOS
 bash setup.sh
 bash setup.sh --request
 
@@ -51,6 +51,7 @@ Product names below identify the relevant adapter; product-specific paths and co
 - [Editor integration](vscode/README.md)
 - [Kilo Code (CLI and VS Code extension)](kilo/README.md)
 - [OpenCode](opencode/README.md)
+- [Other coding agents (Claude Code, Gemini CLI, Junie, Goose, Windsurf, Cline)](other-agents/README.md)
 - [Perplexity and its search CLI](perplexity/README.md)
 - [Firecrawl tools and delegated agent tasks](firecrawl/README.md)
 - [Qwen Code](qwen/README.md)

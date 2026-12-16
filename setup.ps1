@@ -34,7 +34,7 @@ Test-Dependency -Name 'git' -Purpose 'required for backup-loader tracked-file sa
 $pyCmd = Get-Command python3.12 -ErrorAction SilentlyContinue
 if (-not $pyCmd) { $pyCmd = Get-Command python -ErrorAction SilentlyContinue }
 if (-not $pyCmd) { $missing += 'python3.12/python: required for Python helpers and instruction setup'; $requiredMissing = $true }
-foreach ($a in @('codex','copilot','opencode','qwen','kilo','rovo','pplx','wsl')) {
+foreach ($a in @('codex','copilot','opencode','qwen','kilo','rovo','pplx','claude','gemini','junie','wsl')) {
   Test-Dependency -Name $a -Purpose "$a integration (only needed when selected or for WSL-shared setup)" -Required $false
 }
 
@@ -92,6 +92,11 @@ function Test-Selected([string]$Agent) {
     'rovo' { return ((Get-Command rovo -ErrorAction SilentlyContinue) -and (Test-Path (Join-Path $env:USERPROFILE '.rovo/config.yml'))) }
     'twg' { return (Test-Path (Join-Path $configDir 'twg-bin')) }
     'vscode' { return (Test-Path (Join-Path $env:USERPROFILE '.vscode-server/data/User')) }
+    'claude' { $d = if ($env:CLAUDE_CONFIG_DIR) { $env:CLAUDE_CONFIG_DIR } else { Join-Path $env:USERPROFILE '.claude' }; return ((Get-Command claude -ErrorAction SilentlyContinue) -and (Test-Path $d)) }
+    'gemini' { return ((Get-Command gemini -ErrorAction SilentlyContinue) -and (Test-Path (Join-Path $env:USERPROFILE '.gemini'))) }
+    'junie' { return ((Get-Command junie -ErrorAction SilentlyContinue) -and (Test-Path (Join-Path $env:USERPROFILE '.junie'))) }
+    'windsurf' { return (Test-Path (Join-Path $env:USERPROFILE '.codeium/windsurf')) }
+    'cline' { return ((Test-Path (Join-Path $env:USERPROFILE 'Documents/Cline')) -or (Test-Path (Join-Path $env:USERPROFILE '.cline'))) }
     default { return $false }
   }
 }
@@ -156,7 +161,7 @@ if ($env:AI_AGENT_CONFIG_NO_WSL_CALLBACK -ne '1') {
 # Prefer canonical WSL UNC source paths for Windows-side links when known.
 $wslUncRepo = $null
 if ($wslDistro -and $linuxRepoPath) {
-  $wslUncRepo = "\\wsl.localhost\$wslDistro" + ($linuxRepoPath -replace '/','\')
+  $wslUncRepo = "\\\\wsl.localhost\\$wslDistro" + ($linuxRepoPath -replace '/','\\')
   if (-not (Test-Path $wslUncRepo)) { $wslUncRepo = $null }
 }
 $sourceRepo = if ($wslUncRepo) { $wslUncRepo } else { $repo }
@@ -169,7 +174,7 @@ if (-not (Test-Path $mail)) { [Console]::Error.WriteLine('Missing shared mail po
 [Console]::Error.WriteLine((Get-Content -Raw -Encoding UTF8 $gitSafety))
 
 $active = @()
-foreach ($agent in @('codex','copilot','opencode','qwen','kilo','rovo','twg','vscode','perplexity','pplx')) {
+foreach ($agent in @('codex','copilot','opencode','qwen','kilo','rovo','twg','vscode','perplexity','pplx','claude','gemini','junie','windsurf','cline')) {
   if (Test-Selected $agent) { $active += $agent }
 }
 if ($active.Count -eq 0) {
@@ -233,6 +238,22 @@ foreach ($agent in $active) {
     'pplx' {
       Set-FileLinkManaged (Join-Path $sourceRepo 'helpers/perplexity-search.sh') (Join-Path $toolsDir 'perplexity-search.sh')
       if (Test-Path (Join-Path $sourceRepo 'helpers/perplexity-search.ps1')) { Set-FileLinkManaged (Join-Path $sourceRepo 'helpers/perplexity-search.ps1') (Join-Path $toolsDir 'perplexity-search.ps1') }
+    }
+    'claude' {
+      $claudeHome = if ($env:CLAUDE_CONFIG_DIR) { $env:CLAUDE_CONFIG_DIR } else { Join-Path $env:USERPROFILE '.claude' }
+      Set-InstructionLinkManaged (Join-Path $sourceRepo 'claude/CLAUDE.md') (Join-Path $claudeHome 'CLAUDE.md')
+    }
+    'gemini' {
+      Set-InstructionLinkManaged (Join-Path $sourceRepo 'gemini/GEMINI.md') (Join-Path $env:USERPROFILE '.gemini/GEMINI.md')
+    }
+    'junie' {
+      Set-InstructionLinkManaged (Join-Path $sourceRepo 'junie/AGENTS.md') (Join-Path $env:USERPROFILE '.junie/AGENTS.md')
+    }
+    'windsurf' {
+      Set-InstructionLinkManaged (Join-Path $sourceRepo 'windsurf/global_rules.md') (Join-Path $env:USERPROFILE '.codeium/windsurf/memories/global_rules.md')
+    }
+    'cline' {
+      Set-InstructionLinkManaged (Join-Path $sourceRepo 'cline/ai-agent-config.md') (Join-Path $env:USERPROFILE 'Documents/Cline/Rules/ai-agent-config.md')
     }
   }
   if ($agent -ne 'pplx' -and $agent -ne 'twg') {
