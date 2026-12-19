@@ -1,8 +1,8 @@
 result of the test: success
 test: test-sync-helpers.sh
 category: sync
-commit: c8271ff7336bbbba53e02aa312911372693653b3
-run: https://github.com/suhancz/ai-agent-config/actions/runs/49826267849
+commit: 144d6fd35cff9a9354fd476777563bfe530aef36
+run: https://github.com/suhancz/ai-agent-config/actions/runs/50433523670
 
 ::group::test-sync-helpers.sh
 ok   - sync exits 0 on success
