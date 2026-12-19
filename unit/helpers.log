@@ -1,13 +1,13 @@
 result of the lint job: success
 result of the regression tests: success
-tested commit: 49443f883a3fdbccff58a5c30692c6eb4ac92d1b
+tested commit: 16eb56cd6b25b19e5a33c3d25e93a5de32e93ae9
 branch: main
 event: push
-run: https://github.com/suhancz/ai-agent-config/actions/runs/49827756847
+run: https://github.com/suhancz/ai-agent-config/actions/runs/50433819072
 
 === Excerpt: failures and recap ===
-78:Ran 51 tests in 0.799s
-80:OK
+82:Ran 55 tests in 0.955s
+84:OK
 
 === Full log (masked) ===
 test_forecast_warning_is_saved_in_local_report (test_agent_usage.AgentUsageTests.test_forecast_warning_is_saved_in_local_report) ... ok
@@ -66,6 +66,10 @@ test_files_of_other_runs_survive (test_publish_ci_log.PublishCiLogTest.test_file
 test_first_run_creates_the_branch (test_publish_ci_log.PublishCiLogTest.test_first_run_creates_the_branch) ... ok
 test_history_is_kept_and_nothing_is_forced (test_publish_ci_log.PublishCiLogTest.test_history_is_kept_and_nothing_is_forced) ... ok
 test_missing_arguments_fail (test_publish_ci_log.PublishCiLogTest.test_missing_arguments_fail) ... ok
+test_the_body_stays_below_the_header (test_publish_ci_log.PublishCiLogTest.test_the_body_stays_below_the_header) ... ok
+test_the_branch_is_not_added_twice (test_publish_ci_log.PublishCiLogTest.test_the_branch_is_not_added_twice) ... ok
+test_the_ref_name_of_the_runner_is_used_without_a_run_branch (test_publish_ci_log.PublishCiLogTest.test_the_ref_name_of_the_runner_is_used_without_a_run_branch) ... ok
+test_the_run_branch_ends_the_header (test_publish_ci_log.PublishCiLogTest.test_the_run_branch_ends_the_header) ... ok
 test_unchanged_files_make_no_commit (test_publish_ci_log.PublishCiLogTest.test_unchanged_files_make_no_commit) ... ok
 test_every_agent_is_reported (test_setup_status_agents.SetupStatusAgentsTest.test_every_agent_is_reported)
 Old and new selectors are in the set that report() keeps. ... ok
@@ -87,6 +91,6 @@ test_targets_are_confirmed_or_not (test_split_lint_log.SplitLintLogTest.test_tar
 A target is confirmed by the command lines that name it. ... ok
 
 ----------------------------------------------------------------------
-Ran 51 tests in 0.799s
+Ran 55 tests in 0.955s
 
 OK
