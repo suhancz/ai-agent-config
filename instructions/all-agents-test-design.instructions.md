@@ -22,3 +22,13 @@ Part of the all-agent contract in [all-agents.instructions.md](all-agents.instru
 - Never remove, weaken, skip, or mark a test as expected to fail only to turn a run green. Fix the code, or ask.
 - Code that cannot run in CI, because it needs hardware, a real account, or a paid service, gets its testable parts into CI (pure logic, rendered configuration, syntax checks, dry runs), and the rest is reported as untested. A change that has no behavior to test, such as plain prose, needs no test.
 - This applies to work in every repository and project, including those whose own instructions do not mention it.
+
+## Test on the fitting operating system
+
+- Every current and successor agent runs each CI test on the operating system that the tested code is made for, and picks the most compatible runner for it, as a standing user preference. Pick the runner when the test is written, not after a platform failure.
+- Linux tools run on a Linux runner. Where a tool targets one distribution or its package manager, use the fitting distribution: a runner of that family, or a container image of the target distribution, such as AlmaLinux or Fedora for RPM-based tools and systemd units. Where a tool claims to support several distribution families, test each of them as a matrix entry.
+- macOS tools, and scripts that must work with the macOS system tools (the BSD versions of `sed`, `date`, and `stat`, and the old Bash 3.2), run on a macOS runner. Windows tools, and PowerShell or batch scripts that use Windows features (the registry, symlink privileges, `USERPROFILE`, drive paths, WSL), run on a Windows runner. Cross-platform code runs on a matrix of every operating system that it claims to support.
+- A script for Windows or macOS that is tested only on Linux is not tested enough where it uses platform features. A Linux run of it, for example `pwsh` on Linux, may stay as a fast extra check, never as the only one. Report what a runner cannot prove, as for any untestable environment.
+- Follow the [split CI test workflows section](all-agents-ci-and-suggestions.instructions.md#split-ci-test-workflows-by-category): tests for each operating system live in their own category workflow, so that the runner is set in one place and the plan assigns every test to exactly one category.
+- Never skip a test on an operating system, or drop that system from the matrix, only to turn a run green. A test that cannot run there is reported.
+- This applies to work in every repository and project, including those whose own instructions do not mention it.
