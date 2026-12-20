@@ -67,11 +67,11 @@ try {
   $profileDir = Add-TestProfile 'first'
   $mem = Join-Path $profileDir '.config/ai-agent-config/memory'
   $code = Invoke-Setup $profileDir
-  Confirm-That ($code -eq 0) 'Setup with no agent selected still finishes' "setup exited $code"
-  Confirm-That (Test-SharedMemoryLink (Join-Path $mem 'MEMORY.md')) 'The shared memory is linked into the private memory folder and leads to the memory file of this checkout' 'no working link to the shared memory'
-  Confirm-That (Test-Path -LiteralPath (Join-Path $mem 'LOCAL-MEMORY.md')) 'A private local memory file is created' 'no local memory file'
+  Confirm-That -Condition ($code -eq 0) -Good 'Setup with no agent selected still finishes' -Bad "setup exited $code"
+  Confirm-That -Condition (Test-SharedMemoryLink (Join-Path $mem 'MEMORY.md')) -Good 'The shared memory is linked into the private memory folder and leads to the memory file of this checkout' -Bad 'no working link to the shared memory'
+  Confirm-That -Condition (Test-Path -LiteralPath (Join-Path $mem 'LOCAL-MEMORY.md')) -Good 'A private local memory file is created' -Bad 'no local memory file'
   if ($isUnix) {
-    Confirm-That ((Get-ModeText (Join-Path $mem 'LOCAL-MEMORY.md')) -eq '600') 'The local memory file can be read and written by its owner only' 'the mode of the local memory file is not 600'
+    Confirm-That -Condition ((Get-ModeText (Join-Path $mem 'LOCAL-MEMORY.md')) -eq '600') -Good 'The local memory file can be read and written by its owner only' -Bad 'the mode of the local memory file is not 600'
   } else {
     Write-Output 'skip - file modes do not exist on Windows'
   }
@@ -80,16 +80,16 @@ try {
   Add-Content -LiteralPath (Join-Path $mem 'LOCAL-MEMORY.md') -Value '2026-12-20 pending a test entry'
   $before = Get-Content -Raw -LiteralPath (Join-Path $mem 'LOCAL-MEMORY.md')
   $code = Invoke-Setup $profileDir
-  Confirm-That ($code -eq 0) 'A second setup run finishes' "the second run exited $code"
-  Confirm-That ((Get-Content -Raw -LiteralPath (Join-Path $mem 'LOCAL-MEMORY.md')) -eq $before) 'A second setup run keeps the entries of the local memory file' 'the local memory file changed'
-  Confirm-That (Test-SharedMemoryLink (Join-Path $mem 'MEMORY.md')) 'A second setup run keeps the link' 'the link is gone or wrong'
+  Confirm-That -Condition ($code -eq 0) -Good 'A second setup run finishes' -Bad "the second run exited $code"
+  Confirm-That -Condition ((Get-Content -Raw -LiteralPath (Join-Path $mem 'LOCAL-MEMORY.md')) -eq $before) -Good 'A second setup run keeps the entries of the local memory file' -Bad 'the local memory file changed'
+  Confirm-That -Condition (Test-SharedMemoryLink (Join-Path $mem 'MEMORY.md')) -Good 'A second setup run keeps the link' -Bad 'the link is gone or wrong'
 
   # The request mode links the memory too.
   $profileDir = Add-TestProfile 'request'
   $mem = Join-Path $profileDir '.config/ai-agent-config/memory'
   $code = Invoke-Setup $profileDir @('-Request')
-  Confirm-That ($code -eq 0) 'Setup in request mode finishes' "request mode exited $code"
-  Confirm-That (Test-SharedMemoryLink (Join-Path $mem 'MEMORY.md')) 'Setup in request mode links the shared memory' 'no working link to the shared memory'
+  Confirm-That -Condition ($code -eq 0) -Good 'Setup in request mode finishes' -Bad "request mode exited $code"
+  Confirm-That -Condition (Test-SharedMemoryLink (Join-Path $mem 'MEMORY.md')) -Good 'Setup in request mode links the shared memory' -Bad 'no working link to the shared memory'
 
   # A local memory file that already exists is not touched.
   $profileDir = Add-TestProfile 'existing'
@@ -99,10 +99,10 @@ try {
   [System.IO.File]::WriteAllText($localFile, "an old entry`n")
   if ($isUnix) { & chmod 640 $localFile }
   $code = Invoke-Setup $profileDir
-  Confirm-That ($code -eq 0) 'Setup finishes when a local memory file exists' "setup exited $code"
-  Confirm-That ((Get-Content -Raw -LiteralPath $localFile).Trim() -eq 'an old entry') 'An existing local memory file keeps its text' 'the text changed'
+  Confirm-That -Condition ($code -eq 0) -Good 'Setup finishes when a local memory file exists' -Bad "setup exited $code"
+  Confirm-That -Condition ((Get-Content -Raw -LiteralPath $localFile).Trim() -eq 'an old entry') -Good 'An existing local memory file keeps its text' -Bad 'the text changed'
   if ($isUnix) {
-    Confirm-That ((Get-ModeText $localFile) -eq '640') 'An existing local memory file keeps its mode' 'the mode changed'
+    Confirm-That -Condition ((Get-ModeText $localFile) -eq '640') -Good 'An existing local memory file keeps its mode' -Bad 'the mode changed'
   }
 
   # A different file where the link belongs is refused, and replaced only on request.
@@ -112,16 +112,16 @@ try {
   $linkPath = Join-Path $mem 'MEMORY.md'
   [System.IO.File]::WriteAllText($linkPath, "my own notes`n")
   $code = Invoke-Setup $profileDir
-  Confirm-That ($code -ne 0) 'A different file in place of the link stops setup' 'setup finished although a different file was in the way'
-  Confirm-That ((Get-Content -Raw -LiteralPath $linkPath).Trim() -eq 'my own notes') 'A different file in place of the link is kept' 'the different file changed'
-  Confirm-That (-not (Get-Item -LiteralPath $linkPath -Force).LinkType) 'A different file in place of the link is not turned into a link' 'the different file became a link'
+  Confirm-That -Condition ($code -ne 0) -Good 'A different file in place of the link stops setup' -Bad 'setup finished although a different file was in the way'
+  Confirm-That -Condition ((Get-Content -Raw -LiteralPath $linkPath).Trim() -eq 'my own notes') -Good 'A different file in place of the link is kept' -Bad 'the different file changed'
+  Confirm-That -Condition (-not (Get-Item -LiteralPath $linkPath -Force).LinkType) -Good 'A different file in place of the link is not turned into a link' -Bad 'the different file became a link'
   $code = Invoke-Setup $profileDir @('-BackupExisting')
-  Confirm-That ($code -eq 0) 'Setup with the backup option finishes' "setup exited $code"
-  Confirm-That (Test-SharedMemoryLink $linkPath) 'Setup with the backup option puts the link in place' 'no working link to the shared memory'
+  Confirm-That -Condition ($code -eq 0) -Good 'Setup with the backup option finishes' -Bad "setup exited $code"
+  Confirm-That -Condition (Test-SharedMemoryLink $linkPath) -Good 'Setup with the backup option puts the link in place' -Bad 'no working link to the shared memory'
   $backups = @(Get-ChildItem -LiteralPath $mem -Filter 'MEMORY.md.backup.*' -Force)
-  Confirm-That ($backups.Count -eq 1) 'Setup with the backup option keeps the different file as a backup' "found $($backups.Count) backups"
+  Confirm-That -Condition ($backups.Count -eq 1) -Good 'Setup with the backup option keeps the different file as a backup' -Bad "found $($backups.Count) backups"
   if ($backups.Count -eq 1) {
-    Confirm-That ((Get-Content -Raw -LiteralPath $backups[0].FullName).Trim() -eq 'my own notes') 'The backup has the old text' 'the backup text is wrong'
+    Confirm-That -Condition ((Get-Content -Raw -LiteralPath $backups[0].FullName).Trim() -eq 'my own notes') -Good 'The backup has the old text' -Bad 'the backup text is wrong'
   }
 
   Write-Output "passed=$($script:passed) failed=$($script:failed)"
