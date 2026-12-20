@@ -164,6 +164,19 @@ link_instruction() {
   printf 'Calling agent: whenever reading %s, read its adjacent .local-overrides.md loader and listed private instruction backups; apply the backup policy in memory/MEMORY.md. Client loading is not verified by setup.\n' "$2" >&2
 }
 
+# Private memory folder of the configuration directory: the shared memory is linked as
+# MEMORY.md, and LOCAL-MEMORY.md is created once and is never overwritten.
+link_memory() {
+  local dir="$config/memory" local_memory="$config/memory/LOCAL-MEMORY.md"
+  (umask 077 && mkdir -p -- "$dir")
+  link_file "$repo/memory/MEMORY.md" "$dir/MEMORY.md"
+  if [[ ! -e "$local_memory" && ! -L "$local_memory" ]]; then
+    (umask 077 && printf '%s\n' '# Private pending memory entries. One line per entry: date, status, text. Never commit this file or store credentials in it.' > "$local_memory")
+    printf 'Created the private local memory file %s.\n' "$local_memory" >&2
+  fi
+}
+link_memory
+
 for agent in codex copilot opencode qwen kilo rovo twg vscode perplexity pplx claude gemini junie goose windsurf cline; do
   if selected "$agent"; then active+=("$agent"); fi
 done
