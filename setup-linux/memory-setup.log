@@ -1,0 +1,31 @@
+result of the test: success
+test: test-memory-setup.sh
+category: setup-linux
+commit: 7050e504b9f17701c7b8bc93708e1a6586a75638
+run: https://github.com/suhancz/ai-agent-config/actions/runs/50575790810
+
+::group::test-memory-setup.sh
+ok   - Setup with no agent selected still finishes
+ok   - The shared memory is linked into the private memory folder
+ok   - The link leads to the memory file of this checkout
+ok   - A private local memory file is created
+ok   - The local memory file can be read and written by its owner only
+ok   - A second setup run finishes
+ok   - A second setup run keeps the entries of the local memory file
+ok   - A second setup run keeps the link
+ok   - Setup in request mode finishes
+ok   - Setup in request mode links the shared memory
+ok   - Setup finishes when a local memory file exists
+ok   - An existing local memory file keeps its text
+ok   - An existing local memory file keeps its mode
+ok   - A different file in place of the link stops setup
+ok   - A different file in place of the link is kept
+ok   - A different file in place of the link is not turned into a link
+ok   - Setup with --backup-existing finishes
+ok   - Setup with --backup-existing puts the link in place
+ok   - Setup with --backup-existing keeps the different file as a backup
+ok   - The backup has the old text
+passed=20 failed=0
+PASS test-memory-setup.sh
+::endgroup::
+ran=1 failed=0

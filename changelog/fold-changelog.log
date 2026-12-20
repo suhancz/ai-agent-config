@@ -1,8 +1,8 @@
 result of the test: success
 test: test-fold-changelog.sh
 category: changelog
-commit: ca03db4246b2e41f550a2d5dcb94d6c94d21a035
-run: https://github.com/suhancz/ai-agent-config/actions/runs/50575416967
+commit: 7050e504b9f17701c7b8bc93708e1a6586a75638
+run: https://github.com/suhancz/ai-agent-config/actions/runs/50575790810
 
 ::group::test-fold-changelog.sh
 ok   - title first when the changelog did not exist

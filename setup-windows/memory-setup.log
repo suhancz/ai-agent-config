@@ -1,0 +1,29 @@
+result of the test: success
+test: test-memory-setup.ps1
+category: setup-windows
+commit: 7050e504b9f17701c7b8bc93708e1a6586a75638
+run: https://github.com/suhancz/ai-agent-config/actions/runs/50575790810
+
+::group::test-memory-setup.ps1
+ok   - Setup with no agent selected still finishes
+ok   - The shared memory is linked into the private memory folder and leads to the memory file of this checkout
+ok   - A private local memory file is created
+skip - file modes do not exist on Windows
+ok   - A second setup run finishes
+ok   - A second setup run keeps the entries of the local memory file
+ok   - A second setup run keeps the link
+ok   - Setup in request mode finishes
+ok   - Setup in request mode links the shared memory
+ok   - Setup finishes when a local memory file exists
+ok   - An existing local memory file keeps its text
+ok   - A different file in place of the link stops setup
+ok   - A different file in place of the link is kept
+ok   - A different file in place of the link is not turned into a link
+ok   - Setup with the backup option finishes
+ok   - Setup with the backup option puts the link in place
+ok   - Setup with the backup option keeps the different file as a backup
+ok   - The backup has the old text
+passed=17 failed=0
+PASS test-memory-setup.ps1
+::endgroup::
+ran=1 failed=0
