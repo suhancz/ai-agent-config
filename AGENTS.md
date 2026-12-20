@@ -43,4 +43,5 @@ These rules apply to work in every repository and project, including those whose
 - [Where instructions live](instructions/all-agents-fetch-and-placement.instructions.md#where-instructions-live): general instructions go to the instructions directory, agent-specific ones to the adapter.
 - [Executable intent and script maintenance](instructions/all-agents-scripts-and-quota.instructions.md#executable-intent-and-all-agent-script-maintenance): keep the executable manifest and Git modes exact.
 - [Environment and untestable environments](instructions/all-agents-environment-and-assumptions.instructions.md): environment settings stay private, and untested assumptions are labeled assumed-compatible.
+- [Mistakes and self-improvement](instructions/all-agents-environment-and-assumptions.instructions.md#mistakes-and-self-improvement): when you realize you made a mistake (a wrong guess, a typo, a wrong command or edit), say so, fix it, and record a generic lesson in the same task.
 - [Versioning](instructions/all-agents-versioning.instructions.md): date versions YYYY.MM.DD.N in a VERSION file unless the user or the repository says otherwise.

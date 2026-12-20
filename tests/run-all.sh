@@ -1,16 +1,17 @@
 #!/usr/bin/env bash
-# Usage: run-all.sh                     run every tests/test-*.sh one after another
+# Usage: run-all.sh                     run every tests/test-*.sh and tests/test-*.ps1 one after another
 #        run-all.sh --category NAME     run the tests of one category
 #        run-all.sh --only TEST         run one test script (a CI matrix job)
 #        run-all.sh --plan              check tests/categories.txt and print
 #                                       {category: [tests]} as JSON
 #        run-all.sh --check-categories  check tests/categories.txt only
+# A PowerShell test (test-*.ps1) runs with pwsh.
 set -uo pipefail
 
 dir="$(cd "$(dirname "$0")" && pwd)"
 map="$dir/categories.txt"
 shopt -s nullglob
-all=("$dir"/test-*.sh)
+all=("$dir"/test-*.sh "$dir"/test-*.ps1)
 [ "${#all[@]}" -gt 0 ] || { echo "::error::no tests found in $dir"; exit 1; }
 
 check_categories() {
@@ -34,6 +35,18 @@ check_categories() {
   return "$status"
 }
 
+run_test() {
+  local t="$1" script
+  case "$t" in
+    *.ps1)
+      script="$t"
+      if command -v cygpath >/dev/null 2>&1; then script="$(cygpath -w "$t")"; fi
+      pwsh -NoProfile -File "$script"
+      ;;
+    *) bash "$t" ;;
+  esac
+}
+
 tests=("${all[@]}")
 case "${1:-}" in
   --check-categories)
@@ -49,7 +62,7 @@ case "${1:-}" in
     [ -n "${2:-}" ] || { echo "::error::--only needs a test script name"; exit 1; }
     case "$2" in
       */*) echo "::error::--only takes a file name, not a path: $2"; exit 1 ;;
-      test-*.sh) ;;
+      test-*.sh | test-*.ps1) ;;
       *) echo "::error::not a test script name: $2"; exit 1 ;;
     esac
     [ -f "$dir/$2" ] || { echo "::error::no such test: $2"; exit 1; }
@@ -74,7 +87,7 @@ failed=()
 for t in "${tests[@]}"; do
   name="$(basename "$t")"
   echo "::group::$name"
-  if bash "$t"; then
+  if run_test "$t"; then
     echo "PASS $name"
   else
     echo "::error file=tests/$name::$name failed"

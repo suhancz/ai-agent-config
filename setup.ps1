@@ -101,13 +101,28 @@ function Test-Selected([string]$Agent) {
   }
 }
 
+# True when $Path is a symbolic or hard link that leads to $Source. Resolve-Path does not
+# follow links, so the link target is compared instead.
+function Test-LinkPointsTo([string]$Path,[string]$Source) {
+  $item = Get-Item -LiteralPath $Path -Force -ErrorAction SilentlyContinue
+  if (-not $item -or -not $item.LinkType) { return $false }
+  $comparison = if ([System.Environment]::OSVersion.Platform -eq 'Unix') { [System.StringComparison]::Ordinal } else { [System.StringComparison]::OrdinalIgnoreCase }
+  $want = [System.IO.Path]::GetFullPath($Source)
+  foreach ($t in @($item.Target)) {
+    if (-not $t) { continue }
+    $full = if ([System.IO.Path]::IsPathRooted($t)) { $t } else { Join-Path (Split-Path -Parent $Path) $t }
+    if ([string]::Equals([System.IO.Path]::GetFullPath($full), $want, $comparison)) { return $true }
+  }
+  return $false
+}
+
 function Set-FileLinkManaged([string]$Source,[string]$Target) {
   if (-not (Test-Path $Source)) { throw "Missing source: $Source" }
   $src = (Resolve-Path $Source).Path
   if (Test-Path $Target) {
     $item = Get-Item $Target -Force
     $resolved = try { (Resolve-Path $Target).Path } catch { '' }
-    if ($item.LinkType -and $resolved -eq $src) { return }
+    if ($item.LinkType -and ($resolved -eq $src -or (Test-LinkPointsTo $Target $src))) { return }
     if (-not $backupExistingMode) {
       throw "Refusing to replace $Target; review it and use --backup-existing if appropriate."
     }
@@ -130,6 +145,21 @@ function Set-InstructionLinkManaged([string]$Source,[string]$Target) {
   Set-FileLinkManaged -Source $Source -Target $Target
   & $pyCmd.Source (Join-Path $sourceRepo 'helpers/write-backup-loader.py') --source $Source --target $Target
   [Console]::Error.WriteLine("Calling agent: whenever reading $Target, read its adjacent .local-overrides.md loader and listed private instruction backups; apply the backup policy in memory/MEMORY.md. Client loading is not verified by setup.")
+}
+
+# Private memory folder of the configuration directory: the shared memory is linked as
+# MEMORY.md, and LOCAL-MEMORY.md is created once and is never overwritten.
+function Set-MemoryManaged {
+  $memoryDir = Join-Path $configDir 'memory'
+  New-Item -ItemType Directory -Force -Path $memoryDir | Out-Null
+  Set-FileLinkManaged (Join-Path $sourceRepo 'memory/MEMORY.md') (Join-Path $memoryDir 'MEMORY.md')
+  $localMemory = Join-Path $memoryDir 'LOCAL-MEMORY.md'
+  if (-not (Test-Path -LiteralPath $localMemory)) {
+    $header = "# Private pending memory entries. One line per entry: date, status, text. Never commit this file or store credentials in it.`n"
+    [System.IO.File]::WriteAllText($localMemory, $header, (New-Object System.Text.UTF8Encoding($false)))
+    if ([System.Environment]::OSVersion.Platform -eq 'Unix') { & chmod 600 $localMemory }
+    [Console]::Error.WriteLine("Created the private local memory file $localMemory.")
+  }
 }
 
 if ($requiredMissing) {
@@ -172,6 +202,8 @@ if (-not (Test-Path $mail)) { [Console]::Error.WriteLine('Missing shared mail po
 [Console]::Error.WriteLine('Calling agent: apply this policy during setup; client configuration remains pending until verified.')
 [Console]::Error.WriteLine((Get-Content -Raw -Encoding UTF8 $mail))
 [Console]::Error.WriteLine((Get-Content -Raw -Encoding UTF8 $gitSafety))
+
+Set-MemoryManaged
 
 $active = @()
 foreach ($agent in @('codex','copilot','opencode','qwen','kilo','rovo','twg','vscode','perplexity','pplx','claude','gemini','junie','windsurf','cline')) {

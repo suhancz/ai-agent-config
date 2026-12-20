@@ -36,6 +36,7 @@ runs:
         fi
         name="${TEST#test-}"
         name="${name%.sh}"
+        name="${name%.ps1}"
         {
           echo "result of the test: ${TEST_STATUS}"
           echo "test: ${TEST}"

@@ -34,6 +34,12 @@ Keep the private allowlist at `${XDG_CONFIG_HOME:-$HOME/.config}/ai-agent-config
 
 Only selected surfaces receive managed files. Deselecting a surface does not remove its old files. Additional adapter-owned installers may have their own scope; review the adapter's documented behavior rather than assuming this allowlist controls third-party installers.
 
+## Private memory folder
+
+Setup links the canonical shared memory, `memory/MEMORY.md`, as `MEMORY.md` into the `memory` folder of the private configuration directory, `${XDG_CONFIG_HOME:-$HOME/.config}/ai-agent-config/memory/`. It also creates the private file `LOCAL-MEMORY.md` there once, with mode 0600 on Linux and macOS. Agents read the linked file when they cannot find the checkout, and they keep memory entries that they cannot publish in the local file; see the [local fallback section](memory/MEMORY.md#local-fallback-memory).
+
+Setup never overwrites or empties `LOCAL-MEMORY.md`. A different file at the link path stops setup, and `--backup-existing` moves it to a timestamped backup after the same review as for any other managed link. The step runs in every mode, also when no agent is selected. On Windows, `setup.ps1` does the same, and the permissions of the user profile protect the local file, because mode 0600 does not apply there.
+
 ## Private backup overrides
 
 Selected main instruction files remain links to canonical sources. Setup generates `<main-filename>.local-overrides.md` beside each live instruction file, including request-time reruns. It records explicit ordered backup paths, not their contents, in a mode-0600 local file. The helper refuses tracked loaders, symlink loader paths, and unmanaged conflicts, and preserves notes outside its managed block.

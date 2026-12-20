@@ -1,0 +1,50 @@
+name: tests-setup-powershell
+
+# Tests of the memory step of setup.ps1 on Windows, the system that the script is made
+# for: one parallel job per test script. Called by tests.yml, which passes the test names
+# as a JSON array. The masked log of every test goes to the folder setup-windows of
+# ci-results.
+
+on:
+  workflow_call:
+    inputs:
+      tests:
+        description: JSON array of test script names
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  setup-powershell:
+    name: ${{ matrix.test }} on windows
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    strategy:
+      fail-fast: false
+      matrix:
+        test: ${{ fromJSON(inputs.tests) }}
+    steps:
+      - name: Keep the line endings of the repository
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run the test
+        env:
+          TEST: ${{ matrix.test }}
+        run: |
+          set -o pipefail
+          mkdir -p "${RUNNER_TEMP}/raw"
+          bash tests/run-all.sh --only "$TEST" 2>&1 | tee "${RUNNER_TEMP}/raw/${TEST}.raw"
+      - name: Mask the log and upload it
+        if: ${{ always() }}
+        uses: ./.github/actions/test-log
+        with:
+          category: setup-windows
+          test: ${{ matrix.test }}
+          status: ${{ job.status }}
