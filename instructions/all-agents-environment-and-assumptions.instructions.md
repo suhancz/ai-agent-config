@@ -21,3 +21,14 @@ Keep private host selections in the existing agents allowlist and standalone TWG
 Proceed by analogy with existing code when a client/environment cannot be tested: reuse supported parameters, runtimes, privacy, error handling, and setup conventions. Document the source analogy and exact assumption as assumed-compatible/unverified. Do not turn that assumption into a passed test, real quota measurement, authenticated identity, ticket result, mail submission, or delivered report. Platform gates and privacy rules remain binding.
 
 The generic tracker reuses the existing parser/log/forecast design; mail reuses send-completion-report.py; Jira reuses approved connector/TWG discovery. Repeated-prompt, new-session, client authentication, connector delivery, and actual provider behavior remain separate real-environment checks.
+
+## Mistakes and self-improvement
+
+- Whenever an agent realizes it made a mistake, it says so plainly, fixes it, and records the generic lesson below in the same task. Mistakes include wrong guesses (a path, name, version, cause, or state assumed instead of checked), typos, wrong commands, options, or edits, misread results, and wrong claims.
+- A lesson is one concise bullet: what went wrong, how it was found, and the check that avoids it. Check the existing bullets first and do not duplicate them. Lessons that belong to one repository go to that repository's own instructions or memory file.
+- Read the lessons before acting. Verify at the source (list the directory, read the producing script, run the command) instead of guessing, and reread your own edits for typos before every push.
+- The sensitive-data exclusions apply: no names, paths, hosts, or other identifying detail. If the write is blocked, report the lesson as pending and do not claim it was saved.
+
+### Lessons from mistakes
+
+- A report file path was guessed from naming habit and was wrong. The publishing workflow and script define the layout, so read them or list the tree before reading a report.

@@ -1,0 +1,13 @@
+## Summary (ELI5)
+
+When an AI agent notices that it made a mistake, such as a wrong guess or a typo, it now says so, fixes it, and writes down a short lesson so that it does not repeat the mistake. This applies to every agent that uses this repository.
+
+## What changed
+
+- Added the section "Mistakes and self-improvement" to the environment and assumptions rules of the all-agent contract.
+- Added the first lesson: read the publishing workflow or list the tree instead of guessing a report path.
+- Raised `VERSION` to 2026.12.20.1 so the merge publishes a release.
+
+## What you need to do
+
+Nothing
