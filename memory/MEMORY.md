@@ -48,6 +48,10 @@ Read this file whenever the user asks for something, together with the canonical
 Agents record here the generic, non-sensitive lessons that they learned from their own mistakes and from CI runs, one concise bullet per lesson: what went wrong, how it was found, and the check that avoids it. Check the existing bullets first and do not duplicate them. Read them before acting.
 
 - A report file path was guessed from naming habit and was wrong. The publishing workflow and script define the layout, so read them or list the tree before reading a report.
+- The cause of a lint failure was guessed (long lines in general) before the log was read. The real output named one rule and one line. Read the real output first, then fix.
+- Two small fixes were pushed one after another, and each push cancelled the running long full build, so no full build finished. Run the local linters first, batch the fixes, push once, and wait for the long build.
+- File readers cut large CI log files short. Read them in offset slices, and find the error by its timestamp and the log line numbers from the summary.
+- The lessons were recorded only after the user asked. Record them in the same commit as the fix that taught them.
 
 ## Lessons from linter outputs
 
@@ -58,6 +62,9 @@ Agents record here the generic, non-sensitive lessons that they learned from rea
 - Terms that `NATURAL_LANGUAGE` rejected, with the wording that passes: `Code Base` (write `codebase`), `linter warning` (write `linting warning`), `file name` and `file names` (write `filename` and `filenames`), `lint rule` (write `linter rule`), `host names` (write `hostnames`), and lowercase `bash` in running text (write `Bash`).
 - It also rejected all-capitals `Ansible` or `EditorConfig` and plain-text tool names that look like product names: put the names of linters and tools in code spans, and quote a rejected term only inside a code span.
 - `yamllint` only warns with the `Super-Linter` defaults (line length over 80, spaces inside braces, indentation), and `Prettier` decides the YAML style, so do not fix these warnings by hand.
+- `Super-Linter` `markdownlint` (0.37.0 in the observed log): the `MD013` limit was 400 characters, not 80, and one over-long list line (448) failed the job. Measure long lines before pushing; a repository configuration may disable the rule.
+- `NATURAL_LANGUAGE` (`textlint` terminology) also rejects lowercase `ok` in running text: write `OK`. Literal log output goes in code spans.
+- A lint job on a pull request event checks every file changed against the base branch, while a push event checks only the files of the pushed commit. Old findings in earlier-changed files first appear in the pull request run, so run the linters on all changed files before the first push.
 
 ## Setup instruction backups and private explicit loaders
 
