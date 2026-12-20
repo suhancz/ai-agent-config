@@ -123,11 +123,11 @@
     "name": "POWERSHELL-9",
     "group": "POWERSHELL",
     "tool": "pwsh",
-    "exit": "19",
-    "passed": false,
+    "exit": "0",
+    "passed": true,
     "log": "linters/POWERSHELL-9.log",
     "json": "linters/POWERSHELL-9.json",
-    "bytes": 6812
+    "bytes": 334
   },
   {
     "name": "POWERSHELL-10",
