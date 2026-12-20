@@ -52,6 +52,7 @@ Agents record here the generic, non-sensitive lessons that they learned from the
 - Two small fixes were pushed one after another, and each push cancelled the running long full build, so no full build finished. Run the local linters first, batch the fixes, push once, and wait for the long build.
 - File readers cut large CI log files short. Read them in offset slices, and find the error by its timestamp and the log line numbers from the summary.
 - The lessons were recorded only after the user asked. Record them in the same commit as the fix that taught them.
+- A lint failure was blamed on a linter that had already been fixed, because the job log could not be read. The commit statuses of the head commit list every linter with its own result, and the failed one was a different linter. When a job log cannot be read, read the per-linter commit statuses before naming a cause, and label any cause that no output confirms as a suspicion.
 
 ## Lessons from linter outputs
 
