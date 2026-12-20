@@ -1,0 +1,22 @@
+result of the test: success
+test: test-mask-log.sh
+category: masking-macos
+commit: 6f9316b0a6668d3ea3f6da4fbd7bd0d404d64f93
+run: https://github.com/suhancz/ai-agent-config/actions/runs/50576817683
+
+::group::test-mask-log.sh
+ok   - A password in lower case is hidden
+ok   - A password in capital letters is hidden
+ok   - A token with mixed letters is hidden
+ok   - A bearer *** is hidden
+ok   - A bearer *** in capital letters is hidden
+ok   - A basic *** is hidden
+ok   - An API key in quotes is hidden
+ok   - A password inside a link is hidden
+ok   - A GitHub token is hidden
+ok   - An email address is hidden
+ok   - Ordinary text is not changed
+passed=11 failed=0
+PASS test-mask-log.sh
+::endgroup::
+ran=1 failed=0

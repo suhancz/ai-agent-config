@@ -1,8 +1,8 @@
 result of the test: success
 test: test-memory-setup.sh
 category: setup-linux
-commit: 6f8c0bf68f36f2d4c9c9f3a13a77c0c479c8a253
-run: https://github.com/suhancz/ai-agent-config/actions/runs/50576251906
+commit: 6f9316b0a6668d3ea3f6da4fbd7bd0d404d64f93
+run: https://github.com/suhancz/ai-agent-config/actions/runs/50576817683
 
 ::group::test-memory-setup.sh
 ok   - Setup with no agent selected still finishes
