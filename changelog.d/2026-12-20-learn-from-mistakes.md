@@ -5,6 +5,7 @@ When an AI agent notices that it made a mistake, such as a wrong guess or a typo
 ## What changed
 
 - Added the section "Mistakes and self-improvement" to the environment and assumptions rules of the all-agent contract.
+- Linked the new rule from the list of rules in `AGENTS.md`.
 - Added the first lesson: read the publishing workflow or list the tree instead of guessing a report path.
 - Raised `VERSION` to 2026.12.20.1 so the merge publishes a release.
 
