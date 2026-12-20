@@ -2,8 +2,8 @@ result of the lint job: success
 result of the regression tests: success
 tested commit: e6281cba09580930a9be154ea6658f4ffa5f0d86
 branch: agent/memory-ci-lint-lessons
-event: push
-run: https://github.com/suhancz/ai-agent-config/actions/runs/50636826789
+event: pull_request
+run: https://github.com/suhancz/ai-agent-config/actions/runs/50636864419
 
 linter runs: 16, failed: 0
 details: index.json, one file per run in lint/linters/
