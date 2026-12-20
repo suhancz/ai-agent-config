@@ -25,6 +25,7 @@ jobs:
       sync: ${{ steps.plan.outputs.sync }}
       setup_unix: ${{ steps.plan.outputs.setup_unix }}
       setup_powershell: ${{ steps.plan.outputs.setup_powershell }}
+      masking: ${{ steps.plan.outputs.masking }}
     steps:
       - uses: actions/checkout@v4
       - name: Check the categories and build the matrices
@@ -33,7 +34,7 @@ jobs:
           set -euo pipefail
           plan="$(bash tests/run-all.sh --plan)"
           echo "plan: ${plan}"
-          known="changelog exec-perms sync setup-unix setup-powershell"
+          known="changelog exec-perms sync setup-unix setup-powershell masking"
           for c in $(jq -r 'keys[]' <<< "$plan"); do
             case " $known " in
               *" $c "*) ;;
@@ -76,8 +77,14 @@ jobs:
     with:
       tests: ${{ needs.plan.outputs.setup_powershell }}
 
+  masking:
+    needs: plan
+    uses: ./.github/workflows/tests-masking.yml
+    with:
+      tests: ${{ needs.plan.outputs.masking }}
+
   tests:
-    needs: [plan, changelog, exec-perms, sync, setup-unix, setup-powershell]
+    needs: [plan, changelog, exec-perms, sync, setup-unix, setup-powershell, masking]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
@@ -91,7 +98,7 @@ jobs:
           done
 
   report:
-    needs: [changelog, exec-perms, sync, setup-unix, setup-powershell]
+    needs: [changelog, exec-perms, sync, setup-unix, setup-powershell, masking]
     # Never for pull requests from forks, which get no write token. A failure
     # to publish never changes the result of the tests.
     if: ${{ !cancelled() && github.event.pull_request.head.repo.full_name == github.repository }}

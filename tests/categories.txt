@@ -10,3 +10,4 @@ exec-perms        test-fix-exec-perms.sh
 sync              test-sync-helpers.sh
 setup-unix        test-memory-setup.sh
 setup-powershell  test-memory-setup.ps1
+masking           test-mask-log.sh
