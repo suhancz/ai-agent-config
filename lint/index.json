@@ -7,7 +7,7 @@
     "passed": true,
     "log": "linters/BASH-1.log",
     "json": "linters/BASH-1.json",
-    "bytes": 1071
+    "bytes": 1116
   },
   {
     "name": "GITHUB_ACTIONS-1",
@@ -17,7 +17,7 @@
     "passed": true,
     "log": "linters/GITHUB_ACTIONS-1.log",
     "json": "linters/GITHUB_ACTIONS-1.json",
-    "bytes": 592
+    "bytes": 712
   },
   {
     "name": "JAVASCRIPT_ES-1",
@@ -57,7 +57,7 @@
     "passed": true,
     "log": "linters/POWERSHELL-2.log",
     "json": "linters/POWERSHELL-2.json",
-    "bytes": 333
+    "bytes": 338
   },
   {
     "name": "POWERSHELL-3",
@@ -67,7 +67,7 @@
     "passed": true,
     "log": "linters/POWERSHELL-3.log",
     "json": "linters/POWERSHELL-3.json",
-    "bytes": 338
+    "bytes": 333
   },
   {
     "name": "POWERSHELL-4",
@@ -77,7 +77,7 @@
     "passed": true,
     "log": "linters/POWERSHELL-4.log",
     "json": "linters/POWERSHELL-4.json",
-    "bytes": 335
+    "bytes": 340
   },
   {
     "name": "POWERSHELL-5",
@@ -87,7 +87,7 @@
     "passed": true,
     "log": "linters/POWERSHELL-5.log",
     "json": "linters/POWERSHELL-5.json",
-    "bytes": 336
+    "bytes": 335
   },
   {
     "name": "POWERSHELL-6",
@@ -97,7 +97,7 @@
     "passed": true,
     "log": "linters/POWERSHELL-6.log",
     "json": "linters/POWERSHELL-6.json",
-    "bytes": 340
+    "bytes": 336
   },
   {
     "name": "POWERSHELL-7",
@@ -107,7 +107,7 @@
     "passed": true,
     "log": "linters/POWERSHELL-7.log",
     "json": "linters/POWERSHELL-7.json",
-    "bytes": 331
+    "bytes": 328
   },
   {
     "name": "POWERSHELL-8",
@@ -117,16 +117,26 @@
     "passed": true,
     "log": "linters/POWERSHELL-8.log",
     "json": "linters/POWERSHELL-8.json",
-    "bytes": 328
+    "bytes": 331
   },
   {
     "name": "POWERSHELL-9",
     "group": "POWERSHELL",
     "tool": "pwsh",
-    "exit": "0",
-    "passed": true,
+    "exit": "19",
+    "passed": false,
     "log": "linters/POWERSHELL-9.log",
     "json": "linters/POWERSHELL-9.json",
+    "bytes": 6812
+  },
+  {
+    "name": "POWERSHELL-10",
+    "group": "POWERSHELL",
+    "tool": "pwsh",
+    "exit": "0",
+    "passed": true,
+    "log": "linters/POWERSHELL-10.log",
+    "json": "linters/POWERSHELL-10.json",
     "bytes": 316
   },
   {
@@ -147,6 +157,6 @@
     "passed": true,
     "log": "linters/YAML-1.log",
     "json": "linters/YAML-1.json",
-    "bytes": 758
+    "bytes": 878
   }
 ]
