@@ -1,8 +1,8 @@
 result of the test: success
 test: test-mask-log.sh
 category: masking-macos
-commit: e6281cba09580930a9be154ea6658f4ffa5f0d86
-run: https://github.com/suhancz/ai-agent-config/actions/runs/50636864410
+commit: 1fb236732a9f6629bc56ef8d851f14cbe3a0067e
+run: https://github.com/suhancz/ai-agent-config/actions/runs/50637679437
 
 ::group::test-mask-log.sh
 ok   - A password in lower case is hidden
