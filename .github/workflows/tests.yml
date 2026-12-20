@@ -23,6 +23,8 @@ jobs:
       changelog: ${{ steps.plan.outputs.changelog }}
       exec_perms: ${{ steps.plan.outputs.exec_perms }}
       sync: ${{ steps.plan.outputs.sync }}
+      setup_unix: ${{ steps.plan.outputs.setup_unix }}
+      setup_powershell: ${{ steps.plan.outputs.setup_powershell }}
     steps:
       - uses: actions/checkout@v4
       - name: Check the categories and build the matrices
@@ -31,7 +33,7 @@ jobs:
           set -euo pipefail
           plan="$(bash tests/run-all.sh --plan)"
           echo "plan: ${plan}"
-          known="changelog exec-perms sync"
+          known="changelog exec-perms sync setup-unix setup-powershell"
           for c in $(jq -r 'keys[]' <<< "$plan"); do
             case " $known " in
               *" $c "*) ;;
@@ -62,8 +64,20 @@ jobs:
     with:
       tests: ${{ needs.plan.outputs.sync }}
 
+  setup-unix:
+    needs: plan
+    uses: ./.github/workflows/tests-setup-unix.yml
+    with:
+      tests: ${{ needs.plan.outputs.setup_unix }}
+
+  setup-powershell:
+    needs: plan
+    uses: ./.github/workflows/tests-setup-powershell.yml
+    with:
+      tests: ${{ needs.plan.outputs.setup_powershell }}
+
   tests:
-    needs: [plan, changelog, exec-perms, sync]
+    needs: [plan, changelog, exec-perms, sync, setup-unix, setup-powershell]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
@@ -77,7 +91,7 @@ jobs:
           done
 
   report:
-    needs: [changelog, exec-perms, sync]
+    needs: [changelog, exec-perms, sync, setup-unix, setup-powershell]
     # Never for pull requests from forks, which get no write token. A failure
     # to publish never changes the result of the tests.
     if: ${{ !cancelled() && github.event.pull_request.head.repo.full_name == github.repository }}
