@@ -1,8 +1,8 @@
 result of the test: success
 test: test-memory-setup.ps1
 category: setup-windows
-commit: 9ae0f31f0ac7f8de570ccaddaad57a5142b8a2ee
-run: https://github.com/suhancz/ai-agent-config/actions/runs/50680902565
+commit: 648c059a29650bf9a49a3b8a879302d4b302900a
+run: https://github.com/suhancz/ai-agent-config/actions/runs/50958728388
 
 ::group::test-memory-setup.ps1
 ok   - Setup with no agent selected still finishes
