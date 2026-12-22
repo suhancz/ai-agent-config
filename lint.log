@@ -1,9 +1,9 @@
 result of the lint job: success
 result of the regression tests: success
-tested commit: 648c059a29650bf9a49a3b8a879302d4b302900a
-branch: fix/exec-permissions-race
+tested commit: 348bbc288ae9559f083891f3de6524d1bf3d1f4c
+branch: main
 event: push
-run: https://github.com/suhancz/ai-agent-config/actions/runs/50958684510
+run: https://github.com/suhancz/ai-agent-config/actions/runs/50959829339
 
 linter runs: 16, failed: 0
 details: index.json, one file per run in lint/linters/
