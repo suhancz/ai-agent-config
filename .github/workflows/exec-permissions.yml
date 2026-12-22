@@ -15,10 +15,12 @@ jobs:
   exec-permissions:
     runs-on: ubuntu-latest
     steps:
+      # The commit of the event, not the tip of the branch: the fix is made on
+      # what was checked, and a branch that moved since is noticed below
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          ref: ${{ github.event.pull_request.head.ref }}
+          ref: ${{ github.event.pull_request.head.sha }}
           repository: ${{ github.event.pull_request.head.repo.full_name }}
 
       - name: Check only (fork PRs)
@@ -27,11 +29,32 @@ jobs:
 
       - name: Fix and push (same-repo PRs)
         if: github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
+          # True when the branch is no longer at the commit that was checked:
+          # another run or a person pushed first, and the check of the new
+          # commit takes over
+          branch_moved() {
+            git fetch origin "$HEAD_REF"
+            [ "$(git rev-parse FETCH_HEAD)" != "$HEAD_SHA" ]
+          }
           bash scripts/fix-exec-perms.sh fix
           if ! git diff --cached --quiet; then
+            # Look at the branch again just before the commit
+            if branch_moved; then
+              echo 'The branch moved before the commit; a newer run takes over.'
+              exit 0
+            fi
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git commit -m "ci: set executable bit on files with a shebang"
-            git push
+            if ! git push origin "HEAD:refs/heads/$HEAD_REF"; then
+              if branch_moved; then
+                echo 'The branch moved during the push; a newer run takes over.'
+                exit 0
+              fi
+              exit 1
+            fi
           fi
