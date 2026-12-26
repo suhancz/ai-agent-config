@@ -1,0 +1,40 @@
+name: Commit messages
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: commit-messages-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  commitlint:
+    name: Check the commit messages
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the pull request history
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install commitlint
+        run: npm install --no-save --no-package-lock @commitlint/cli @commitlint/config-conventional
+      - name: Lint the messages of the commits of the pull request
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        # Commits of the repair bots are not checked here.
+        run: |
+          set -euo pipefail
+          failed=0
+          shas="$(git rev-list --no-merges --perl-regexp --author='^((?!github-actions).)*$' "$BASE_SHA..$HEAD_SHA")"
+          for sha in $shas; do
+            echo "Checking $sha"
+            git log -1 --format=%B "$sha" | npx --no-install commitlint --config .commitlintrc.yml || failed=1
+          done
+          exit "$failed"

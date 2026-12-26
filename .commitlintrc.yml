@@ -1,0 +1,4 @@
+---
+# Conventional Commits; see instructions/all-agents-commit-messages.instructions.md
+extends:
+  - "@commitlint/config-conventional"
