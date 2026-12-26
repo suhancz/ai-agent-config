@@ -1,8 +1,8 @@
 result of the test: success
 test: test-memory-setup.sh
 category: setup-macos
-commit: fcd52b4e144935d4217bdd069e8e2cb94f28c0f8
-run: https://github.com/suhancz/ai-agent-config/actions/runs/51956973149
+commit: eea6cfe15aeb005487611130b3e221f880ad2481
+run: https://github.com/suhancz/ai-agent-config/actions/runs/51991232807
 
 ::group::test-memory-setup.sh
 ok   - Setup with no agent selected still finishes
