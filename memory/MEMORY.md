@@ -53,6 +53,7 @@ Agents record here the generic, non-sensitive lessons that they learned from the
 - File readers cut large CI log files short. Read them in offset slices, and find the error by its timestamp and the log line numbers from the summary.
 - The lessons were recorded only after the user asked. Record them in the same commit as the fix that taught them.
 - A lint failure was blamed on a linter that had already been fixed, because the job log could not be read. The commit statuses of the head commit list every linter with its own result, and the failed one was a different linter. When a job log cannot be read, read the per-linter commit statuses before naming a cause, and label any cause that no output confirms as a suspicion.
+- Workflow runs can wait for approval, or never start for a commit that a bot pushed with the default token. The check list of the head commit showed only lint results and no test jobs, and the wait was taken for slow CI for over an hour. At the start of every CI check, compare the workflows that the repository defines for pull requests with the checks listed for the head commit. When test workflows are missing, say at once that they may wait for approval (an agent without Actions tools cannot see or approve them; the user approves them in the web UI) or that no run was triggered, and offer an empty commit by the agent. Do not wait and poll.
 
 ## Lessons from linter outputs
 
