@@ -73,7 +73,7 @@ jobs:
       contents: write
     with:
       tests: ${{ needs.plan.outputs.sync }}
-      systems: '[{"runner":"ubuntu-latest","label":" on linux","folder":"sync-linux"},{"runner":"macos-latest","label":" on macos","folder":"sync-macos"}]'
+      systems: '[{"runner":"ubuntu-latest","label":" on linux","folder":"sync-linux"},{"runner":"macos-15","label":" on macos","folder":"sync-macos"}]'
 
   setup-unix:
     needs: plan
@@ -82,7 +82,7 @@ jobs:
       contents: write
     with:
       tests: ${{ needs.plan.outputs.setup_unix }}
-      systems: '[{"runner":"ubuntu-latest","label":" on linux","folder":"setup-linux"},{"runner":"macos-latest","label":" on macos","folder":"setup-macos"}]'
+      systems: '[{"runner":"ubuntu-latest","label":" on linux","folder":"setup-linux"},{"runner":"macos-15","label":" on macos","folder":"setup-macos"}]'
 
   setup-powershell:
     needs: plan
@@ -100,7 +100,7 @@ jobs:
       contents: write
     with:
       tests: ${{ needs.plan.outputs.masking }}
-      systems: '[{"runner":"ubuntu-latest","label":" on linux","folder":"masking-linux"},{"runner":"macos-latest","label":" on macos","folder":"masking-macos"}]'
+      systems: '[{"runner":"ubuntu-latest","label":" on linux","folder":"masking-linux"},{"runner":"macos-15","label":" on macos","folder":"masking-macos"}]'
 
   tests:
     needs: [plan, changelog, exec-perms, sync, setup-unix, setup-powershell, masking]
