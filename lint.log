@@ -1,13 +1,12 @@
-result of the lint job: failure
-result of the regression tests: skipped
-tested commit: 360e7f209c4921bfb05d528c6add41155aed3a40
+result of the lint job: success
+result of the regression tests: success
+tested commit: 760636147e2abdb932e2454cc98905e50d902298
 branch: docs/linter-lessons-release
 event: pull_request
-run: https://github.com/suhancz/ai-agent-config/actions/runs/52443124701
+run: https://github.com/suhancz/ai-agent-config/actions/runs/52443454341
 
-linter runs: 18, failed: 2
+linter runs: 18, failed: 0
 details: index.json, one file per run in lint/linters/
 
 === failed linters ===
-BASH-1 (shellcheck) exit 1 -> lint/linters/BASH-1.log
-POWERSHELL-9 (pwsh) exit 11 -> lint/linters/POWERSHELL-9.log
+none

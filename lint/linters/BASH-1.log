@@ -1,14 +1,7 @@
-command: shellcheck --color --rcfile /action/lib/.automation/.shellcheckrc /github/workspace/helpers/jq-family.sh /github/workspace/helpers/codex-credit-status.sh /github/workspace/helpers/mask-log.sh /github/workspace/helpers/opencode-setup.sh /github/workspace/helpers/copilot-credit-status.sh /github/workspace/helpers/rovo-request.sh /github/workspace/helpers/perplexity-search.sh /github/workspace/helpers/publish-ci-log.sh /github/workspace/helpers/twg-setup.sh /github/workspace/setup.sh /github/workspace/scripts/check-changelog.sh /github/workspace/scripts/compile-changelog.sh /github/workspace/tests/run-all.sh /github/workspace/scripts/fix-exec-perms.sh /github/workspace/tests/test-compile-changelog.sh /github/workspace/tests/test-sync-helpers.sh /github/workspace/scripts/fold-and-push.sh /github/workspace/tests/test-fix-exec-perms.sh /github/workspace/scripts/fold-changelog.sh /github/workspace/tests/test-fold-and-push.sh /github/workspace/tests/test-fold-changelog.sh /github/workspace/scripts/sync-helpers.sh /github/workspace/tests/test-mask-log.sh /github/workspace/tests/test-memory-setup.sh
-exit: 1
+command: shellcheck --color --rcfile /action/lib/.automation/.shellcheckrc /github/workspace/helpers/jq-family.sh /github/workspace/helpers/codex-credit-status.sh /github/workspace/helpers/mask-log.sh /github/workspace/helpers/opencode-setup.sh /github/workspace/helpers/rovo-request.sh /github/workspace/helpers/copilot-credit-status.sh /github/workspace/helpers/perplexity-search.sh /github/workspace/helpers/publish-ci-log.sh /github/workspace/helpers/twg-setup.sh /github/workspace/setup.sh /github/workspace/scripts/check-changelog.sh /github/workspace/scripts/compile-changelog.sh /github/workspace/tests/run-all.sh /github/workspace/scripts/fix-exec-perms.sh /github/workspace/tests/test-compile-changelog.sh /github/workspace/tests/test-sync-helpers.sh /github/workspace/scripts/fold-and-push.sh /github/workspace/tests/test-fix-exec-perms.sh /github/workspace/scripts/fold-changelog.sh /github/workspace/tests/test-fold-and-push.sh /github/workspace/tests/test-fold-changelog.sh /github/workspace/scripts/sync-helpers.sh /github/workspace/tests/test-mask-log.sh /github/workspace/tests/test-memory-setup.sh
+exit: 0
 
 === stdout ===
-
-In /github/workspace/tests/test-sync-helpers.sh line 34:
-list_ps="$(sed -n '/^\$files = @(/,/^)/p' "$root/scripts/sync-helpers.ps1" | grep -E "^  '" | tr -d " '" | sort)"
-                  ^---------------------^ SC2016 (info): Expressions don't expand in single quotes, use double quotes for that.
-
-For more information:
-  https://www.shellcheck.net/wiki/SC2016 -- Expressions don't expand in singl...
 
 === stderr ===
 
