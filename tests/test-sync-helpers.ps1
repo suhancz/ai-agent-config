@@ -126,36 +126,37 @@ function Get-LeftoverCount([string]$Dir) {
 # The Windows script and this test list the same files
 $listed = [regex]::Match($realText, '(?ms)^\$files = @\((.*?)^\)').Groups[1].Value
 $names = [regex]::Matches($listed, "'([^']+)'") | ForEach-Object { $_.Groups[1].Value }
-Test-Case ((($names | Sort-Object) -join ',') -eq (($files | Sort-Object) -join ',')) 'sync-helpers.ps1 and this test list the same files' 'the list of sync-helpers.ps1 differs from the test'
+$sameList = (($names | Sort-Object) -join ',') -eq (($files | Sort-Object) -join ',')
+Test-Case -Condition $sameList -Good 'sync-helpers.ps1 and this test list the same files' -Bad 'the list of sync-helpers.ps1 differs from the test'
 
 $up = Join-Path $tmp 'upstream'
 New-UpstreamFolder $up
 $loc = Join-Path $tmp 'local1'
 New-LocalRepository $loc $false
-Test-Case (Invoke-Sync $loc $up) 'sync succeeds' 'sync failed'
+Test-Case -Condition (Invoke-Sync $loc $up) -Good 'sync succeeds' -Bad 'sync failed'
 
 foreach ($f in $files) {
   if ($f -eq 'scripts/sync-helpers.ps1') { continue }
   $here = Join-Path $loc $f
   $same = (Test-Path -LiteralPath $here) -and ([System.IO.File]::ReadAllText($here) -eq [System.IO.File]::ReadAllText((Join-Path $up $f)))
-  Test-Case $same "fetched: $f" "missing or different: $f"
+  Test-Case -Condition $same -Good "fetched: $f" -Bad "missing or different: $f"
 }
 
 $self = [System.IO.File]::ReadAllText((Join-Path $loc 'scripts/sync-helpers.ps1'))
-Test-Case $self.Contains('upstream-marker') 'script updated itself' 'script did not update itself'
+Test-Case -Condition $self.Contains('upstream-marker') -Good 'script updated itself' -Bad 'script did not update itself'
 
 foreach ($f in $files) {
   $mode = (git -C $loc ls-files -s -- $f) -split '\s+' | Select-Object -First 1
   if ($executable -contains $f) {
-    Test-Case ($mode -eq '100755') "index mode 100755: $f" "index mode ${mode}: $f"
+    Test-Case -Condition ($mode -eq '100755') -Good "index mode 100755: $f" -Bad "index mode ${mode}: $f"
   }
   else {
-    Test-Case ($mode -ne '100755') "not executable: $f" "wrongly executable: $f"
+    Test-Case -Condition ($mode -ne '100755') -Good "not executable: $f" -Bad "wrongly executable: $f"
   }
 }
 
-Test-Case ((Get-LeftoverCount $loc) -eq 0) 'no leftover .new files' 'leftover .new files'
-Test-Case (Invoke-Sync $loc $up) 'second run (using the updated script) succeeds' 'second run failed'
+Test-Case -Condition ((Get-LeftoverCount $loc) -eq 0) -Good 'no leftover .new files' -Bad 'leftover .new files'
+Test-Case -Condition (Invoke-Sync $loc $up) -Good 'second run (using the updated script) succeeds' -Bad 'second run failed'
 
 $up2 = Join-Path $tmp 'upstream-incomplete'
 New-UpstreamFolder $up2
@@ -163,9 +164,9 @@ Remove-Item -LiteralPath (Join-Path $up2 '.github/workflows/exec-permissions.yml
 $loc2 = Join-Path $tmp 'local2'
 New-LocalRepository $loc2 $true
 $before = Get-FolderHash $loc2
-Test-Case (-not (Invoke-Sync $loc2 $up2)) 'failed download makes sync fail' 'sync succeeded despite failed download'
-Test-Case ($before -eq (Get-FolderHash $loc2)) 'failed download leaves repo unchanged' 'repo changed after failed download'
-Test-Case ((Get-LeftoverCount $loc2) -eq 0) 'no .new files after failure' 'leftover .new after failure'
+Test-Case -Condition (-not (Invoke-Sync $loc2 $up2)) -Good 'failed download makes sync fail' -Bad 'sync succeeded despite failed download'
+Test-Case -Condition ($before -eq (Get-FolderHash $loc2)) -Good 'failed download leaves repo unchanged' -Bad 'repo changed after failed download'
+Test-Case -Condition ((Get-LeftoverCount $loc2) -eq 0) -Good 'no .new files after failure' -Bad 'leftover .new after failure'
 
 Remove-Item -Recurse -Force -LiteralPath $tmp -ErrorAction SilentlyContinue
 Write-Host "passed=$($script:pass) failed=$($script:fail)"
