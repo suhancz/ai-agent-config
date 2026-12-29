@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-set -euo pipefail
+set -Eeuo pipefail
+# A silent stop shows its line in the log
+trap 'echo "FAIL - the test stopped at line ${LINENO}"' ERR
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
 real="$root/scripts/sync-helpers.sh"

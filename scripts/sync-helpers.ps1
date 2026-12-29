@@ -47,7 +47,9 @@ try {
   }
 
   foreach ($f in $files) {
-    New-Item -ItemType Directory -Force -Path (Split-Path -Parent $f) | Out-Null
+    # A file of the repository root has no folder, and New-Item rejects an empty path
+    $parent = Split-Path -Parent $f
+    if ($parent) { New-Item -ItemType Directory -Force -Path $parent | Out-Null }
     Copy-Item -LiteralPath (Join-Path $tmp $f) -Destination "$f.new"
     Move-Item -Force -LiteralPath "$f.new" -Destination $f
     if (Test-ExecutablePath $f) {
