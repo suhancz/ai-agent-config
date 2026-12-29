@@ -4,15 +4,14 @@ name: Duplicates
 # every parent folder of it (a/b/c, a/b and a), so that the duplicates of one folder do not hide
 # behind the rest. A repeated block is removed by one shared copy, never by a higher limit or an
 # ignore entry. The config .github/linters/.jscpd.json sets the formats and paths; without it
-# jscpd runs with its defaults. Other repositories get this file and the config from the helper
-# sync, or call it with `uses`; a caller grants contents: write for the report. The sync scripts:
+# jscpd runs with its defaults. This workflow has no triggers of its own: the lint workflow of the
+# repository includes it as a job with `uses: ./.github/workflows/duplicates.yml` and
+# `permissions: contents: write` for the report, and it can be started by hand. Other repositories
+# get this file and the config from the helper sync. The sync scripts:
 # https://github.com/suhancz/ai-agent-config/blob/main/scripts/sync-helpers.sh
 # https://github.com/suhancz/ai-agent-config/blob/main/scripts/sync-helpers.ps1
 
 on:
-  push:
-    branches: ["**"]
-  pull_request:
   workflow_dispatch:
   workflow_call:
 

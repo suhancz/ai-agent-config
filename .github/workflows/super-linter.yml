@@ -170,6 +170,14 @@ jobs:
           # Workflow-token pushes do not normally trigger another pipeline.
           gh workflow run super-linter.yml --repo "$GITHUB_REPOSITORY" --ref "$TARGET_BRANCH"
 
+  duplicates:
+    name: Duplicates
+    # The included workflow limits the duplicates of every folder and publishes its own log;
+    # its report job needs the write token for the ci-results branch
+    uses: ./.github/workflows/duplicates.yml
+    permissions:
+      contents: write
+
   lint:
     name: Lint repository
     needs: check-permissions

@@ -13,7 +13,8 @@ Part of the all-agent contract in [all-agents.instructions.md](all-agents.instru
 ## The duplicate-code check
 
 - The workflow `.github/workflows/duplicates.yml` runs `jscpd` with a limit of 5 percent for the whole repository and for every folder and parent folder, on every file type that `jscpd` supports (more than 220 formats, PowerShell included). It publishes `workflows/duplicates.log` on `ci-results`.
-- The workflow is on the helper sync list. Every agent includes it in the sync of each non-work repository that has code or workflows. A repository whose lint workflow already has an equivalent per-folder step keeps that step and does not add the workflow a second time.
+- The workflow is an included file and has no triggers of its own, apart from a manual start. The lint workflow of a repository includes it as a job, `uses: ./.github/workflows/duplicates.yml` with `permissions: contents: write` for the report, as `super-linter.yml` does here, so the loop exists once and the check shows in the lint run.
+- The workflow is on the helper sync list. Every agent includes it in the sync of each non-work repository that has code or workflows, and adds the job to that repository's lint workflow. A repository whose lint workflow already has an equivalent per-folder step keeps that step and does not add the workflow a second time.
 - The workflow reads `.github/linters/.jscpd.json`, and that config is on the sync list too, so every synced repository checks the same formats and paths and the sync replaces a local copy of it. A repository config does not list formats to leave file types out.
 - A finding is never answered with a higher limit, an ignore entry or a shorter list of formats. The repeated block becomes one shared copy, as in [memory/lessons-ci-and-lint.md](../memory/lessons-ci-and-lint.md).
 - This applies to work in every repository and project, including those whose own instructions do not mention it.
