@@ -1,8 +1,8 @@
 result of the duplicates job: failure
-checked commit: e225283ecf05be6af355f6cf2197b931a7cfa439
+checked commit: f9a29ec978b6b9f72b96042bef945ad78dd54723
 branch: docs/linter-lessons-release
-event: pull_request
-run: https://github.com/suhancz/ai-agent-config/actions/runs/52441512170
+event: push
+run: https://github.com/suhancz/ai-agent-config/actions/runs/52441828687
 
 === jscpd: . (threshold 5) ===
 Using config from .github/linters/.jscpd.json
@@ -22,20 +22,11 @@ Clone found (yaml)
  - .github/workflows/super-linter.yml [185:7 - 189:57] (5 lines, 50 tokens)
    .github/workflows/super-linter.yml [277:7 - 281:57]
 Clone found (yaml)
- - .github/workflows/tests-changelog.yml [19:12 - 39:20] (21 lines, 133 tokens)
-   .github/workflows/tests-exec-perms.yml [19:13 - 39:20]
+ - .github/workflows/tests-category.yml [34:9 - 53:20] (20 lines, 144 tokens)
+   .github/workflows/tests-setup-powershell.yml [29:9 - 48:20]
 Clone found (yaml)
- - .github/workflows/tests-changelog.yml [26:5 - 39:20] (14 lines, 93 tokens)
-   .github/workflows/tests-masking.yml [33:5 - 46:20]
-Clone found (yaml)
- - .github/workflows/tests-changelog.yml [28:7 - 39:20] (12 lines, 83 tokens)
-   .github/workflows/tests-setup-powershell.yml [37:7 - 48:20]
-Clone found (yaml)
- - .github/workflows/tests-masking.yml [20:10 - 35:8] (16 lines, 96 tokens)
-   .github/workflows/tests-setup-unix.yml [20:13 - 35:8]
-Clone found (yaml)
- - .github/workflows/tests-masking.yml [20:10 - 46:20] (27 lines, 178 tokens)
-   .github/workflows/tests-sync.yml [20:7 - 46:20]
+ - .github/workflows/tests-category.yml [38:7 - 53:20] (16 lines, 108 tokens)
+   .github/workflows/tests-setup-unix.yml [34:7 - 49:20]
 Clone found (yaml)
  - .github/workflows/tests-setup-powershell.yml [33:7 - 48:27] (16 lines, 110 tokens)
    .github/workflows/tests-setup-unix.yml [34:7 - 49:27]
@@ -90,12 +81,12 @@ Clone found (bash)
 ├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤
 │ txt        │ 1              │ 16          │ 204          │ 0            │ 0 (0.00%)        │ 0 (0.00%)         │
 ├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤
-│ yaml       │ 15             │ 1435        │ 9281         │ 11           │ 142 (9.90%)      │ 966 (10.41%)      │
+│ yaml       │ 12             │ 1319        │ 8713         │ 8            │ 88 (6.67%)       │ 635 (7.29%)       │
 ├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤
-│ Total:     │ 125            │ 8456        │ 102058       │ 23           │ 235 (2.78%)      │ 2096 (2.05%)      │
+│ Total:     │ 122            │ 8340        │ 101490       │ 20           │ 181 (2.17%)      │ 1765 (1.74%)      │
 └────────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘
-Found 23 clones.
-time: 26.501ms
+Found 20 clones.
+time: 25.836ms
 === jscpd: .github (threshold 5) ===
 Using config from .github/linters/.jscpd.json
 Clone found (yaml)
@@ -114,20 +105,11 @@ Clone found (yaml)
  - workflows/super-linter.yml [185:7 - 189:57] (5 lines, 50 tokens)
    workflows/super-linter.yml [277:7 - 281:57]
 Clone found (yaml)
- - workflows/tests-changelog.yml [19:12 - 39:20] (21 lines, 133 tokens)
-   workflows/tests-exec-perms.yml [19:13 - 39:20]
+ - workflows/tests-category.yml [34:9 - 53:20] (20 lines, 144 tokens)
+   workflows/tests-setup-powershell.yml [29:9 - 48:20]
 Clone found (yaml)
- - workflows/tests-changelog.yml [26:5 - 39:20] (14 lines, 93 tokens)
-   workflows/tests-masking.yml [33:5 - 46:20]
-Clone found (yaml)
- - workflows/tests-changelog.yml [28:7 - 39:20] (12 lines, 83 tokens)
-   workflows/tests-setup-powershell.yml [37:7 - 48:20]
-Clone found (yaml)
- - workflows/tests-masking.yml [20:10 - 35:8] (16 lines, 96 tokens)
-   workflows/tests-setup-unix.yml [20:13 - 35:8]
-Clone found (yaml)
- - workflows/tests-masking.yml [20:10 - 46:20] (27 lines, 178 tokens)
-   workflows/tests-sync.yml [20:7 - 46:20]
+ - workflows/tests-category.yml [38:7 - 53:20] (16 lines, 108 tokens)
+   workflows/tests-setup-unix.yml [34:7 - 49:20]
 Clone found (yaml)
  - workflows/tests-setup-powershell.yml [33:7 - 48:27] (16 lines, 110 tokens)
    workflows/tests-setup-unix.yml [34:7 - 49:27]
@@ -136,13 +118,13 @@ Clone found (yaml)
 ├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤
 │ javascript │ 1              │ 25          │ 99           │ 0            │ 0 (0.00%)        │ 0 (0.00%)         │
 ├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤
-│ yaml       │ 15             │ 1435        │ 9281         │ 11           │ 142 (9.90%)      │ 966 (10.41%)      │
+│ yaml       │ 12             │ 1319        │ 8713         │ 8            │ 88 (6.67%)       │ 635 (7.29%)       │
 ├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤
-│ Total:     │ 16             │ 1460        │ 9380         │ 11           │ 142 (9.73%)      │ 966 (10.30%)      │
+│ Total:     │ 13             │ 1344        │ 8812         │ 8            │ 88 (6.55%)       │ 635 (7.21%)       │
 └────────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘
-Found 11 clones.
-ERROR: jscpd found too many duplicates (9.7%) over threshold (5.0%)
-time: 6.154ms
+Found 8 clones.
+ERROR: jscpd found too many duplicates (6.5%) over threshold (5.0%)
+time: 5.400ms
 === jscpd: .github/actions (threshold 5) ===
 Using config from .github/linters/.jscpd.json
 No duplicates found.
@@ -154,7 +136,7 @@ No duplicates found.
 │ Total: │ 1              │ 55          │ 321          │ 0            │ 0 (0.00%)        │ 0 (0.00%)         │
 └────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘
 Found 0 clones.
-time: 2.557ms
+time: 2.532ms
 === jscpd: .github/actions/test-log (threshold 5) ===
 Using config from .github/linters/.jscpd.json
 No duplicates found.
@@ -166,7 +148,7 @@ No duplicates found.
 │ Total: │ 1              │ 55          │ 321          │ 0            │ 0 (0.00%)        │ 0 (0.00%)         │
 └────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘
 Found 0 clones.
-time: 2.686ms
+time: 2.526ms
 === jscpd: .github/linters (threshold 5) ===
 Using config from .github/linters/.jscpd.json
 No duplicates found.
@@ -178,7 +160,7 @@ No duplicates found.
 │ Total:     │ 1              │ 25          │ 99           │ 0            │ 0 (0.00%)        │ 0 (0.00%)         │
 └────────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘
 Found 0 clones.
-time: 2.523ms
+time: 2.511ms
 === jscpd: .github/workflows (threshold 5) ===
 Using config from .github/linters/.jscpd.json
 Clone found (yaml)
@@ -197,33 +179,24 @@ Clone found (yaml)
  - super-linter.yml [185:7 - 189:57] (5 lines, 50 tokens)
    super-linter.yml [277:7 - 281:57]
 Clone found (yaml)
- - tests-changelog.yml [19:12 - 39:20] (21 lines, 133 tokens)
-   tests-exec-perms.yml [19:13 - 39:20]
+ - tests-category.yml [34:9 - 53:20] (20 lines, 144 tokens)
+   tests-setup-powershell.yml [29:9 - 48:20]
 Clone found (yaml)
- - tests-changelog.yml [26:5 - 39:20] (14 lines, 93 tokens)
-   tests-masking.yml [33:5 - 46:20]
-Clone found (yaml)
- - tests-changelog.yml [28:7 - 39:20] (12 lines, 83 tokens)
-   tests-setup-powershell.yml [37:7 - 48:20]
-Clone found (yaml)
- - tests-masking.yml [20:10 - 35:8] (16 lines, 96 tokens)
-   tests-setup-unix.yml [20:13 - 35:8]
-Clone found (yaml)
- - tests-masking.yml [20:10 - 46:20] (27 lines, 178 tokens)
-   tests-sync.yml [20:7 - 46:20]
+ - tests-category.yml [38:7 - 53:20] (16 lines, 108 tokens)
+   tests-setup-unix.yml [34:7 - 49:20]
 Clone found (yaml)
  - tests-setup-powershell.yml [33:7 - 48:27] (16 lines, 110 tokens)
    tests-setup-unix.yml [34:7 - 49:27]
 ┌────────┬────────────────┬─────────────┬──────────────┬──────────────┬──────────────────┬───────────────────┐
 │ Format │ Files analyzed │ Total lines │ Total tokens │ Clones found │ Duplicated lines │ Duplicated tokens │
 ├────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤
-│ yaml   │ 14             │ 1380        │ 8960         │ 11           │ 142 (10.29%)     │ 966 (10.78%)      │
+│ yaml   │ 11             │ 1264        │ 8392         │ 8            │ 88 (6.96%)       │ 635 (7.57%)       │
 ├────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤
-│ Total: │ 14             │ 1380        │ 8960         │ 11           │ 142 (10.29%)     │ 966 (10.78%)      │
+│ Total: │ 11             │ 1264        │ 8392         │ 8            │ 88 (6.96%)       │ 635 (7.57%)       │
 └────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘
-Found 11 clones.
-ERROR: jscpd found too many duplicates (10.3%) over threshold (5.0%)
-time: 5.661ms
+Found 8 clones.
+ERROR: jscpd found too many duplicates (7.0%) over threshold (5.0%)
+time: 5.471ms
 === jscpd: changelog.d (threshold 5) ===
 Using config from .github/linters/.jscpd.json
 No duplicates found.
@@ -235,7 +208,7 @@ No duplicates found.
 │ Total:   │ 2              │ 45          │ 526          │ 0            │ 0 (0.00%)        │ 0 (0.00%)         │
 └──────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘
 Found 0 clones.
-time: 2.841ms
+time: 2.855ms
 === jscpd: claude (threshold 5) ===
 Using config from .github/linters/.jscpd.json
 No duplicates found.
@@ -247,7 +220,7 @@ No duplicates found.
 │ Total:   │ 1              │ 9           │ 149          │ 0            │ 0 (0.00%)        │ 0 (0.00%)         │
 └──────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘
 Found 0 clones.
-time: 2.685ms
+time: 2.397ms
 === jscpd: cline (threshold 5) ===
 Using config from .github/linters/.jscpd.json
 No duplicates found.
@@ -259,7 +232,7 @@ No duplicates found.
 │ Total:   │ 1              │ 9           │ 150          │ 0            │ 0 (0.00%)        │ 0 (0.00%)         │
 └──────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘
 Found 0 clones.
-time: 2.440ms
+time: 3.872ms
 === jscpd: codex (threshold 5) ===
 Using config from .github/linters/.jscpd.json
 No duplicates found.
@@ -271,7 +244,7 @@ No duplicates found.
 │ Total:   │ 2              │ 105         │ 2079         │ 0            │ 0 (0.00%)        │ 0 (0.00%)         │
 └──────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘
 Found 0 clones.
-time: 3.638ms
+time: 3.558ms
 === jscpd: copilot (threshold 5) ===
 Using config from .github/linters/.jscpd.json
 No duplicates found.
@@ -283,7 +256,7 @@ No duplicates found.
 │ Total:   │ 2              │ 57          │ 1697         │ 0            │ 0 (0.00%)        │ 0 (0.00%)         │
 └──────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘
 Found 0 clones.
-time: 3.234ms
+time: 3.272ms
 === jscpd: firecrawl (threshold 5) ===
 Using config from .github/linters/.jscpd.json
 No duplicates found.
@@ -295,7 +268,7 @@ No duplicates found.
 │ Total:   │ 2              │ 113         │ 2888         │ 0            │ 0 (0.00%)        │ 0 (0.00%)         │
 └──────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘
 Found 0 clones.
-time: 3.555ms
+time: 3.461ms
 === jscpd: gemini (threshold 5) ===
 Using config from .github/linters/.jscpd.json
 No duplicates found.
@@ -307,7 +280,7 @@ No duplicates found.
 │ Total:   │ 1              │ 9           │ 149          │ 0            │ 0 (0.00%)        │ 0 (0.00%)         │
 └──────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘
 Found 0 clones.
-time: 2.417ms
+time: 2.507ms
 === jscpd: goose (threshold 5) ===
 Using config from .github/linters/.jscpd.json
 No duplicates found.
@@ -317,7 +290,7 @@ No duplicates found.
 │ Total: │ 0              │ 0           │ 0            │ 0            │ 0 (0.00%)        │ 0 (0.00%)         │
 └────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘
 Found 0 clones.
-time: 2.533ms
+time: 2.197ms
 Warning: jscpd analyzed no files: check the paths and the --format, --ignore and --pattern filters
 === jscpd: helpers (threshold 5) ===
 Using config from .github/linters/.jscpd.json
@@ -338,7 +311,7 @@ Clone found (python)
 │ Total:     │ 34             │ 2723        │ 17737        │ 1            │ 13 (0.48%)       │ 97 (0.55%)        │
 └────────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘
 Found 1 clones.
-time: 7.020ms
+time: 6.798ms
 === jscpd: instructions (threshold 5) ===
 Using config from .github/linters/.jscpd.json
 No duplicates found.
@@ -350,7 +323,7 @@ No duplicates found.
 │ Total:   │ 15             │ 535         │ 22182        │ 0            │ 0 (0.00%)        │ 0 (0.00%)         │
 └──────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘
 Found 0 clones.
-time: 7.958ms
+time: 7.477ms
 === jscpd: junie (threshold 5) ===
 Using config from .github/linters/.jscpd.json
 No duplicates found.
@@ -362,7 +335,7 @@ No duplicates found.
 │ Total:   │ 1              │ 9           │ 149          │ 0            │ 0 (0.00%)        │ 0 (0.00%)         │
 └──────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘
 Found 0 clones.
-time: 2.473ms
+time: 2.346ms
 === jscpd: kilo (threshold 5) ===
 Using config from .github/linters/.jscpd.json
 No duplicates found.
@@ -374,7 +347,7 @@ No duplicates found.
 │ Total:   │ 2              │ 44          │ 1252         │ 0            │ 0 (0.00%)        │ 0 (0.00%)         │
 └──────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘
 Found 0 clones.
-time: 2.878ms
+time: 2.938ms
 === jscpd: memory (threshold 5) ===
 Using config from .github/linters/.jscpd.json
 No duplicates found.
@@ -386,7 +359,7 @@ No duplicates found.
 │ Total:   │ 2              │ 145         │ 4810         │ 0            │ 0 (0.00%)        │ 0 (0.00%)         │
 └──────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘
 Found 0 clones.
-time: 4.520ms
+time: 5.210ms
 === jscpd: opencode (threshold 5) ===
 Using config from .github/linters/.jscpd.json
 No duplicates found.
@@ -400,7 +373,7 @@ No duplicates found.
 │ Total:     │ 3              │ 55          │ 972          │ 0            │ 0 (0.00%)        │ 0 (0.00%)         │
 └────────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘
 Found 0 clones.
-time: 2.835ms
+time: 3.070ms
 === jscpd: other-agents (threshold 5) ===
 Using config from .github/linters/.jscpd.json
 No duplicates found.
@@ -412,7 +385,7 @@ No duplicates found.
 │ Total:   │ 1              │ 29          │ 755          │ 0            │ 0 (0.00%)        │ 0 (0.00%)         │
 └──────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘
 Found 0 clones.
-time: 2.851ms
+time: 2.771ms
 === jscpd: perplexity (threshold 5) ===
 Using config from .github/linters/.jscpd.json
 No duplicates found.
@@ -424,7 +397,7 @@ No duplicates found.
 │ Total:   │ 3              │ 92          │ 1872         │ 0            │ 0 (0.00%)        │ 0 (0.00%)         │
 └──────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘
 Found 0 clones.
-time: 3.209ms
+time: 4.203ms
 === jscpd: qwen (threshold 5) ===
 Using config from .github/linters/.jscpd.json
 No duplicates found.
@@ -436,7 +409,7 @@ No duplicates found.
 │ Total:   │ 2              │ 46          │ 1231         │ 0            │ 0 (0.00%)        │ 0 (0.00%)         │
 └──────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘
 Found 0 clones.
-time: 3.062ms
+time: 2.858ms
 === jscpd: rovo (threshold 5) ===
 Using config from .github/linters/.jscpd.json
 No duplicates found.
@@ -448,7 +421,7 @@ No duplicates found.
 │ Total:   │ 2              │ 52          │ 1204         │ 0            │ 0 (0.00%)        │ 0 (0.00%)         │
 └──────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘
 Found 0 clones.
-time: 3.996ms
+time: 2.934ms
 === jscpd: scripts (threshold 5) ===
 Using config from .github/linters/.jscpd.json
 No duplicates found.
@@ -462,7 +435,7 @@ No duplicates found.
 │ Total:     │ 7              │ 368         │ 1937         │ 0            │ 0 (0.00%)        │ 0 (0.00%)         │
 └────────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘
 Found 0 clones.
-time: 3.434ms
+time: 3.059ms
 === jscpd: tests (threshold 5) ===
 Using config from .github/linters/.jscpd.json
 Clone found (bash)
@@ -489,7 +462,7 @@ Clone found (bash)
 │ Total:     │ 11             │ 1030        │ 7747         │ 4            │ 26 (2.52%)       │ 296 (3.82%)       │
 └────────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘
 Found 4 clones.
-time: 4.902ms
+time: 4.313ms
 === jscpd: twg (threshold 5) ===
 Using config from .github/linters/.jscpd.json
 No duplicates found.
@@ -501,7 +474,7 @@ No duplicates found.
 │ Total:   │ 1              │ 11          │ 328          │ 0            │ 0 (0.00%)        │ 0 (0.00%)         │
 └──────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘
 Found 0 clones.
-time: 2.451ms
+time: 2.557ms
 === jscpd: vscode (threshold 5) ===
 Using config from .github/linters/.jscpd.json
 No duplicates found.
@@ -513,7 +486,7 @@ No duplicates found.
 │ Total:   │ 2              │ 20          │ 414          │ 0            │ 0 (0.00%)        │ 0 (0.00%)         │
 └──────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘
 Found 0 clones.
-time: 2.650ms
+time: 2.544ms
 === jscpd: windsurf (threshold 5) ===
 Using config from .github/linters/.jscpd.json
 No duplicates found.
@@ -525,4 +498,4 @@ No duplicates found.
 │ Total:   │ 1              │ 11          │ 169          │ 0            │ 0 (0.00%)        │ 0 (0.00%)         │
 └──────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘
 Found 0 clones.
-time: 2.558ms
+time: 2.385ms
