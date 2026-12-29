@@ -18,6 +18,9 @@ files=(
   .github/workflows/changelog-check.yml
   .github/workflows/exec-permissions.yml
   .github/workflows/duplicates.yml
+  .github/workflows/commit-messages.yml
+  .github/linters/.jscpd.json
+  .commitlintrc.yml
 )
 scripts=(scripts/check-changelog.sh scripts/compile-changelog.sh scripts/fix-exec-perms.sh scripts/sync-helpers.sh scripts/sync-helpers.ps1 helpers/mask-log.sh helpers/publish-ci-log.sh)
 
@@ -70,7 +73,7 @@ make_local() {
 
 run_sync() { (cd "$1" && PATH="$bin:$PATH" UPSTREAM="$2" bash scripts/sync-helpers.sh); }
 # shasum exists on Linux and macOS; sha256sum does not exist on macOS
-sums() { (cd "$1" && find scripts helpers changelog.d .github -type f 2>/dev/null | sort | xargs shasum -a 256); }
+sums() { (cd "$1" && find scripts helpers changelog.d .github .commitlintrc.yml -type f 2>/dev/null | sort | xargs shasum -a 256); }
 
 up="$tmp/upstream"; make_upstream "$up"
 
@@ -90,7 +93,7 @@ for f in "${scripts[@]}"; do
   m="$(git -C "$loc" ls-files -s -- "$f" | cut -d' ' -f1)"
   check "index mode 100755: $f" "index mode $m: $f" test "$m" = 100755
 done
-for f in changelog.d/TEMPLATE.md .github/workflows/changelog-check.yml .github/workflows/exec-permissions.yml .github/workflows/duplicates.yml helpers/split_lint_log.py; do
+for f in changelog.d/TEMPLATE.md .github/workflows/changelog-check.yml .github/workflows/exec-permissions.yml .github/workflows/duplicates.yml .github/workflows/commit-messages.yml .github/linters/.jscpd.json .commitlintrc.yml helpers/split_lint_log.py; do
   check "not executable: $f" "wrongly executable: $f" test ! -x "$loc/$f"
 done
 

@@ -22,6 +22,9 @@ $files = @(
   '.github/workflows/changelog-check.yml'
   '.github/workflows/exec-permissions.yml'
   '.github/workflows/duplicates.yml'
+  '.github/workflows/commit-messages.yml'
+  '.github/linters/.jscpd.json'
+  '.commitlintrc.yml'
 )
 $executable = @(
   'scripts/check-changelog.sh'
