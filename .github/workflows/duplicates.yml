@@ -1,0 +1,54 @@
+name: Duplicates
+
+# jscpd limits the duplicated code to 5 percent for the whole repository and for every folder and
+# every parent folder of it (a/b/c, a/b and a), so that the duplicates of one folder do not hide
+# behind the rest. A repeated block is removed by one shared copy, never by a higher limit or an
+# ignore entry. Other repositories can call this workflow with `uses`.
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: duplicates-${{ github.event_name }}-${{ github.event.pull_request.head.repo.full_name || github.repository }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  duplicates:
+    name: Limit the duplicates of every folder to 5 percent
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out the commit
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Run jscpd for the repository and for every folder
+        shell: bash
+        run: |
+          set +e
+          status=0
+          config=.github/linters/.jscpd.json
+          mapfile -t folders < <(
+            git ls-files -z | xargs -0 -n1 dirname | sort -u | awk '
+              $0 != "." {
+                n = split($0, part, "/"); path = ""
+                for (i = 1; i <= n; i++) {
+                  path = (i == 1 ? part[i] : path "/" part[i]); print path
+                }
+              }' | sort -u
+          )
+          for folder in . "${folders[@]}"; do
+            printf '=== jscpd: %s (threshold 5) ===\n' "${folder}"
+            npx --yes jscpd --config "${config}" --threshold 5 "${folder}"
+            if [[ "$?" -ne 0 ]]; then
+              status=1
+            fi
+          done
+          exit "${status}"
