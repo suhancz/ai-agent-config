@@ -1,7 +1,44 @@
-command: pwsh -NoProfile -NoLogo -Command "\$PSStyle.OutputRendering = 'Ansi'; Invoke-ScriptAnalyzer -EnableExit -Settings /github/workspace/.github/linters/.powershell-psscriptanalyzer.psd1 -Path '/github/workspace/scripts/sync-helpers.ps1' | Out-String; if (\${Error}.Count) { exit 1 }"
-exit: 0
+command: pwsh -NoProfile -NoLogo -Command "\$PSStyle.OutputRendering = 'Ansi'; Invoke-ScriptAnalyzer -EnableExit -Settings /github/workspace/.github/linters/.powershell-psscriptanalyzer.psd1 -Path '/github/workspace/tests/test-sync-helpers.ps1' | Out-String; if (\${Error}.Count) { exit 1 }"
+exit: 11
 
 === stdout ===
+
+RuleName                            Severity     ScriptName Line  Message
+--------                            --------     ---------- ----  -------
+PSAvoidUsingPositionalParameters    Information  test-sync- 126   Cmdlet 'Test-Case' has positional parameter. Please us
+                                                 helpers.ps       e named parameters instead of positional parameters wh
+                                                 1                en calling a command.
+PSAvoidUsingPositionalParameters    Information  test-sync- 132   Cmdlet 'Test-Case' has positional parameter. Please us
+                                                 helpers.ps       e named parameters instead of positional parameters wh
+                                                 1                en calling a command.
+PSAvoidUsingPositionalParameters    Information  test-sync- 138   Cmdlet 'Test-Case' has positional parameter. Please us
+                                                 helpers.ps       e named parameters instead of positional parameters wh
+                                                 1                en calling a command.
+PSAvoidUsingPositionalParameters    Information  test-sync- 142   Cmdlet 'Test-Case' has positional parameter. Please us
+                                                 helpers.ps       e named parameters instead of positional parameters wh
+                                                 1                en calling a command.
+PSAvoidUsingPositionalParameters    Information  test-sync- 147   Cmdlet 'Test-Case' has positional parameter. Please us
+                                                 helpers.ps       e named parameters instead of positional parameters wh
+                                                 1                en calling a command.
+PSAvoidUsingPositionalParameters    Information  test-sync- 150   Cmdlet 'Test-Case' has positional parameter. Please us
+                                                 helpers.ps       e named parameters instead of positional parameters wh
+                                                 1                en calling a command.
+PSAvoidUsingPositionalParameters    Information  test-sync- 154   Cmdlet 'Test-Case' has positional parameter. Please us
+                                                 helpers.ps       e named parameters instead of positional parameters wh
+                                                 1                en calling a command.
+PSAvoidUsingPositionalParameters    Information  test-sync- 155   Cmdlet 'Test-Case' has positional parameter. Please us
+                                                 helpers.ps       e named parameters instead of positional parameters wh
+                                                 1                en calling a command.
+PSAvoidUsingPositionalParameters    Information  test-sync- 163   Cmdlet 'Test-Case' has positional parameter. Please us
+                                                 helpers.ps       e named parameters instead of positional parameters wh
+                                                 1                en calling a command.
+PSAvoidUsingPositionalParameters    Information  test-sync- 164   Cmdlet 'Test-Case' has positional parameter. Please us
+                                                 helpers.ps       e named parameters instead of positional parameters wh
+                                                 1                en calling a command.
+PSAvoidUsingPositionalParameters    Information  test-sync- 165   Cmdlet 'Test-Case' has positional parameter. Please us
+                                                 helpers.ps       e named parameters instead of positional parameters wh
+                                                 1                en calling a command.
+
 
 
 === stderr ===

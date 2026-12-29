@@ -1,4 +1,4 @@
-command: eslint -c /github/workspace/.github/linters/eslint.config.mjs /github/workspace/opencode/v1.js /github/workspace/opencode/v2.js
+command: eslint -c /github/workspace/.github/linters/eslint.config.mjs /github/workspace/opencode/refresh.js /github/workspace/opencode/v1.js /github/workspace/opencode/v2.js
 exit: 0
 
 === stdout ===
