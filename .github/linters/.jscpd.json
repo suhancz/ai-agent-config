@@ -1,5 +1,4 @@
 {
   "threshold": 5,
-  "gitignore": true,
-  "format": ["bash", "javascript", "powershell", "python", "yaml"]
+  "gitignore": true
 }
