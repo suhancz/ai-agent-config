@@ -1,6 +1,6 @@
 
 === super-linter.log ===
-2026-12-29 03:56:59 [INFO]   --------------------------------------------------------------------------------
+2026-12-29 03:57:01 [INFO]   --------------------------------------------------------------------------------
 
                               /@@#///////@@/(@//@%/(@.@(       @@
                           @@//////////////////////////////#*  @@@
@@ -19,18 +19,18 @@
                                              @                  %@%
 
 --------------------------------------------------------------------------------
-2026-12-29 03:56:59 [INFO]   ---------------------------------------------
-2026-12-29 03:56:59 [INFO]    Super-linter
-2026-12-29 03:56:59 [INFO]    - Image Creation Date: 2026-10-01T14:41:33Z
-2026-12-29 03:56:59 [INFO]    - Image Revision: 2da136927bd4a73596db63044b504547c62cb854
-2026-12-29 03:56:59 [INFO]    - Image Version: 9.0.0
-2026-12-29 03:56:59 [INFO]   ---------------------------------------------
-2026-12-29 03:56:59 [INFO]   ---------------------------------------------
-2026-12-29 03:56:59 [INFO]    Super-Linter source code can be found at:
-2026-12-29 03:56:59 [INFO]    - https://github.com/super-linter/super-linter
-2026-12-29 03:56:59 [INFO]   ---------------------------------------------
-2026-12-29 03:56:59 [INFO]   - Validating all files in code base...
-2026-12-29 03:56:59 [INFO]   This version of Super-linter includes the following tools:
+2026-12-29 03:57:01 [INFO]   ---------------------------------------------
+2026-12-29 03:57:01 [INFO]    Super-linter
+2026-12-29 03:57:01 [INFO]    - Image Creation Date: 2026-10-01T14:41:33Z
+2026-12-29 03:57:01 [INFO]    - Image Revision: 2da136927bd4a73596db63044b504547c62cb854
+2026-12-29 03:57:01 [INFO]    - Image Version: 9.0.0
+2026-12-29 03:57:01 [INFO]   ---------------------------------------------
+2026-12-29 03:57:01 [INFO]   ---------------------------------------------
+2026-12-29 03:57:01 [INFO]    Super-Linter source code can be found at:
+2026-12-29 03:57:01 [INFO]    - https://github.com/super-linter/super-linter
+2026-12-29 03:57:01 [INFO]   ---------------------------------------------
+2026-12-29 03:57:01 [INFO]   - Validating all files in code base...
+2026-12-29 03:57:01 [INFO]   This version of Super-linter includes the following tools:
 [ANSIBLE] ansible-lint: 26.8.0
 [ARM] arm-ttk: 0.27
 [BASH] shellcheck: 0.11.0
@@ -126,40 +126,40 @@
 [XML] xmllint: 21309
 [YAML] yamllint: 1.38.0
 [YAML_PRETTIER] prettier: 3.9.8
-2026-12-29 03:56:59 [INFO]   The default branch for this repository is set to: main
-2026-12-29 03:56:59 [INFO]   The main branch doesn't exist in /github/workspace
-2026-12-29 03:57:00 [INFO]   main doesn't exist, however origin/main exists. Setting DEFAULT_BRANCH to: origin/main
-2026-12-29 03:57:00 [INFO]   RUN_LOCAL has been set to: true. Bypassing GitHub Actions variables...
-2026-12-29 03:57:00 [INFO]   Initialized GITHUB_SHA to: 61d401b88620d2d489c0c44cb9196fae8db22055
-2026-12-29 03:57:00 [INFO]   --------------------------------------------
-2026-12-29 03:57:00 [INFO]   Validating the configuration
-2026-12-29 03:57:02 [INFO]   User-provided configuration file (/github/workspace/.github/linters/eslint.config.mjs) exists
-2026-12-29 03:57:02 [INFO]   User-provided configuration file (/github/workspace/.github/linters/.jscpd.json) exists
-2026-12-29 03:57:02 [INFO]   User-provided configuration file (/github/workspace/.github/linters/eslint.config.mjs) exists
-2026-12-29 03:57:02 [INFO]   User-provided configuration file (/github/workspace/.github/linters/.markdown-lint.yml) exists
-2026-12-29 03:57:02 [INFO]   User-provided configuration file (/github/workspace/.github/linters/.powershell-psscriptanalyzer.psd1) exists
-2026-12-29 03:57:02 [INFO]   User-provided configuration file (/github/workspace/.github/linters/.ruff.toml) exists
-2026-12-29 03:57:02 [INFO]   User-provided configuration file (/github/workspace/.github/linters/.ruff.toml) exists
-2026-12-29 03:57:02 [INFO]   User-provided configuration file (/github/workspace/.github/linters/eslint.config.mjs) exists
-2026-12-29 03:57:02 [INFO]   User-provided configuration file (/github/workspace/.github/linters/eslint.config.mjs) exists
-2026-12-29 03:57:02 [INFO]   User-provided configuration file (/github/workspace/.github/linters/eslint.config.mjs) exists
-2026-12-29 03:57:02 [INFO]   User-provided configuration file (/github/workspace/.github/linters/.yaml-lint.yml) exists
-2026-12-29 03:57:04 [INFO]   Building the list of files and directories to check
-2026-12-29 03:57:05 [INFO]   Successfully gathered list of files...
-2026-12-29 03:57:20 [INFO]   ----------------------------------------------
-2026-12-29 03:57:20 [INFO]   ----------------------------------------------
-2026-12-29 03:57:20 [NOTICE]   Successfully linted BASH
-2026-12-29 03:57:20 [NOTICE]   Successfully linted GITHUB_ACTIONS
-2026-12-29 03:57:20 [NOTICE]   Successfully linted JAVASCRIPT_ES
-2026-12-29 03:57:20 [NOTICE]   Successfully linted MARKDOWN
-2026-12-29 03:57:20 [NOTICE]   Successfully linted POWERSHELL
-2026-12-29 03:57:20 [NOTICE]   Successfully linted PYTHON_RUFF
-2026-12-29 03:57:20 [INFO]   Stdout contents for PYTHON_RUFF:
+2026-12-29 03:57:01 [INFO]   The default branch for this repository is set to: main
+2026-12-29 03:57:01 [INFO]   The main branch doesn't exist in /github/workspace
+2026-12-29 03:57:01 [INFO]   main doesn't exist, however origin/main exists. Setting DEFAULT_BRANCH to: origin/main
+2026-12-29 03:57:01 [INFO]   RUN_LOCAL has been set to: true. Bypassing GitHub Actions variables...
+2026-12-29 03:57:01 [INFO]   Initialized GITHUB_SHA to: 61d401b88620d2d489c0c44cb9196fae8db22055
+2026-12-29 03:57:01 [INFO]   --------------------------------------------
+2026-12-29 03:57:01 [INFO]   Validating the configuration
+2026-12-29 03:57:03 [INFO]   User-provided configuration file (/github/workspace/.github/linters/eslint.config.mjs) exists
+2026-12-29 03:57:03 [INFO]   User-provided configuration file (/github/workspace/.github/linters/.jscpd.json) exists
+2026-12-29 03:57:03 [INFO]   User-provided configuration file (/github/workspace/.github/linters/eslint.config.mjs) exists
+2026-12-29 03:57:03 [INFO]   User-provided configuration file (/github/workspace/.github/linters/.markdown-lint.yml) exists
+2026-12-29 03:57:03 [INFO]   User-provided configuration file (/github/workspace/.github/linters/.powershell-psscriptanalyzer.psd1) exists
+2026-12-29 03:57:03 [INFO]   User-provided configuration file (/github/workspace/.github/linters/.ruff.toml) exists
+2026-12-29 03:57:04 [INFO]   User-provided configuration file (/github/workspace/.github/linters/.ruff.toml) exists
+2026-12-29 03:57:04 [INFO]   User-provided configuration file (/github/workspace/.github/linters/eslint.config.mjs) exists
+2026-12-29 03:57:04 [INFO]   User-provided configuration file (/github/workspace/.github/linters/eslint.config.mjs) exists
+2026-12-29 03:57:04 [INFO]   User-provided configuration file (/github/workspace/.github/linters/eslint.config.mjs) exists
+2026-12-29 03:57:04 [INFO]   User-provided configuration file (/github/workspace/.github/linters/.yaml-lint.yml) exists
+2026-12-29 03:57:05 [INFO]   Building the list of files and directories to check
+2026-12-29 03:57:07 [INFO]   Successfully gathered list of files...
+2026-12-29 03:57:22 [INFO]   ----------------------------------------------
+2026-12-29 03:57:22 [INFO]   ----------------------------------------------
+2026-12-29 03:57:22 [NOTICE]   Successfully linted BASH
+2026-12-29 03:57:22 [NOTICE]   Successfully linted GITHUB_ACTIONS
+2026-12-29 03:57:22 [NOTICE]   Successfully linted JAVASCRIPT_ES
+2026-12-29 03:57:22 [NOTICE]   Successfully linted MARKDOWN
+2026-12-29 03:57:22 [NOTICE]   Successfully linted POWERSHELL
+2026-12-29 03:57:22 [NOTICE]   Successfully linted PYTHON_RUFF
+2026-12-29 03:57:22 [INFO]   Stdout contents for PYTHON_RUFF:
 ------
 All checks passed!
 ------
-2026-12-29 03:57:21 [NOTICE]   Successfully linted YAML
-2026-12-29 03:57:21 [NOTICE]   All files and directories linted successfully
+2026-12-29 03:57:23 [NOTICE]   Successfully linted YAML
+2026-12-29 03:57:23 [NOTICE]   All files and directories linted successfully
 
 === super-linter-output/super-linter-summary.md ===
 # Super-linter summary
@@ -184,25 +184,25 @@ Super-linter version: `9.0.0`
 
 === super-linter-output/super-linter/super-linter-file-arrays/file-array-BASH ===
 /github/workspace/helpers/jq-family.sh
-/github/workspace/helpers/codex-credit-status.sh
 /github/workspace/helpers/mask-log.sh
+/github/workspace/helpers/codex-credit-status.sh
 /github/workspace/helpers/opencode-setup.sh
-/github/workspace/helpers/rovo-request.sh
 /github/workspace/helpers/copilot-credit-status.sh
+/github/workspace/helpers/rovo-request.sh
 /github/workspace/helpers/perplexity-search.sh
 /github/workspace/helpers/publish-ci-log.sh
 /github/workspace/helpers/twg-setup.sh
 /github/workspace/setup.sh
 /github/workspace/scripts/check-changelog.sh
-/github/workspace/tests/run-all.sh
 /github/workspace/scripts/compile-changelog.sh
-/github/workspace/tests/test-compile-changelog.sh
+/github/workspace/tests/run-all.sh
 /github/workspace/scripts/fix-exec-perms.sh
+/github/workspace/tests/test-compile-changelog.sh
 /github/workspace/tests/test-sync-helpers.sh
-/github/workspace/tests/test-fix-exec-perms.sh
 /github/workspace/scripts/fold-and-push.sh
-/github/workspace/tests/test-fold-and-push.sh
+/github/workspace/tests/test-fix-exec-perms.sh
 /github/workspace/scripts/fold-changelog.sh
+/github/workspace/tests/test-fold-and-push.sh
 /github/workspace/tests/test-fold-changelog.sh
 /github/workspace/scripts/sync-helpers.sh
 /github/workspace/tests/test-mask-log.sh
@@ -210,25 +210,25 @@ Super-linter version: `9.0.0`
 
 === super-linter-output/super-linter/super-linter-file-arrays/file-array-BASH_EXEC ===
 /github/workspace/helpers/jq-family.sh
-/github/workspace/helpers/codex-credit-status.sh
 /github/workspace/helpers/mask-log.sh
+/github/workspace/helpers/codex-credit-status.sh
 /github/workspace/helpers/opencode-setup.sh
-/github/workspace/helpers/rovo-request.sh
 /github/workspace/helpers/copilot-credit-status.sh
+/github/workspace/helpers/rovo-request.sh
 /github/workspace/helpers/perplexity-search.sh
 /github/workspace/helpers/publish-ci-log.sh
 /github/workspace/helpers/twg-setup.sh
 /github/workspace/setup.sh
 /github/workspace/scripts/check-changelog.sh
-/github/workspace/tests/run-all.sh
 /github/workspace/scripts/compile-changelog.sh
-/github/workspace/tests/test-compile-changelog.sh
+/github/workspace/tests/run-all.sh
 /github/workspace/scripts/fix-exec-perms.sh
+/github/workspace/tests/test-compile-changelog.sh
 /github/workspace/tests/test-sync-helpers.sh
-/github/workspace/tests/test-fix-exec-perms.sh
 /github/workspace/scripts/fold-and-push.sh
-/github/workspace/tests/test-fold-and-push.sh
+/github/workspace/tests/test-fix-exec-perms.sh
 /github/workspace/scripts/fold-changelog.sh
+/github/workspace/tests/test-fold-and-push.sh
 /github/workspace/tests/test-fold-changelog.sh
 /github/workspace/scripts/sync-helpers.sh
 /github/workspace/tests/test-mask-log.sh
@@ -279,124 +279,124 @@ Super-linter version: `9.0.0`
 /github/workspace/LICENSE
 /github/workspace/cline/ai-agent-config.md
 /github/workspace/codex/AGENTS.md
-/github/workspace/.github/actions/test-log/action.yml
-/github/workspace/.github/workflows/exec-permissions.yml
 /github/workspace/codex/README.md
+/github/workspace/.github/workflows/exec-permissions.yml
+/github/workspace/.github/actions/test-log/action.yml
 /github/workspace/MAIL-ROUTING.md
 /github/workspace/copilot/README.md
 /github/workspace/README.md
 /github/workspace/copilot/copilot-instructions.md
-/github/workspace/.github/linters/.jscpd.json
-/github/workspace/.github/workflows/fold-changelog.yml
 /github/workspace/RELEASING.md
+/github/workspace/.github/workflows/fold-changelog.yml
+/github/workspace/.github/linters/.jscpd.json
 /github/workspace/eslint.config.mjs
 /github/workspace/REPORTING.md
-/github/workspace/.github/linters/.markdown-lint.yml
 /github/workspace/SETUP.md
 /github/workspace/firecrawl/AGENTS.md
-/github/workspace/.github/workflows/release.yml
+/github/workspace/.github/linters/.markdown-lint.yml
 /github/workspace/VERSION
-/github/workspace/.github/linters/.powershell-psscriptanalyzer.psd1
+/github/workspace/.github/workflows/release.yml
 /github/workspace/firecrawl/README.md
-/github/workspace/.github/linters/.ruff.toml
+/github/workspace/.github/linters/.powershell-psscriptanalyzer.psd1
 /github/workspace/gemini/GEMINI.md
 /github/workspace/.github/workflows/super-linter.yml
+/github/workspace/.github/linters/.ruff.toml
 /github/workspace/goose/goosehints
 /github/workspace/helpers/jq-family.sh
 /github/workspace/.github/workflows/tests-category.yml
 /github/workspace/.github/linters/.yaml-lint.yml
 /github/workspace/helpers/check_links.py
 /github/workspace/helpers/codex-credit-status.ps1
-/github/workspace/.github/linters/eslint.config.mjs
 /github/workspace/.github/workflows/tests.yml
-/github/workspace/helpers/codex-credit-status.sh
 /github/workspace/helpers/mask-log.sh
+/github/workspace/.github/linters/eslint.config.mjs
+/github/workspace/helpers/codex-credit-status.sh
 /github/workspace/.github/workflows/changelog-check.yml
 /github/workspace/.gitignore
-/github/workspace/helpers/copilot-credit-status.mjs
 /github/workspace/helpers/opencode-setup.ps1
+/github/workspace/helpers/copilot-credit-status.mjs
 /github/workspace/helpers/opencode-setup.sh
 /github/workspace/helpers/copilot-credit-status.ps1
+/github/workspace/helpers/copilot-credit-status.sh
 /github/workspace/AGENTS.md
 /github/workspace/helpers/rovo-request.sh
-/github/workspace/helpers/copilot-credit-status.sh
 /github/workspace/helpers/opencode-version.ps1
 /github/workspace/helpers/opencode-version.py
 /github/workspace/helpers/test_other_agents.py
-/github/workspace/helpers/send-completion-report.py
-/github/workspace/helpers/install-request-hooks.py
 /github/workspace/helpers/perplexity-search.ps1
+/github/workspace/helpers/install-request-hooks.py
+/github/workspace/helpers/send-completion-report.py
+/github/workspace/helpers/perplexity-search.sh
 /github/workspace/helpers/test_publish_ci_log.py
 /github/workspace/helpers/setup_status.py
 /github/workspace/helpers/test_setup_status_agents.py
 /github/workspace/helpers/split_lint_log.py
-/github/workspace/helpers/perplexity-search.sh
 /github/workspace/instructions/all-agents-ci-and-suggestions.instructions.md
 /github/workspace/helpers/test_split_lint_log.py
 /github/workspace/helpers/test_agent_usage.py
+/github/workspace/helpers/publish-ci-log.sh
 /github/workspace/instructions/all-agents-ci-logging.instructions.md
 /github/workspace/helpers/track_agent_usage.py
 /github/workspace/helpers/test_check_links.py
 /github/workspace/instructions/all-agents-commit-messages.instructions.md
-/github/workspace/helpers/publish-ci-log.sh
 /github/workspace/helpers/twg-setup.ps1
 /github/workspace/helpers/test_completion_report.py
 /github/workspace/instructions/all-agents-environment-and-assumptions.instructions.md
 /github/workspace/helpers/twg-setup.sh
-/github/workspace/helpers/test_generic_agent_usage.py
-/github/workspace/instructions/all-agents-fetch-and-placement.instructions.md
-/github/workspace/helpers/test_mask_log.py
 /github/workspace/helpers/rovo-request.ps1
+/github/workspace/instructions/all-agents-fetch-and-placement.instructions.md
+/github/workspace/helpers/test_generic_agent_usage.py
+/github/workspace/helpers/test_mask_log.py
 /github/workspace/instructions/all-agents-helper-sync.instructions.md
-/github/workspace/helpers/test_opencode.py
-/github/workspace/instructions/all-agents-lint-writing.instructions.md
-/github/workspace/helpers/write-backup-loader.py
-/github/workspace/instructions/all-agents-scripts-and-quota.instructions.md
-/github/workspace/instructions/all-agents-automation-shell.instructions.md
 /github/workspace/instructions/all-agents.instructions.md
-/github/workspace/opencode/refresh.js
+/github/workspace/helpers/write-backup-loader.py
+/github/workspace/instructions/all-agents-lint-writing.instructions.md
+/github/workspace/helpers/test_opencode.py
+/github/workspace/instructions/global-preferences.instructions.md
+/github/workspace/instructions/all-agents-automation-shell.instructions.md
+/github/workspace/instructions/all-agents-scripts-and-quota.instructions.md
 /github/workspace/instructions/all-agents-test-design.instructions.md
 /github/workspace/instructions/all-agents-budget-and-status.instructions.md
-/github/workspace/instructions/global-preferences.instructions.md
-/github/workspace/instructions/all-agents-versioning.instructions.md
-/github/workspace/opencode/v1.js
 /github/workspace/instructions/operating-policies.instructions.md
-/github/workspace/opencode/v2.js
+/github/workspace/opencode/refresh.js
+/github/workspace/instructions/all-agents-versioning.instructions.md
 /github/workspace/junie/AGENTS.md
-/github/workspace/rovo/AGENTS.md
-/github/workspace/other-agents/README.md
+/github/workspace/opencode/v1.js
 /github/workspace/kilo/AGENTS.md
-/github/workspace/setup.sh
-/github/workspace/rovo/README.md
-/github/workspace/perplexity/AGENTS.md
+/github/workspace/rovo/AGENTS.md
+/github/workspace/opencode/v2.js
 /github/workspace/kilo/README.md
-/github/workspace/scripts/check-changelog.sh
-/github/workspace/perplexity/LOCAL-SETUP.md
+/github/workspace/rovo/README.md
+/github/workspace/setup.sh
+/github/workspace/other-agents/README.md
 /github/workspace/memory/MEMORY.md
-/github/workspace/perplexity/README.md
-/github/workspace/tests/categories.txt
+/github/workspace/scripts/check-changelog.sh
+/github/workspace/perplexity/AGENTS.md
 /github/workspace/memory/lessons-ci-and-lint.md
-/github/workspace/qwen/QWEN.md
-/github/workspace/tests/run-all.sh
+/github/workspace/perplexity/LOCAL-SETUP.md
 /github/workspace/opencode/AGENTS.md
+/github/workspace/tests/categories.txt
+/github/workspace/perplexity/README.md
 /github/workspace/scripts/compile-changelog.sh
-/github/workspace/qwen/README.md
 /github/workspace/opencode/README.md
+/github/workspace/tests/run-all.sh
+/github/workspace/qwen/QWEN.md
+/github/workspace/qwen/README.md
+/github/workspace/tests/test-sync-helpers.ps1
+/github/workspace/scripts/fix-exec-perms.sh
 /github/workspace/requirements.txt
 /github/workspace/tests/test-compile-changelog.sh
-/github/workspace/scripts/fix-exec-perms.sh
-/github/workspace/tests/test-sync-helpers.ps1
 /github/workspace/tests/test-sync-helpers.sh
-/github/workspace/tests/test-fix-exec-perms.sh
 /github/workspace/scripts/fold-and-push.sh
+/github/workspace/tests/test-fix-exec-perms.sh
 /github/workspace/twg/README.md
-/github/workspace/tests/test-fold-and-push.sh
-/github/workspace/scripts/fold-changelog.sh
 /github/workspace/vscode/README.md
+/github/workspace/scripts/fold-changelog.sh
 /github/workspace/vscode/global-codex-preferences.instructions.md
+/github/workspace/tests/test-fold-and-push.sh
 /github/workspace/windsurf/global_rules.md
-/github/workspace/tests/test-fold-changelog.sh
 /github/workspace/scripts/sync-helpers.ps1
+/github/workspace/tests/test-fold-changelog.sh
 /github/workspace/scripts/sync-helpers.sh
 /github/workspace/tests/test-mask-log.sh
 /github/workspace/setup.ps1
@@ -420,124 +420,124 @@ Super-linter version: `9.0.0`
 /github/workspace/LICENSE
 /github/workspace/cline/ai-agent-config.md
 /github/workspace/codex/AGENTS.md
-/github/workspace/.github/actions/test-log/action.yml
-/github/workspace/.github/workflows/exec-permissions.yml
 /github/workspace/codex/README.md
+/github/workspace/.github/workflows/exec-permissions.yml
+/github/workspace/.github/actions/test-log/action.yml
 /github/workspace/MAIL-ROUTING.md
 /github/workspace/copilot/README.md
 /github/workspace/README.md
 /github/workspace/copilot/copilot-instructions.md
-/github/workspace/.github/linters/.jscpd.json
-/github/workspace/.github/workflows/fold-changelog.yml
 /github/workspace/RELEASING.md
+/github/workspace/.github/workflows/fold-changelog.yml
+/github/workspace/.github/linters/.jscpd.json
 /github/workspace/eslint.config.mjs
 /github/workspace/REPORTING.md
-/github/workspace/.github/linters/.markdown-lint.yml
 /github/workspace/SETUP.md
 /github/workspace/firecrawl/AGENTS.md
-/github/workspace/.github/workflows/release.yml
+/github/workspace/.github/linters/.markdown-lint.yml
 /github/workspace/VERSION
-/github/workspace/.github/linters/.powershell-psscriptanalyzer.psd1
+/github/workspace/.github/workflows/release.yml
 /github/workspace/firecrawl/README.md
-/github/workspace/.github/linters/.ruff.toml
+/github/workspace/.github/linters/.powershell-psscriptanalyzer.psd1
 /github/workspace/gemini/GEMINI.md
 /github/workspace/.github/workflows/super-linter.yml
+/github/workspace/.github/linters/.ruff.toml
 /github/workspace/goose/goosehints
 /github/workspace/helpers/jq-family.sh
 /github/workspace/.github/workflows/tests-category.yml
 /github/workspace/.github/linters/.yaml-lint.yml
 /github/workspace/helpers/check_links.py
 /github/workspace/helpers/codex-credit-status.ps1
-/github/workspace/.github/linters/eslint.config.mjs
 /github/workspace/.github/workflows/tests.yml
-/github/workspace/helpers/codex-credit-status.sh
 /github/workspace/helpers/mask-log.sh
+/github/workspace/.github/linters/eslint.config.mjs
+/github/workspace/helpers/codex-credit-status.sh
 /github/workspace/.github/workflows/changelog-check.yml
 /github/workspace/.gitignore
-/github/workspace/helpers/copilot-credit-status.mjs
 /github/workspace/helpers/opencode-setup.ps1
+/github/workspace/helpers/copilot-credit-status.mjs
 /github/workspace/helpers/opencode-setup.sh
 /github/workspace/helpers/copilot-credit-status.ps1
+/github/workspace/helpers/copilot-credit-status.sh
 /github/workspace/AGENTS.md
 /github/workspace/helpers/rovo-request.sh
-/github/workspace/helpers/copilot-credit-status.sh
 /github/workspace/helpers/opencode-version.ps1
 /github/workspace/helpers/opencode-version.py
 /github/workspace/helpers/test_other_agents.py
-/github/workspace/helpers/send-completion-report.py
-/github/workspace/helpers/install-request-hooks.py
 /github/workspace/helpers/perplexity-search.ps1
+/github/workspace/helpers/install-request-hooks.py
+/github/workspace/helpers/send-completion-report.py
+/github/workspace/helpers/perplexity-search.sh
 /github/workspace/helpers/test_publish_ci_log.py
 /github/workspace/helpers/setup_status.py
 /github/workspace/helpers/test_setup_status_agents.py
 /github/workspace/helpers/split_lint_log.py
-/github/workspace/helpers/perplexity-search.sh
 /github/workspace/instructions/all-agents-ci-and-suggestions.instructions.md
 /github/workspace/helpers/test_split_lint_log.py
 /github/workspace/helpers/test_agent_usage.py
+/github/workspace/helpers/publish-ci-log.sh
 /github/workspace/instructions/all-agents-ci-logging.instructions.md
 /github/workspace/helpers/track_agent_usage.py
 /github/workspace/helpers/test_check_links.py
 /github/workspace/instructions/all-agents-commit-messages.instructions.md
-/github/workspace/helpers/publish-ci-log.sh
 /github/workspace/helpers/twg-setup.ps1
 /github/workspace/helpers/test_completion_report.py
 /github/workspace/instructions/all-agents-environment-and-assumptions.instructions.md
 /github/workspace/helpers/twg-setup.sh
-/github/workspace/helpers/test_generic_agent_usage.py
-/github/workspace/instructions/all-agents-fetch-and-placement.instructions.md
-/github/workspace/helpers/test_mask_log.py
 /github/workspace/helpers/rovo-request.ps1
+/github/workspace/instructions/all-agents-fetch-and-placement.instructions.md
+/github/workspace/helpers/test_generic_agent_usage.py
+/github/workspace/helpers/test_mask_log.py
 /github/workspace/instructions/all-agents-helper-sync.instructions.md
-/github/workspace/helpers/test_opencode.py
-/github/workspace/instructions/all-agents-lint-writing.instructions.md
-/github/workspace/helpers/write-backup-loader.py
-/github/workspace/instructions/all-agents-scripts-and-quota.instructions.md
-/github/workspace/instructions/all-agents-automation-shell.instructions.md
 /github/workspace/instructions/all-agents.instructions.md
-/github/workspace/opencode/refresh.js
+/github/workspace/helpers/write-backup-loader.py
+/github/workspace/instructions/all-agents-lint-writing.instructions.md
+/github/workspace/helpers/test_opencode.py
+/github/workspace/instructions/global-preferences.instructions.md
+/github/workspace/instructions/all-agents-automation-shell.instructions.md
+/github/workspace/instructions/all-agents-scripts-and-quota.instructions.md
 /github/workspace/instructions/all-agents-test-design.instructions.md
 /github/workspace/instructions/all-agents-budget-and-status.instructions.md
-/github/workspace/instructions/global-preferences.instructions.md
-/github/workspace/instructions/all-agents-versioning.instructions.md
-/github/workspace/opencode/v1.js
 /github/workspace/instructions/operating-policies.instructions.md
-/github/workspace/opencode/v2.js
+/github/workspace/opencode/refresh.js
+/github/workspace/instructions/all-agents-versioning.instructions.md
 /github/workspace/junie/AGENTS.md
-/github/workspace/rovo/AGENTS.md
-/github/workspace/other-agents/README.md
+/github/workspace/opencode/v1.js
 /github/workspace/kilo/AGENTS.md
-/github/workspace/setup.sh
-/github/workspace/rovo/README.md
-/github/workspace/perplexity/AGENTS.md
+/github/workspace/rovo/AGENTS.md
+/github/workspace/opencode/v2.js
 /github/workspace/kilo/README.md
-/github/workspace/scripts/check-changelog.sh
-/github/workspace/perplexity/LOCAL-SETUP.md
+/github/workspace/rovo/README.md
+/github/workspace/setup.sh
+/github/workspace/other-agents/README.md
 /github/workspace/memory/MEMORY.md
-/github/workspace/perplexity/README.md
-/github/workspace/tests/categories.txt
+/github/workspace/scripts/check-changelog.sh
+/github/workspace/perplexity/AGENTS.md
 /github/workspace/memory/lessons-ci-and-lint.md
-/github/workspace/qwen/QWEN.md
-/github/workspace/tests/run-all.sh
+/github/workspace/perplexity/LOCAL-SETUP.md
 /github/workspace/opencode/AGENTS.md
+/github/workspace/tests/categories.txt
+/github/workspace/perplexity/README.md
 /github/workspace/scripts/compile-changelog.sh
-/github/workspace/qwen/README.md
 /github/workspace/opencode/README.md
+/github/workspace/tests/run-all.sh
+/github/workspace/qwen/QWEN.md
+/github/workspace/qwen/README.md
+/github/workspace/tests/test-sync-helpers.ps1
+/github/workspace/scripts/fix-exec-perms.sh
 /github/workspace/requirements.txt
 /github/workspace/tests/test-compile-changelog.sh
-/github/workspace/scripts/fix-exec-perms.sh
-/github/workspace/tests/test-sync-helpers.ps1
 /github/workspace/tests/test-sync-helpers.sh
-/github/workspace/tests/test-fix-exec-perms.sh
 /github/workspace/scripts/fold-and-push.sh
+/github/workspace/tests/test-fix-exec-perms.sh
 /github/workspace/twg/README.md
-/github/workspace/tests/test-fold-and-push.sh
-/github/workspace/scripts/fold-changelog.sh
 /github/workspace/vscode/README.md
+/github/workspace/scripts/fold-changelog.sh
 /github/workspace/vscode/global-codex-preferences.instructions.md
+/github/workspace/tests/test-fold-and-push.sh
 /github/workspace/windsurf/global_rules.md
-/github/workspace/tests/test-fold-changelog.sh
 /github/workspace/scripts/sync-helpers.ps1
+/github/workspace/tests/test-fold-changelog.sh
 /github/workspace/scripts/sync-helpers.sh
 /github/workspace/tests/test-mask-log.sh
 /github/workspace/setup.ps1
@@ -590,30 +590,30 @@ Super-linter version: `9.0.0`
 /github/workspace/instructions/all-agents-environment-and-assumptions.instructions.md
 /github/workspace/instructions/all-agents-fetch-and-placement.instructions.md
 /github/workspace/instructions/all-agents-helper-sync.instructions.md
-/github/workspace/instructions/all-agents-lint-writing.instructions.md
-/github/workspace/instructions/all-agents-scripts-and-quota.instructions.md
-/github/workspace/instructions/all-agents-automation-shell.instructions.md
 /github/workspace/instructions/all-agents.instructions.md
-/github/workspace/instructions/all-agents-test-design.instructions.md
-/github/workspace/instructions/all-agents-budget-and-status.instructions.md
+/github/workspace/instructions/all-agents-lint-writing.instructions.md
 /github/workspace/instructions/global-preferences.instructions.md
-/github/workspace/instructions/all-agents-versioning.instructions.md
+/github/workspace/instructions/all-agents-automation-shell.instructions.md
+/github/workspace/instructions/all-agents-scripts-and-quota.instructions.md
+/github/workspace/instructions/all-agents-budget-and-status.instructions.md
+/github/workspace/instructions/all-agents-test-design.instructions.md
 /github/workspace/instructions/operating-policies.instructions.md
+/github/workspace/instructions/all-agents-versioning.instructions.md
 /github/workspace/junie/AGENTS.md
-/github/workspace/rovo/AGENTS.md
-/github/workspace/other-agents/README.md
 /github/workspace/kilo/AGENTS.md
-/github/workspace/rovo/README.md
-/github/workspace/perplexity/AGENTS.md
+/github/workspace/rovo/AGENTS.md
 /github/workspace/kilo/README.md
-/github/workspace/perplexity/LOCAL-SETUP.md
+/github/workspace/rovo/README.md
+/github/workspace/other-agents/README.md
 /github/workspace/memory/MEMORY.md
-/github/workspace/perplexity/README.md
+/github/workspace/perplexity/AGENTS.md
 /github/workspace/memory/lessons-ci-and-lint.md
-/github/workspace/qwen/QWEN.md
+/github/workspace/perplexity/LOCAL-SETUP.md
 /github/workspace/opencode/AGENTS.md
-/github/workspace/qwen/README.md
+/github/workspace/perplexity/README.md
 /github/workspace/opencode/README.md
+/github/workspace/qwen/QWEN.md
+/github/workspace/qwen/README.md
 /github/workspace/twg/README.md
 /github/workspace/vscode/README.md
 /github/workspace/vscode/global-codex-preferences.instructions.md
@@ -646,30 +646,30 @@ Super-linter version: `9.0.0`
 /github/workspace/instructions/all-agents-environment-and-assumptions.instructions.md
 /github/workspace/instructions/all-agents-fetch-and-placement.instructions.md
 /github/workspace/instructions/all-agents-helper-sync.instructions.md
-/github/workspace/instructions/all-agents-lint-writing.instructions.md
-/github/workspace/instructions/all-agents-scripts-and-quota.instructions.md
-/github/workspace/instructions/all-agents-automation-shell.instructions.md
 /github/workspace/instructions/all-agents.instructions.md
-/github/workspace/instructions/all-agents-test-design.instructions.md
-/github/workspace/instructions/all-agents-budget-and-status.instructions.md
+/github/workspace/instructions/all-agents-lint-writing.instructions.md
 /github/workspace/instructions/global-preferences.instructions.md
-/github/workspace/instructions/all-agents-versioning.instructions.md
+/github/workspace/instructions/all-agents-automation-shell.instructions.md
+/github/workspace/instructions/all-agents-scripts-and-quota.instructions.md
+/github/workspace/instructions/all-agents-budget-and-status.instructions.md
+/github/workspace/instructions/all-agents-test-design.instructions.md
 /github/workspace/instructions/operating-policies.instructions.md
+/github/workspace/instructions/all-agents-versioning.instructions.md
 /github/workspace/junie/AGENTS.md
-/github/workspace/rovo/AGENTS.md
-/github/workspace/other-agents/README.md
 /github/workspace/kilo/AGENTS.md
-/github/workspace/rovo/README.md
-/github/workspace/perplexity/AGENTS.md
+/github/workspace/rovo/AGENTS.md
 /github/workspace/kilo/README.md
-/github/workspace/perplexity/LOCAL-SETUP.md
+/github/workspace/rovo/README.md
+/github/workspace/other-agents/README.md
 /github/workspace/memory/MEMORY.md
-/github/workspace/perplexity/README.md
+/github/workspace/perplexity/AGENTS.md
 /github/workspace/memory/lessons-ci-and-lint.md
-/github/workspace/qwen/QWEN.md
+/github/workspace/perplexity/LOCAL-SETUP.md
 /github/workspace/opencode/AGENTS.md
-/github/workspace/qwen/README.md
+/github/workspace/perplexity/README.md
 /github/workspace/opencode/README.md
+/github/workspace/qwen/QWEN.md
+/github/workspace/qwen/README.md
 /github/workspace/twg/README.md
 /github/workspace/vscode/README.md
 /github/workspace/vscode/global-codex-preferences.instructions.md
@@ -702,30 +702,30 @@ Super-linter version: `9.0.0`
 /github/workspace/instructions/all-agents-environment-and-assumptions.instructions.md
 /github/workspace/instructions/all-agents-fetch-and-placement.instructions.md
 /github/workspace/instructions/all-agents-helper-sync.instructions.md
-/github/workspace/instructions/all-agents-lint-writing.instructions.md
-/github/workspace/instructions/all-agents-scripts-and-quota.instructions.md
-/github/workspace/instructions/all-agents-automation-shell.instructions.md
 /github/workspace/instructions/all-agents.instructions.md
-/github/workspace/instructions/all-agents-test-design.instructions.md
-/github/workspace/instructions/all-agents-budget-and-status.instructions.md
+/github/workspace/instructions/all-agents-lint-writing.instructions.md
 /github/workspace/instructions/global-preferences.instructions.md
-/github/workspace/instructions/all-agents-versioning.instructions.md
+/github/workspace/instructions/all-agents-automation-shell.instructions.md
+/github/workspace/instructions/all-agents-scripts-and-quota.instructions.md
+/github/workspace/instructions/all-agents-budget-and-status.instructions.md
+/github/workspace/instructions/all-agents-test-design.instructions.md
 /github/workspace/instructions/operating-policies.instructions.md
+/github/workspace/instructions/all-agents-versioning.instructions.md
 /github/workspace/junie/AGENTS.md
-/github/workspace/rovo/AGENTS.md
-/github/workspace/other-agents/README.md
 /github/workspace/kilo/AGENTS.md
-/github/workspace/rovo/README.md
-/github/workspace/perplexity/AGENTS.md
+/github/workspace/rovo/AGENTS.md
 /github/workspace/kilo/README.md
-/github/workspace/perplexity/LOCAL-SETUP.md
+/github/workspace/rovo/README.md
+/github/workspace/other-agents/README.md
 /github/workspace/memory/MEMORY.md
-/github/workspace/perplexity/README.md
+/github/workspace/perplexity/AGENTS.md
 /github/workspace/memory/lessons-ci-and-lint.md
-/github/workspace/qwen/QWEN.md
+/github/workspace/perplexity/LOCAL-SETUP.md
 /github/workspace/opencode/AGENTS.md
-/github/workspace/qwen/README.md
+/github/workspace/perplexity/README.md
 /github/workspace/opencode/README.md
+/github/workspace/qwen/QWEN.md
+/github/workspace/qwen/README.md
 /github/workspace/twg/README.md
 /github/workspace/vscode/README.md
 /github/workspace/vscode/global-codex-preferences.instructions.md
@@ -752,8 +752,8 @@ Super-linter version: `9.0.0`
 /github/workspace/helpers/check_links.py
 /github/workspace/helpers/opencode-version.py
 /github/workspace/helpers/test_other_agents.py
-/github/workspace/helpers/send-completion-report.py
 /github/workspace/helpers/install-request-hooks.py
+/github/workspace/helpers/send-completion-report.py
 /github/workspace/helpers/test_publish_ci_log.py
 /github/workspace/helpers/setup_status.py
 /github/workspace/helpers/test_setup_status_agents.py
@@ -765,15 +765,15 @@ Super-linter version: `9.0.0`
 /github/workspace/helpers/test_completion_report.py
 /github/workspace/helpers/test_generic_agent_usage.py
 /github/workspace/helpers/test_mask_log.py
-/github/workspace/helpers/test_opencode.py
 /github/workspace/helpers/write-backup-loader.py
+/github/workspace/helpers/test_opencode.py
 
 === super-linter-output/super-linter/super-linter-file-arrays/file-array-PYTHON_FLAKE8 ===
 /github/workspace/helpers/check_links.py
 /github/workspace/helpers/opencode-version.py
 /github/workspace/helpers/test_other_agents.py
-/github/workspace/helpers/send-completion-report.py
 /github/workspace/helpers/install-request-hooks.py
+/github/workspace/helpers/send-completion-report.py
 /github/workspace/helpers/test_publish_ci_log.py
 /github/workspace/helpers/setup_status.py
 /github/workspace/helpers/test_setup_status_agents.py
@@ -785,15 +785,15 @@ Super-linter version: `9.0.0`
 /github/workspace/helpers/test_completion_report.py
 /github/workspace/helpers/test_generic_agent_usage.py
 /github/workspace/helpers/test_mask_log.py
-/github/workspace/helpers/test_opencode.py
 /github/workspace/helpers/write-backup-loader.py
+/github/workspace/helpers/test_opencode.py
 
 === super-linter-output/super-linter/super-linter-file-arrays/file-array-PYTHON_ISORT ===
 /github/workspace/helpers/check_links.py
 /github/workspace/helpers/opencode-version.py
 /github/workspace/helpers/test_other_agents.py
-/github/workspace/helpers/send-completion-report.py
 /github/workspace/helpers/install-request-hooks.py
+/github/workspace/helpers/send-completion-report.py
 /github/workspace/helpers/test_publish_ci_log.py
 /github/workspace/helpers/setup_status.py
 /github/workspace/helpers/test_setup_status_agents.py
@@ -805,15 +805,15 @@ Super-linter version: `9.0.0`
 /github/workspace/helpers/test_completion_report.py
 /github/workspace/helpers/test_generic_agent_usage.py
 /github/workspace/helpers/test_mask_log.py
-/github/workspace/helpers/test_opencode.py
 /github/workspace/helpers/write-backup-loader.py
+/github/workspace/helpers/test_opencode.py
 
 === super-linter-output/super-linter/super-linter-file-arrays/file-array-PYTHON_MYPY ===
 /github/workspace/helpers/check_links.py
 /github/workspace/helpers/opencode-version.py
 /github/workspace/helpers/test_other_agents.py
-/github/workspace/helpers/send-completion-report.py
 /github/workspace/helpers/install-request-hooks.py
+/github/workspace/helpers/send-completion-report.py
 /github/workspace/helpers/test_publish_ci_log.py
 /github/workspace/helpers/setup_status.py
 /github/workspace/helpers/test_setup_status_agents.py
@@ -825,15 +825,15 @@ Super-linter version: `9.0.0`
 /github/workspace/helpers/test_completion_report.py
 /github/workspace/helpers/test_generic_agent_usage.py
 /github/workspace/helpers/test_mask_log.py
-/github/workspace/helpers/test_opencode.py
 /github/workspace/helpers/write-backup-loader.py
+/github/workspace/helpers/test_opencode.py
 
 === super-linter-output/super-linter/super-linter-file-arrays/file-array-PYTHON_PYLINT ===
 /github/workspace/helpers/check_links.py
 /github/workspace/helpers/opencode-version.py
 /github/workspace/helpers/test_other_agents.py
-/github/workspace/helpers/send-completion-report.py
 /github/workspace/helpers/install-request-hooks.py
+/github/workspace/helpers/send-completion-report.py
 /github/workspace/helpers/test_publish_ci_log.py
 /github/workspace/helpers/setup_status.py
 /github/workspace/helpers/test_setup_status_agents.py
@@ -845,15 +845,15 @@ Super-linter version: `9.0.0`
 /github/workspace/helpers/test_completion_report.py
 /github/workspace/helpers/test_generic_agent_usage.py
 /github/workspace/helpers/test_mask_log.py
-/github/workspace/helpers/test_opencode.py
 /github/workspace/helpers/write-backup-loader.py
+/github/workspace/helpers/test_opencode.py
 
 === super-linter-output/super-linter/super-linter-file-arrays/file-array-PYTHON_RUFF ===
 /github/workspace/helpers/check_links.py
 /github/workspace/helpers/opencode-version.py
 /github/workspace/helpers/test_other_agents.py
-/github/workspace/helpers/send-completion-report.py
 /github/workspace/helpers/install-request-hooks.py
+/github/workspace/helpers/send-completion-report.py
 /github/workspace/helpers/test_publish_ci_log.py
 /github/workspace/helpers/setup_status.py
 /github/workspace/helpers/test_setup_status_agents.py
@@ -865,15 +865,15 @@ Super-linter version: `9.0.0`
 /github/workspace/helpers/test_completion_report.py
 /github/workspace/helpers/test_generic_agent_usage.py
 /github/workspace/helpers/test_mask_log.py
-/github/workspace/helpers/test_opencode.py
 /github/workspace/helpers/write-backup-loader.py
+/github/workspace/helpers/test_opencode.py
 
 === super-linter-output/super-linter/super-linter-file-arrays/file-array-PYTHON_RUFF_FORMAT ===
 /github/workspace/helpers/check_links.py
 /github/workspace/helpers/opencode-version.py
 /github/workspace/helpers/test_other_agents.py
-/github/workspace/helpers/send-completion-report.py
 /github/workspace/helpers/install-request-hooks.py
+/github/workspace/helpers/send-completion-report.py
 /github/workspace/helpers/test_publish_ci_log.py
 /github/workspace/helpers/setup_status.py
 /github/workspace/helpers/test_setup_status_agents.py
@@ -885,30 +885,30 @@ Super-linter version: `9.0.0`
 /github/workspace/helpers/test_completion_report.py
 /github/workspace/helpers/test_generic_agent_usage.py
 /github/workspace/helpers/test_mask_log.py
-/github/workspace/helpers/test_opencode.py
 /github/workspace/helpers/write-backup-loader.py
+/github/workspace/helpers/test_opencode.py
 
 === super-linter-output/super-linter/super-linter-file-arrays/file-array-SHELL_SHFMT ===
 /github/workspace/helpers/jq-family.sh
-/github/workspace/helpers/codex-credit-status.sh
 /github/workspace/helpers/mask-log.sh
+/github/workspace/helpers/codex-credit-status.sh
 /github/workspace/helpers/opencode-setup.sh
-/github/workspace/helpers/rovo-request.sh
 /github/workspace/helpers/copilot-credit-status.sh
+/github/workspace/helpers/rovo-request.sh
 /github/workspace/helpers/perplexity-search.sh
 /github/workspace/helpers/publish-ci-log.sh
 /github/workspace/helpers/twg-setup.sh
 /github/workspace/setup.sh
 /github/workspace/scripts/check-changelog.sh
-/github/workspace/tests/run-all.sh
 /github/workspace/scripts/compile-changelog.sh
-/github/workspace/tests/test-compile-changelog.sh
+/github/workspace/tests/run-all.sh
 /github/workspace/scripts/fix-exec-perms.sh
+/github/workspace/tests/test-compile-changelog.sh
 /github/workspace/tests/test-sync-helpers.sh
-/github/workspace/tests/test-fix-exec-perms.sh
 /github/workspace/scripts/fold-and-push.sh
-/github/workspace/tests/test-fold-and-push.sh
+/github/workspace/tests/test-fix-exec-perms.sh
 /github/workspace/scripts/fold-changelog.sh
+/github/workspace/tests/test-fold-and-push.sh
 /github/workspace/tests/test-fold-changelog.sh
 /github/workspace/scripts/sync-helpers.sh
 /github/workspace/tests/test-mask-log.sh
@@ -928,124 +928,124 @@ Super-linter version: `9.0.0`
 /github/workspace/LICENSE
 /github/workspace/cline/ai-agent-config.md
 /github/workspace/codex/AGENTS.md
-/github/workspace/.github/actions/test-log/action.yml
-/github/workspace/.github/workflows/exec-permissions.yml
 /github/workspace/codex/README.md
+/github/workspace/.github/workflows/exec-permissions.yml
+/github/workspace/.github/actions/test-log/action.yml
 /github/workspace/MAIL-ROUTING.md
 /github/workspace/copilot/README.md
 /github/workspace/README.md
 /github/workspace/copilot/copilot-instructions.md
-/github/workspace/.github/linters/.jscpd.json
-/github/workspace/.github/workflows/fold-changelog.yml
 /github/workspace/RELEASING.md
+/github/workspace/.github/workflows/fold-changelog.yml
+/github/workspace/.github/linters/.jscpd.json
 /github/workspace/eslint.config.mjs
 /github/workspace/REPORTING.md
-/github/workspace/.github/linters/.markdown-lint.yml
 /github/workspace/SETUP.md
 /github/workspace/firecrawl/AGENTS.md
-/github/workspace/.github/workflows/release.yml
+/github/workspace/.github/linters/.markdown-lint.yml
 /github/workspace/VERSION
-/github/workspace/.github/linters/.powershell-psscriptanalyzer.psd1
+/github/workspace/.github/workflows/release.yml
 /github/workspace/firecrawl/README.md
-/github/workspace/.github/linters/.ruff.toml
+/github/workspace/.github/linters/.powershell-psscriptanalyzer.psd1
 /github/workspace/gemini/GEMINI.md
 /github/workspace/.github/workflows/super-linter.yml
+/github/workspace/.github/linters/.ruff.toml
 /github/workspace/goose/goosehints
 /github/workspace/helpers/jq-family.sh
 /github/workspace/.github/workflows/tests-category.yml
 /github/workspace/.github/linters/.yaml-lint.yml
 /github/workspace/helpers/check_links.py
 /github/workspace/helpers/codex-credit-status.ps1
-/github/workspace/.github/linters/eslint.config.mjs
 /github/workspace/.github/workflows/tests.yml
-/github/workspace/helpers/codex-credit-status.sh
 /github/workspace/helpers/mask-log.sh
+/github/workspace/.github/linters/eslint.config.mjs
+/github/workspace/helpers/codex-credit-status.sh
 /github/workspace/.github/workflows/changelog-check.yml
 /github/workspace/.gitignore
-/github/workspace/helpers/copilot-credit-status.mjs
 /github/workspace/helpers/opencode-setup.ps1
+/github/workspace/helpers/copilot-credit-status.mjs
 /github/workspace/helpers/opencode-setup.sh
 /github/workspace/helpers/copilot-credit-status.ps1
+/github/workspace/helpers/copilot-credit-status.sh
 /github/workspace/AGENTS.md
 /github/workspace/helpers/rovo-request.sh
-/github/workspace/helpers/copilot-credit-status.sh
 /github/workspace/helpers/opencode-version.ps1
 /github/workspace/helpers/opencode-version.py
 /github/workspace/helpers/test_other_agents.py
-/github/workspace/helpers/send-completion-report.py
-/github/workspace/helpers/install-request-hooks.py
 /github/workspace/helpers/perplexity-search.ps1
+/github/workspace/helpers/install-request-hooks.py
+/github/workspace/helpers/send-completion-report.py
+/github/workspace/helpers/perplexity-search.sh
 /github/workspace/helpers/test_publish_ci_log.py
 /github/workspace/helpers/setup_status.py
 /github/workspace/helpers/test_setup_status_agents.py
 /github/workspace/helpers/split_lint_log.py
-/github/workspace/helpers/perplexity-search.sh
 /github/workspace/instructions/all-agents-ci-and-suggestions.instructions.md
 /github/workspace/helpers/test_split_lint_log.py
 /github/workspace/helpers/test_agent_usage.py
+/github/workspace/helpers/publish-ci-log.sh
 /github/workspace/instructions/all-agents-ci-logging.instructions.md
 /github/workspace/helpers/track_agent_usage.py
 /github/workspace/helpers/test_check_links.py
 /github/workspace/instructions/all-agents-commit-messages.instructions.md
-/github/workspace/helpers/publish-ci-log.sh
 /github/workspace/helpers/twg-setup.ps1
 /github/workspace/helpers/test_completion_report.py
 /github/workspace/instructions/all-agents-environment-and-assumptions.instructions.md
 /github/workspace/helpers/twg-setup.sh
-/github/workspace/helpers/test_generic_agent_usage.py
-/github/workspace/instructions/all-agents-fetch-and-placement.instructions.md
-/github/workspace/helpers/test_mask_log.py
 /github/workspace/helpers/rovo-request.ps1
+/github/workspace/instructions/all-agents-fetch-and-placement.instructions.md
+/github/workspace/helpers/test_generic_agent_usage.py
+/github/workspace/helpers/test_mask_log.py
 /github/workspace/instructions/all-agents-helper-sync.instructions.md
-/github/workspace/helpers/test_opencode.py
-/github/workspace/instructions/all-agents-lint-writing.instructions.md
-/github/workspace/helpers/write-backup-loader.py
-/github/workspace/instructions/all-agents-scripts-and-quota.instructions.md
-/github/workspace/instructions/all-agents-automation-shell.instructions.md
 /github/workspace/instructions/all-agents.instructions.md
-/github/workspace/opencode/refresh.js
+/github/workspace/helpers/write-backup-loader.py
+/github/workspace/instructions/all-agents-lint-writing.instructions.md
+/github/workspace/helpers/test_opencode.py
+/github/workspace/instructions/global-preferences.instructions.md
+/github/workspace/instructions/all-agents-automation-shell.instructions.md
+/github/workspace/instructions/all-agents-scripts-and-quota.instructions.md
 /github/workspace/instructions/all-agents-test-design.instructions.md
 /github/workspace/instructions/all-agents-budget-and-status.instructions.md
-/github/workspace/instructions/global-preferences.instructions.md
-/github/workspace/instructions/all-agents-versioning.instructions.md
-/github/workspace/opencode/v1.js
 /github/workspace/instructions/operating-policies.instructions.md
-/github/workspace/opencode/v2.js
+/github/workspace/opencode/refresh.js
+/github/workspace/instructions/all-agents-versioning.instructions.md
 /github/workspace/junie/AGENTS.md
-/github/workspace/rovo/AGENTS.md
-/github/workspace/other-agents/README.md
+/github/workspace/opencode/v1.js
 /github/workspace/kilo/AGENTS.md
-/github/workspace/setup.sh
-/github/workspace/rovo/README.md
-/github/workspace/perplexity/AGENTS.md
+/github/workspace/rovo/AGENTS.md
+/github/workspace/opencode/v2.js
 /github/workspace/kilo/README.md
-/github/workspace/scripts/check-changelog.sh
-/github/workspace/perplexity/LOCAL-SETUP.md
+/github/workspace/rovo/README.md
+/github/workspace/setup.sh
+/github/workspace/other-agents/README.md
 /github/workspace/memory/MEMORY.md
-/github/workspace/perplexity/README.md
-/github/workspace/tests/categories.txt
+/github/workspace/scripts/check-changelog.sh
+/github/workspace/perplexity/AGENTS.md
 /github/workspace/memory/lessons-ci-and-lint.md
-/github/workspace/qwen/QWEN.md
-/github/workspace/tests/run-all.sh
+/github/workspace/perplexity/LOCAL-SETUP.md
 /github/workspace/opencode/AGENTS.md
+/github/workspace/tests/categories.txt
+/github/workspace/perplexity/README.md
 /github/workspace/scripts/compile-changelog.sh
-/github/workspace/qwen/README.md
 /github/workspace/opencode/README.md
+/github/workspace/tests/run-all.sh
+/github/workspace/qwen/QWEN.md
+/github/workspace/qwen/README.md
+/github/workspace/tests/test-sync-helpers.ps1
+/github/workspace/scripts/fix-exec-perms.sh
 /github/workspace/requirements.txt
 /github/workspace/tests/test-compile-changelog.sh
-/github/workspace/scripts/fix-exec-perms.sh
-/github/workspace/tests/test-sync-helpers.ps1
 /github/workspace/tests/test-sync-helpers.sh
-/github/workspace/tests/test-fix-exec-perms.sh
 /github/workspace/scripts/fold-and-push.sh
+/github/workspace/tests/test-fix-exec-perms.sh
 /github/workspace/twg/README.md
-/github/workspace/tests/test-fold-and-push.sh
-/github/workspace/scripts/fold-changelog.sh
 /github/workspace/vscode/README.md
+/github/workspace/scripts/fold-changelog.sh
 /github/workspace/vscode/global-codex-preferences.instructions.md
+/github/workspace/tests/test-fold-and-push.sh
 /github/workspace/windsurf/global_rules.md
-/github/workspace/tests/test-fold-changelog.sh
 /github/workspace/scripts/sync-helpers.ps1
+/github/workspace/tests/test-fold-changelog.sh
 /github/workspace/scripts/sync-helpers.sh
 /github/workspace/tests/test-mask-log.sh
 /github/workspace/setup.ps1
@@ -1063,8 +1063,8 @@ Super-linter version: `9.0.0`
 /github/workspace/.commitlintrc.yml
 /github/workspace/.github/workflows/commit-messages.yml
 /github/workspace/.github/workflows/duplicates.yml
-/github/workspace/.github/actions/test-log/action.yml
 /github/workspace/.github/workflows/exec-permissions.yml
+/github/workspace/.github/actions/test-log/action.yml
 /github/workspace/.github/workflows/fold-changelog.yml
 /github/workspace/.github/linters/.markdown-lint.yml
 /github/workspace/.github/workflows/release.yml
@@ -1078,8 +1078,8 @@ Super-linter version: `9.0.0`
 /github/workspace/.commitlintrc.yml
 /github/workspace/.github/workflows/commit-messages.yml
 /github/workspace/.github/workflows/duplicates.yml
-/github/workspace/.github/actions/test-log/action.yml
 /github/workspace/.github/workflows/exec-permissions.yml
+/github/workspace/.github/actions/test-log/action.yml
 /github/workspace/.github/workflows/fold-changelog.yml
 /github/workspace/.github/linters/.markdown-lint.yml
 /github/workspace/.github/workflows/release.yml
@@ -1111,149 +1111,149 @@ Super-linter version: `9.0.0`
 0
 
 === super-linter-output/super-linter/super-linter-parallel-results-build-file-list.json ===
-{ "Seq": 1, "Host": ":", "Starttime": 1798516624.595, "JobRuntime": 0.451, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false BuildFileArrays /github/workspace/.commitlintrc.yml /github/workspace/.gitattributes /github/workspace/.github/actions/test-log/action.yml /github/workspace/.github/linters/.jscpd.json /github/workspace/.github/linters/.markdown-lint.yml /github/workspace/.github/linters/.powershell-psscriptanalyzer.psd1 /github/workspace/.github/linters/.ruff.toml /github/workspace/.github/linters/.yaml-lint.yml /github/workspace/.github/linters/eslint.config.mjs /github/workspace/.github/workflows/changelog-check.yml", "V": [ "/github/workspace/.commitlintrc.yml","/github/workspace/.gitattributes","/github/workspace/.github/actions/test-log/action.yml","/github/workspace/.github/linters/.jscpd.json","/github/workspace/.github/linters/.markdown-lint.yml","/github/workspace/.github/linters/.powershell-psscriptanalyzer.psd1","/github/workspace/.github/linters/.ruff.toml","/github/workspace/.github/linters/.yaml-lint.yml","/github/workspace/.github/linters/eslint.config.mjs","/github/workspace/.github/workflows/changelog-check.yml" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 2, "Host": ":", "Starttime": 1798516624.598, "JobRuntime": 0.496, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false BuildFileArrays /github/workspace/.github/workflows/commit-messages.yml /github/workspace/.github/workflows/duplicates.yml /github/workspace/.github/workflows/exec-permissions.yml /github/workspace/.github/workflows/fold-changelog.yml /github/workspace/.github/workflows/release.yml /github/workspace/.github/workflows/super-linter.yml /github/workspace/.github/workflows/tests-category.yml /github/workspace/.github/workflows/tests.yml /github/workspace/.gitignore /github/workspace/AGENTS.md", "V": [ "/github/workspace/.github/workflows/commit-messages.yml","/github/workspace/.github/workflows/duplicates.yml","/github/workspace/.github/workflows/exec-permissions.yml","/github/workspace/.github/workflows/fold-changelog.yml","/github/workspace/.github/workflows/release.yml","/github/workspace/.github/workflows/super-linter.yml","/github/workspace/.github/workflows/tests-category.yml","/github/workspace/.github/workflows/tests.yml","/github/workspace/.gitignore","/github/workspace/AGENTS.md" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 3, "Host": ":", "Starttime": 1798516624.602, "JobRuntime": 0.279, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false BuildFileArrays /github/workspace/ATLASSIAN.md /github/workspace/CHANGELOG.md /github/workspace/GIT-CONFIG-SAFETY.md /github/workspace/LICENSE /github/workspace/MAIL-ROUTING.md /github/workspace/README.md /github/workspace/RELEASING.md /github/workspace/REPORTING.md /github/workspace/SETUP.md /github/workspace/VERSION", "V": [ "/github/workspace/ATLASSIAN.md","/github/workspace/CHANGELOG.md","/github/workspace/GIT-CONFIG-SAFETY.md","/github/workspace/LICENSE","/github/workspace/MAIL-ROUTING.md","/github/workspace/README.md","/github/workspace/RELEASING.md","/github/workspace/REPORTING.md","/github/workspace/SETUP.md","/github/workspace/VERSION" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 4, "Host": ":", "Starttime": 1798516624.607, "JobRuntime": 0.215, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false BuildFileArrays /github/workspace/changelog.d/TEMPLATE.md /github/workspace/changelog.d/linter-lessons.md /github/workspace/claude/CLAUDE.md /github/workspace/cline/ai-agent-config.md /github/workspace/codex/AGENTS.md /github/workspace/codex/README.md /github/workspace/copilot/README.md /github/workspace/copilot/copilot-instructions.md /github/workspace/eslint.config.mjs /github/workspace/firecrawl/AGENTS.md", "V": [ "/github/workspace/changelog.d/TEMPLATE.md","/github/workspace/changelog.d/linter-lessons.md","/github/workspace/claude/CLAUDE.md","/github/workspace/cline/ai-agent-config.md","/github/workspace/codex/AGENTS.md","/github/workspace/codex/README.md","/github/workspace/copilot/README.md","/github/workspace/copilot/copilot-instructions.md","/github/workspace/eslint.config.mjs","/github/workspace/firecrawl/AGENTS.md" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 5, "Host": ":", "Starttime": 1798516624.828, "JobRuntime": 0.317, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false BuildFileArrays /github/workspace/firecrawl/README.md /github/workspace/gemini/GEMINI.md /github/workspace/goose/goosehints /github/workspace/helpers/check_links.py /github/workspace/helpers/codex-credit-status.ps1 /github/workspace/helpers/codex-credit-status.sh /github/workspace/helpers/copilot-credit-status.mjs /github/workspace/helpers/copilot-credit-status.ps1 /github/workspace/helpers/copilot-credit-status.sh /github/workspace/helpers/install-request-hooks.py", "V": [ "/github/workspace/firecrawl/README.md","/github/workspace/gemini/GEMINI.md","/github/workspace/goose/goosehints","/github/workspace/helpers/check_links.py","/github/workspace/helpers/codex-credit-status.ps1","/github/workspace/helpers/codex-credit-status.sh","/github/workspace/helpers/copilot-credit-status.mjs","/github/workspace/helpers/copilot-credit-status.ps1","/github/workspace/helpers/copilot-credit-status.sh","/github/workspace/helpers/install-request-hooks.py" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 6, "Host": ":", "Starttime": 1798516624.889, "JobRuntime": 0.399, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false BuildFileArrays /github/workspace/helpers/jq-family.sh /github/workspace/helpers/mask-log.sh /github/workspace/helpers/opencode-setup.ps1 /github/workspace/helpers/opencode-setup.sh /github/workspace/helpers/opencode-version.ps1 /github/workspace/helpers/opencode-version.py /github/workspace/helpers/perplexity-search.ps1 /github/workspace/helpers/perplexity-search.sh /github/workspace/helpers/publish-ci-log.sh /github/workspace/helpers/rovo-request.ps1", "V": [ "/github/workspace/helpers/jq-family.sh","/github/workspace/helpers/mask-log.sh","/github/workspace/helpers/opencode-setup.ps1","/github/workspace/helpers/opencode-setup.sh","/github/workspace/helpers/opencode-version.ps1","/github/workspace/helpers/opencode-version.py","/github/workspace/helpers/perplexity-search.ps1","/github/workspace/helpers/perplexity-search.sh","/github/workspace/helpers/publish-ci-log.sh","/github/workspace/helpers/rovo-request.ps1" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 7, "Host": ":", "Starttime": 1798516625.053, "JobRuntime": 0.248, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false BuildFileArrays /github/workspace/helpers/rovo-request.sh /github/workspace/helpers/send-completion-report.py /github/workspace/helpers/setup_status.py /github/workspace/helpers/split_lint_log.py /github/workspace/helpers/test_agent_usage.py /github/workspace/helpers/test_check_links.py /github/workspace/helpers/test_completion_report.py /github/workspace/helpers/test_generic_agent_usage.py /github/workspace/helpers/test_mask_log.py /github/workspace/helpers/test_opencode.py", "V": [ "/github/workspace/helpers/rovo-request.sh","/github/workspace/helpers/send-completion-report.py","/github/workspace/helpers/setup_status.py","/github/workspace/helpers/split_lint_log.py","/github/workspace/helpers/test_agent_usage.py","/github/workspace/helpers/test_check_links.py","/github/workspace/helpers/test_completion_report.py","/github/workspace/helpers/test_generic_agent_usage.py","/github/workspace/helpers/test_mask_log.py","/github/workspace/helpers/test_opencode.py" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 8, "Host": ":", "Starttime": 1798516625.102, "JobRuntime": 0.246, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false BuildFileArrays /github/workspace/helpers/test_other_agents.py /github/workspace/helpers/test_publish_ci_log.py /github/workspace/helpers/test_setup_status_agents.py /github/workspace/helpers/test_split_lint_log.py /github/workspace/helpers/track_agent_usage.py /github/workspace/helpers/twg-setup.ps1 /github/workspace/helpers/twg-setup.sh /github/workspace/helpers/write-backup-loader.py /github/workspace/instructions/all-agents-automation-shell.instructions.md /github/workspace/instructions/all-agents-budget-and-status.instructions.md", "V": [ "/github/workspace/helpers/test_other_agents.py","/github/workspace/helpers/test_publish_ci_log.py","/github/workspace/helpers/test_setup_status_agents.py","/github/workspace/helpers/test_split_lint_log.py","/github/workspace/helpers/track_agent_usage.py","/github/workspace/helpers/twg-setup.ps1","/github/workspace/helpers/twg-setup.sh","/github/workspace/helpers/write-backup-loader.py","/github/workspace/instructions/all-agents-automation-shell.instructions.md","/github/workspace/instructions/all-agents-budget-and-status.instructions.md" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 9, "Host": ":", "Starttime": 1798516625.152, "JobRuntime": 0.210, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false BuildFileArrays /github/workspace/instructions/all-agents-ci-and-suggestions.instructions.md /github/workspace/instructions/all-agents-ci-logging.instructions.md /github/workspace/instructions/all-agents-commit-messages.instructions.md /github/workspace/instructions/all-agents-environment-and-assumptions.instructions.md /github/workspace/instructions/all-agents-fetch-and-placement.instructions.md /github/workspace/instructions/all-agents-helper-sync.instructions.md /github/workspace/instructions/all-agents-lint-writing.instructions.md /github/workspace/instructions/all-agents-scripts-and-quota.instructions.md /github/workspace/instructions/all-agents-test-design.instructions.md /github/workspace/instructions/all-agents-versioning.instructions.md", "V": [ "/github/workspace/instructions/all-agents-ci-and-suggestions.instructions.md","/github/workspace/instructions/all-agents-ci-logging.instructions.md","/github/workspace/instructions/all-agents-commit-messages.instructions.md","/github/workspace/instructions/all-agents-environment-and-assumptions.instructions.md","/github/workspace/instructions/all-agents-fetch-and-placement.instructions.md","/github/workspace/instructions/all-agents-helper-sync.instructions.md","/github/workspace/instructions/all-agents-lint-writing.instructions.md","/github/workspace/instructions/all-agents-scripts-and-quota.instructions.md","/github/workspace/instructions/all-agents-test-design.instructions.md","/github/workspace/instructions/all-agents-versioning.instructions.md" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 10, "Host": ":", "Starttime": 1798516625.297, "JobRuntime": 0.194, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false BuildFileArrays /github/workspace/instructions/all-agents.instructions.md /github/workspace/instructions/global-preferences.instructions.md /github/workspace/instructions/operating-policies.instructions.md /github/workspace/junie/AGENTS.md /github/workspace/kilo/AGENTS.md /github/workspace/kilo/README.md /github/workspace/memory/MEMORY.md /github/workspace/memory/lessons-ci-and-lint.md /github/workspace/opencode/AGENTS.md /github/workspace/opencode/README.md", "V": [ "/github/workspace/instructions/all-agents.instructions.md","/github/workspace/instructions/global-preferences.instructions.md","/github/workspace/instructions/operating-policies.instructions.md","/github/workspace/junie/AGENTS.md","/github/workspace/kilo/AGENTS.md","/github/workspace/kilo/README.md","/github/workspace/memory/MEMORY.md","/github/workspace/memory/lessons-ci-and-lint.md","/github/workspace/opencode/AGENTS.md","/github/workspace/opencode/README.md" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 11, "Host": ":", "Starttime": 1798516625.306, "JobRuntime": 0.199, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false BuildFileArrays /github/workspace/opencode/refresh.js /github/workspace/opencode/v1.js /github/workspace/opencode/v2.js /github/workspace/other-agents/README.md /github/workspace/perplexity/AGENTS.md /github/workspace/perplexity/LOCAL-SETUP.md /github/workspace/perplexity/README.md /github/workspace/qwen/QWEN.md /github/workspace/qwen/README.md /github/workspace/requirements.txt", "V": [ "/github/workspace/opencode/refresh.js","/github/workspace/opencode/v1.js","/github/workspace/opencode/v2.js","/github/workspace/other-agents/README.md","/github/workspace/perplexity/AGENTS.md","/github/workspace/perplexity/LOCAL-SETUP.md","/github/workspace/perplexity/README.md","/github/workspace/qwen/QWEN.md","/github/workspace/qwen/README.md","/github/workspace/requirements.txt" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 12, "Host": ":", "Starttime": 1798516625.354, "JobRuntime": 0.365, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false BuildFileArrays /github/workspace/rovo/AGENTS.md /github/workspace/rovo/README.md /github/workspace/scripts/check-changelog.sh /github/workspace/scripts/compile-changelog.sh /github/workspace/scripts/fix-exec-perms.sh /github/workspace/scripts/fold-and-push.sh /github/workspace/scripts/fold-changelog.sh /github/workspace/scripts/sync-helpers.ps1 /github/workspace/scripts/sync-helpers.sh /github/workspace/setup.ps1", "V": [ "/github/workspace/rovo/AGENTS.md","/github/workspace/rovo/README.md","/github/workspace/scripts/check-changelog.sh","/github/workspace/scripts/compile-changelog.sh","/github/workspace/scripts/fix-exec-perms.sh","/github/workspace/scripts/fold-and-push.sh","/github/workspace/scripts/fold-changelog.sh","/github/workspace/scripts/sync-helpers.ps1","/github/workspace/scripts/sync-helpers.sh","/github/workspace/setup.ps1" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 13, "Host": ":", "Starttime": 1798516625.368, "JobRuntime": 0.401, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false BuildFileArrays /github/workspace/setup.sh /github/workspace/tests/categories.txt /github/workspace/tests/run-all.sh /github/workspace/tests/test-compile-changelog.sh /github/workspace/tests/test-fix-exec-perms.sh /github/workspace/tests/test-fold-and-push.sh /github/workspace/tests/test-fold-changelog.sh /github/workspace/tests/test-mask-log.sh /github/workspace/tests/test-memory-setup.ps1 /github/workspace/tests/test-memory-setup.sh", "V": [ "/github/workspace/setup.sh","/github/workspace/tests/categories.txt","/github/workspace/tests/run-all.sh","/github/workspace/tests/test-compile-changelog.sh","/github/workspace/tests/test-fix-exec-perms.sh","/github/workspace/tests/test-fold-and-push.sh","/github/workspace/tests/test-fold-changelog.sh","/github/workspace/tests/test-mask-log.sh","/github/workspace/tests/test-memory-setup.ps1","/github/workspace/tests/test-memory-setup.sh" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 14, "Host": ":", "Starttime": 1798516625.496, "JobRuntime": 0.215, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false BuildFileArrays /github/workspace/tests/test-sync-helpers.ps1 /github/workspace/tests/test-sync-helpers.sh /github/workspace/twg/README.md /github/workspace/vscode/README.md /github/workspace/vscode/global-codex-preferences.instructions.md /github/workspace/windsurf/global_rules.md /github/workspace", "V": [ "/github/workspace/tests/test-sync-helpers.ps1","/github/workspace/tests/test-sync-helpers.sh","/github/workspace/twg/README.md","/github/workspace/vscode/README.md","/github/workspace/vscode/global-codex-preferences.instructions.md","/github/workspace/windsurf/global_rules.md","/github/workspace" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 1, "Host": ":", "Starttime": 1798516625.981, "JobRuntime": 0.469, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false BuildFileArrays /github/workspace/.commitlintrc.yml /github/workspace/.gitattributes /github/workspace/.github/actions/test-log/action.yml /github/workspace/.github/linters/.jscpd.json /github/workspace/.github/linters/.markdown-lint.yml /github/workspace/.github/linters/.powershell-psscriptanalyzer.psd1 /github/workspace/.github/linters/.ruff.toml /github/workspace/.github/linters/.yaml-lint.yml /github/workspace/.github/linters/eslint.config.mjs /github/workspace/.github/workflows/changelog-check.yml", "V": [ "/github/workspace/.commitlintrc.yml","/github/workspace/.gitattributes","/github/workspace/.github/actions/test-log/action.yml","/github/workspace/.github/linters/.jscpd.json","/github/workspace/.github/linters/.markdown-lint.yml","/github/workspace/.github/linters/.powershell-psscriptanalyzer.psd1","/github/workspace/.github/linters/.ruff.toml","/github/workspace/.github/linters/.yaml-lint.yml","/github/workspace/.github/linters/eslint.config.mjs","/github/workspace/.github/workflows/changelog-check.yml" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 2, "Host": ":", "Starttime": 1798516625.984, "JobRuntime": 0.502, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false BuildFileArrays /github/workspace/.github/workflows/commit-messages.yml /github/workspace/.github/workflows/duplicates.yml /github/workspace/.github/workflows/exec-permissions.yml /github/workspace/.github/workflows/fold-changelog.yml /github/workspace/.github/workflows/release.yml /github/workspace/.github/workflows/super-linter.yml /github/workspace/.github/workflows/tests-category.yml /github/workspace/.github/workflows/tests.yml /github/workspace/.gitignore /github/workspace/AGENTS.md", "V": [ "/github/workspace/.github/workflows/commit-messages.yml","/github/workspace/.github/workflows/duplicates.yml","/github/workspace/.github/workflows/exec-permissions.yml","/github/workspace/.github/workflows/fold-changelog.yml","/github/workspace/.github/workflows/release.yml","/github/workspace/.github/workflows/super-linter.yml","/github/workspace/.github/workflows/tests-category.yml","/github/workspace/.github/workflows/tests.yml","/github/workspace/.gitignore","/github/workspace/AGENTS.md" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 3, "Host": ":", "Starttime": 1798516625.988, "JobRuntime": 0.273, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false BuildFileArrays /github/workspace/ATLASSIAN.md /github/workspace/CHANGELOG.md /github/workspace/GIT-CONFIG-SAFETY.md /github/workspace/LICENSE /github/workspace/MAIL-ROUTING.md /github/workspace/README.md /github/workspace/RELEASING.md /github/workspace/REPORTING.md /github/workspace/SETUP.md /github/workspace/VERSION", "V": [ "/github/workspace/ATLASSIAN.md","/github/workspace/CHANGELOG.md","/github/workspace/GIT-CONFIG-SAFETY.md","/github/workspace/LICENSE","/github/workspace/MAIL-ROUTING.md","/github/workspace/README.md","/github/workspace/RELEASING.md","/github/workspace/REPORTING.md","/github/workspace/SETUP.md","/github/workspace/VERSION" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 4, "Host": ":", "Starttime": 1798516625.992, "JobRuntime": 0.218, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false BuildFileArrays /github/workspace/changelog.d/TEMPLATE.md /github/workspace/changelog.d/linter-lessons.md /github/workspace/claude/CLAUDE.md /github/workspace/cline/ai-agent-config.md /github/workspace/codex/AGENTS.md /github/workspace/codex/README.md /github/workspace/copilot/README.md /github/workspace/copilot/copilot-instructions.md /github/workspace/eslint.config.mjs /github/workspace/firecrawl/AGENTS.md", "V": [ "/github/workspace/changelog.d/TEMPLATE.md","/github/workspace/changelog.d/linter-lessons.md","/github/workspace/claude/CLAUDE.md","/github/workspace/cline/ai-agent-config.md","/github/workspace/codex/AGENTS.md","/github/workspace/codex/README.md","/github/workspace/copilot/README.md","/github/workspace/copilot/copilot-instructions.md","/github/workspace/eslint.config.mjs","/github/workspace/firecrawl/AGENTS.md" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 5, "Host": ":", "Starttime": 1798516626.219, "JobRuntime": 0.312, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false BuildFileArrays /github/workspace/firecrawl/README.md /github/workspace/gemini/GEMINI.md /github/workspace/goose/goosehints /github/workspace/helpers/check_links.py /github/workspace/helpers/codex-credit-status.ps1 /github/workspace/helpers/codex-credit-status.sh /github/workspace/helpers/copilot-credit-status.mjs /github/workspace/helpers/copilot-credit-status.ps1 /github/workspace/helpers/copilot-credit-status.sh /github/workspace/helpers/install-request-hooks.py", "V": [ "/github/workspace/firecrawl/README.md","/github/workspace/gemini/GEMINI.md","/github/workspace/goose/goosehints","/github/workspace/helpers/check_links.py","/github/workspace/helpers/codex-credit-status.ps1","/github/workspace/helpers/codex-credit-status.sh","/github/workspace/helpers/copilot-credit-status.mjs","/github/workspace/helpers/copilot-credit-status.ps1","/github/workspace/helpers/copilot-credit-status.sh","/github/workspace/helpers/install-request-hooks.py" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 6, "Host": ":", "Starttime": 1798516626.266, "JobRuntime": 0.369, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false BuildFileArrays /github/workspace/helpers/jq-family.sh /github/workspace/helpers/mask-log.sh /github/workspace/helpers/opencode-setup.ps1 /github/workspace/helpers/opencode-setup.sh /github/workspace/helpers/opencode-version.ps1 /github/workspace/helpers/opencode-version.py /github/workspace/helpers/perplexity-search.ps1 /github/workspace/helpers/perplexity-search.sh /github/workspace/helpers/publish-ci-log.sh /github/workspace/helpers/rovo-request.ps1", "V": [ "/github/workspace/helpers/jq-family.sh","/github/workspace/helpers/mask-log.sh","/github/workspace/helpers/opencode-setup.ps1","/github/workspace/helpers/opencode-setup.sh","/github/workspace/helpers/opencode-version.ps1","/github/workspace/helpers/opencode-version.py","/github/workspace/helpers/perplexity-search.ps1","/github/workspace/helpers/perplexity-search.sh","/github/workspace/helpers/publish-ci-log.sh","/github/workspace/helpers/rovo-request.ps1" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 7, "Host": ":", "Starttime": 1798516626.456, "JobRuntime": 0.222, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false BuildFileArrays /github/workspace/helpers/rovo-request.sh /github/workspace/helpers/send-completion-report.py /github/workspace/helpers/setup_status.py /github/workspace/helpers/split_lint_log.py /github/workspace/helpers/test_agent_usage.py /github/workspace/helpers/test_check_links.py /github/workspace/helpers/test_completion_report.py /github/workspace/helpers/test_generic_agent_usage.py /github/workspace/helpers/test_mask_log.py /github/workspace/helpers/test_opencode.py", "V": [ "/github/workspace/helpers/rovo-request.sh","/github/workspace/helpers/send-completion-report.py","/github/workspace/helpers/setup_status.py","/github/workspace/helpers/split_lint_log.py","/github/workspace/helpers/test_agent_usage.py","/github/workspace/helpers/test_check_links.py","/github/workspace/helpers/test_completion_report.py","/github/workspace/helpers/test_generic_agent_usage.py","/github/workspace/helpers/test_mask_log.py","/github/workspace/helpers/test_opencode.py" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 8, "Host": ":", "Starttime": 1798516626.493, "JobRuntime": 0.220, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false BuildFileArrays /github/workspace/helpers/test_other_agents.py /github/workspace/helpers/test_publish_ci_log.py /github/workspace/helpers/test_setup_status_agents.py /github/workspace/helpers/test_split_lint_log.py /github/workspace/helpers/track_agent_usage.py /github/workspace/helpers/twg-setup.ps1 /github/workspace/helpers/twg-setup.sh /github/workspace/helpers/write-backup-loader.py /github/workspace/instructions/all-agents-automation-shell.instructions.md /github/workspace/instructions/all-agents-budget-and-status.instructions.md", "V": [ "/github/workspace/helpers/test_other_agents.py","/github/workspace/helpers/test_publish_ci_log.py","/github/workspace/helpers/test_setup_status_agents.py","/github/workspace/helpers/test_split_lint_log.py","/github/workspace/helpers/track_agent_usage.py","/github/workspace/helpers/twg-setup.ps1","/github/workspace/helpers/twg-setup.sh","/github/workspace/helpers/write-backup-loader.py","/github/workspace/instructions/all-agents-automation-shell.instructions.md","/github/workspace/instructions/all-agents-budget-and-status.instructions.md" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 9, "Host": ":", "Starttime": 1798516626.537, "JobRuntime": 0.194, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false BuildFileArrays /github/workspace/instructions/all-agents-ci-and-suggestions.instructions.md /github/workspace/instructions/all-agents-ci-logging.instructions.md /github/workspace/instructions/all-agents-commit-messages.instructions.md /github/workspace/instructions/all-agents-environment-and-assumptions.instructions.md /github/workspace/instructions/all-agents-fetch-and-placement.instructions.md /github/workspace/instructions/all-agents-helper-sync.instructions.md /github/workspace/instructions/all-agents-lint-writing.instructions.md /github/workspace/instructions/all-agents-scripts-and-quota.instructions.md /github/workspace/instructions/all-agents-test-design.instructions.md /github/workspace/instructions/all-agents-versioning.instructions.md", "V": [ "/github/workspace/instructions/all-agents-ci-and-suggestions.instructions.md","/github/workspace/instructions/all-agents-ci-logging.instructions.md","/github/workspace/instructions/all-agents-commit-messages.instructions.md","/github/workspace/instructions/all-agents-environment-and-assumptions.instructions.md","/github/workspace/instructions/all-agents-fetch-and-placement.instructions.md","/github/workspace/instructions/all-agents-helper-sync.instructions.md","/github/workspace/instructions/all-agents-lint-writing.instructions.md","/github/workspace/instructions/all-agents-scripts-and-quota.instructions.md","/github/workspace/instructions/all-agents-test-design.instructions.md","/github/workspace/instructions/all-agents-versioning.instructions.md" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 10, "Host": ":", "Starttime": 1798516626.641, "JobRuntime": 0.194, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false BuildFileArrays /github/workspace/instructions/all-agents.instructions.md /github/workspace/instructions/global-preferences.instructions.md /github/workspace/instructions/operating-policies.instructions.md /github/workspace/junie/AGENTS.md /github/workspace/kilo/AGENTS.md /github/workspace/kilo/README.md /github/workspace/memory/MEMORY.md /github/workspace/memory/lessons-ci-and-lint.md /github/workspace/opencode/AGENTS.md /github/workspace/opencode/README.md", "V": [ "/github/workspace/instructions/all-agents.instructions.md","/github/workspace/instructions/global-preferences.instructions.md","/github/workspace/instructions/operating-policies.instructions.md","/github/workspace/junie/AGENTS.md","/github/workspace/kilo/AGENTS.md","/github/workspace/kilo/README.md","/github/workspace/memory/MEMORY.md","/github/workspace/memory/lessons-ci-and-lint.md","/github/workspace/opencode/AGENTS.md","/github/workspace/opencode/README.md" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 11, "Host": ":", "Starttime": 1798516626.686, "JobRuntime": 0.194, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false BuildFileArrays /github/workspace/opencode/refresh.js /github/workspace/opencode/v1.js /github/workspace/opencode/v2.js /github/workspace/other-agents/README.md /github/workspace/perplexity/AGENTS.md /github/workspace/perplexity/LOCAL-SETUP.md /github/workspace/perplexity/README.md /github/workspace/qwen/QWEN.md /github/workspace/qwen/README.md /github/workspace/requirements.txt", "V": [ "/github/workspace/opencode/refresh.js","/github/workspace/opencode/v1.js","/github/workspace/opencode/v2.js","/github/workspace/other-agents/README.md","/github/workspace/perplexity/AGENTS.md","/github/workspace/perplexity/LOCAL-SETUP.md","/github/workspace/perplexity/README.md","/github/workspace/qwen/QWEN.md","/github/workspace/qwen/README.md","/github/workspace/requirements.txt" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 12, "Host": ":", "Starttime": 1798516626.720, "JobRuntime": 0.349, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false BuildFileArrays /github/workspace/rovo/AGENTS.md /github/workspace/rovo/README.md /github/workspace/scripts/check-changelog.sh /github/workspace/scripts/compile-changelog.sh /github/workspace/scripts/fix-exec-perms.sh /github/workspace/scripts/fold-and-push.sh /github/workspace/scripts/fold-changelog.sh /github/workspace/scripts/sync-helpers.ps1 /github/workspace/scripts/sync-helpers.sh /github/workspace/setup.ps1", "V": [ "/github/workspace/rovo/AGENTS.md","/github/workspace/rovo/README.md","/github/workspace/scripts/check-changelog.sh","/github/workspace/scripts/compile-changelog.sh","/github/workspace/scripts/fix-exec-perms.sh","/github/workspace/scripts/fold-and-push.sh","/github/workspace/scripts/fold-changelog.sh","/github/workspace/scripts/sync-helpers.ps1","/github/workspace/scripts/sync-helpers.sh","/github/workspace/setup.ps1" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 13, "Host": ":", "Starttime": 1798516626.736, "JobRuntime": 0.396, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false BuildFileArrays /github/workspace/setup.sh /github/workspace/tests/categories.txt /github/workspace/tests/run-all.sh /github/workspace/tests/test-compile-changelog.sh /github/workspace/tests/test-fix-exec-perms.sh /github/workspace/tests/test-fold-and-push.sh /github/workspace/tests/test-fold-changelog.sh /github/workspace/tests/test-mask-log.sh /github/workspace/tests/test-memory-setup.ps1 /github/workspace/tests/test-memory-setup.sh", "V": [ "/github/workspace/setup.sh","/github/workspace/tests/categories.txt","/github/workspace/tests/run-all.sh","/github/workspace/tests/test-compile-changelog.sh","/github/workspace/tests/test-fix-exec-perms.sh","/github/workspace/tests/test-fold-and-push.sh","/github/workspace/tests/test-fold-changelog.sh","/github/workspace/tests/test-mask-log.sh","/github/workspace/tests/test-memory-setup.ps1","/github/workspace/tests/test-memory-setup.sh" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 14, "Host": ":", "Starttime": 1798516626.841, "JobRuntime": 0.207, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false BuildFileArrays /github/workspace/tests/test-sync-helpers.ps1 /github/workspace/tests/test-sync-helpers.sh /github/workspace/twg/README.md /github/workspace/vscode/README.md /github/workspace/vscode/global-codex-preferences.instructions.md /github/workspace/windsurf/global_rules.md /github/workspace", "V": [ "/github/workspace/tests/test-sync-helpers.ps1","/github/workspace/tests/test-sync-helpers.sh","/github/workspace/twg/README.md","/github/workspace/vscode/README.md","/github/workspace/vscode/global-codex-preferences.instructions.md","/github/workspace/windsurf/global_rules.md","/github/workspace" ], "Stdout": "", "Stderr": "" }
 
 === super-linter-output/super-linter/super-linter-parallel-stdout-PYTHON_RUFF ===
 All checks passed!
 
 === super-linter-output/super-linter/super-linter-results.json ===
-{ "Seq": 1, "Host": ":", "Starttime": 1798516625.990, "JobRuntime": 0.026, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase ANSIBLE \"false\"", "V": [ "ANSIBLE" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 2, "Host": ":", "Starttime": 1798516625.993, "JobRuntime": 0.027, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase ARM \"false\"", "V": [ "ARM" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 3, "Host": ":", "Starttime": 1798516625.997, "JobRuntime": 3.973, "Send": 0, "Receive": 105, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase BASH \"false\"", "V": [ "BASH" ], "Stdout": "2026-12-29 03:57:06 [INFO]   Linting BASH items...\u000a2026-12-29 03:57:09 [INFO]   BASH linted successfully\u000a", "Stderr": "" }
-{ "Seq": 4, "Host": ":", "Starttime": 1798516626.000, "JobRuntime": 0.030, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase BASH_EXEC \"false\"", "V": [ "BASH_EXEC" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 5, "Host": ":", "Starttime": 1798516626.021, "JobRuntime": 0.028, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase BIOME_FORMAT \"false\"", "V": [ "BIOME_FORMAT" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 6, "Host": ":", "Starttime": 1798516626.026, "JobRuntime": 0.029, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase BIOME_LINT \"false\"", "V": [ "BIOME_LINT" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 7, "Host": ":", "Starttime": 1798516626.034, "JobRuntime": 0.034, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase CHECKOV \"false\"", "V": [ "CHECKOV" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 8, "Host": ":", "Starttime": 1798516626.052, "JobRuntime": 0.032, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase CLANG_FORMAT \"false\"", "V": [ "CLANG_FORMAT" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 9, "Host": ":", "Starttime": 1798516626.060, "JobRuntime": 0.029, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase CLOUDFORMATION \"false\"", "V": [ "CLOUDFORMATION" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 10, "Host": ":", "Starttime": 1798516626.072, "JobRuntime": 0.030, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase CLOJURE \"false\"", "V": [ "CLOJURE" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 11, "Host": ":", "Starttime": 1798516626.090, "JobRuntime": 0.025, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase COFFEESCRIPT \"false\"", "V": [ "COFFEESCRIPT" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 12, "Host": ":", "Starttime": 1798516626.094, "JobRuntime": 0.030, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase CPP \"false\"", "V": [ "CPP" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 13, "Host": ":", "Starttime": 1798516626.107, "JobRuntime": 0.044, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase CSHARP \"false\"", "V": [ "CSHARP" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 14, "Host": ":", "Starttime": 1798516626.121, "JobRuntime": 0.024, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase CSS \"false\"", "V": [ "CSS" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 15, "Host": ":", "Starttime": 1798516626.129, "JobRuntime": 0.032, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase CSS_PRETTIER \"false\"", "V": [ "CSS_PRETTIER" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 16, "Host": ":", "Starttime": 1798516626.149, "JobRuntime": 0.029, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase DART \"false\"", "V": [ "DART" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 17, "Host": ":", "Starttime": 1798516626.156, "JobRuntime": 0.031, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase DOCKERFILE_HADOLINT \"false\"", "V": [ "DOCKERFILE_HADOLINT" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 18, "Host": ":", "Starttime": 1798516626.166, "JobRuntime": 0.032, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase DOTNET_SLN_FORMAT_ANALYZERS \"false\"", "V": [ "DOTNET_SLN_FORMAT_ANALYZERS" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 19, "Host": ":", "Starttime": 1798516626.184, "JobRuntime": 0.026, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase DOTNET_SLN_FORMAT_STYLE \"false\"", "V": [ "DOTNET_SLN_FORMAT_STYLE" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 20, "Host": ":", "Starttime": 1798516626.192, "JobRuntime": 0.036, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase DOTNET_SLN_FORMAT_WHITESPACE \"false\"", "V": [ "DOTNET_SLN_FORMAT_WHITESPACE" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 21, "Host": ":", "Starttime": 1798516626.203, "JobRuntime": 0.033, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase EDITORCONFIG \"false\"", "V": [ "EDITORCONFIG" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 22, "Host": ":", "Starttime": 1798516626.215, "JobRuntime": 0.028, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase ENV \"false\"", "V": [ "ENV" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 23, "Host": ":", "Starttime": 1798516626.232, "JobRuntime": 0.767, "Send": 0, "Receive": 125, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase GITHUB_ACTIONS \"false\"", "V": [ "GITHUB_ACTIONS" ], "Stdout": "2026-12-29 03:57:06 [INFO]   Linting GITHUB_ACTIONS items...\u000a2026-12-29 03:57:06 [INFO]   GITHUB_ACTIONS linted successfully\u000a", "Stderr": "" }
-{ "Seq": 24, "Host": ":", "Starttime": 1798516626.242, "JobRuntime": 0.028, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase GITHUB_ACTIONS_ZIZMOR \"false\"", "V": [ "GITHUB_ACTIONS_ZIZMOR" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 25, "Host": ":", "Starttime": 1798516626.248, "JobRuntime": 0.032, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase GITLEAKS \"false\"", "V": [ "GITLEAKS" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 26, "Host": ":", "Starttime": 1798516626.275, "JobRuntime": 0.031, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase GIT_COMMITLINT \"false\"", "V": [ "GIT_COMMITLINT" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 27, "Host": ":", "Starttime": 1798516626.285, "JobRuntime": 0.034, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase GIT_MERGE_CONFLICT_MARKERS \"false\"", "V": [ "GIT_MERGE_CONFLICT_MARKERS" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 28, "Host": ":", "Starttime": 1798516626.311, "JobRuntime": 0.047, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase GO \"false\"", "V": [ "GO" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 29, "Host": ":", "Starttime": 1798516626.324, "JobRuntime": 0.043, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase GO_MODULES \"false\"", "V": [ "GO_MODULES" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 30, "Host": ":", "Starttime": 1798516626.367, "JobRuntime": 0.036, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase GO_RELEASER \"false\"", "V": [ "GO_RELEASER" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 31, "Host": ":", "Starttime": 1798516626.374, "JobRuntime": 0.037, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase GOOGLE_JAVA_FORMAT \"false\"", "V": [ "GOOGLE_JAVA_FORMAT" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 32, "Host": ":", "Starttime": 1798516626.408, "JobRuntime": 0.043, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase GRAPHQL_PRETTIER \"false\"", "V": [ "GRAPHQL_PRETTIER" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 33, "Host": ":", "Starttime": 1798516626.419, "JobRuntime": 0.028, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase GROOVY \"false\"", "V": [ "GROOVY" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 34, "Host": ":", "Starttime": 1798516626.452, "JobRuntime": 0.030, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase HTML \"false\"", "V": [ "HTML" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 35, "Host": ":", "Starttime": 1798516626.456, "JobRuntime": 0.039, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase HTML_PRETTIER \"false\"", "V": [ "HTML_PRETTIER" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 36, "Host": ":", "Starttime": 1798516626.487, "JobRuntime": 0.039, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase JAVA \"false\"", "V": [ "JAVA" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 37, "Host": ":", "Starttime": 1798516626.501, "JobRuntime": 1.995, "Send": 0, "Receive": 123, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase JAVASCRIPT_ES \"false\"", "V": [ "JAVASCRIPT_ES" ], "Stdout": "2026-12-29 03:57:06 [INFO]   Linting JAVASCRIPT_ES items...\u000a2026-12-29 03:57:08 [INFO]   JAVASCRIPT_ES linted successfully\u000a", "Stderr": "" }
-{ "Seq": 38, "Host": ":", "Starttime": 1798516626.532, "JobRuntime": 0.039, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase JAVASCRIPT_PRETTIER \"false\"", "V": [ "JAVASCRIPT_PRETTIER" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 39, "Host": ":", "Starttime": 1798516626.576, "JobRuntime": 0.098, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase JSCPD \"false\"", "V": [ "JSCPD" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 40, "Host": ":", "Starttime": 1798516626.681, "JobRuntime": 0.076, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase JSON \"false\"", "V": [ "JSON" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 41, "Host": ":", "Starttime": 1798516626.775, "JobRuntime": 0.090, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase JSON_PRETTIER \"false\"", "V": [ "JSON_PRETTIER" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 42, "Host": ":", "Starttime": 1798516626.876, "JobRuntime": 0.052, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase JSONC \"false\"", "V": [ "JSONC" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 43, "Host": ":", "Starttime": 1798516626.934, "JobRuntime": 0.027, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase JSONC_PRETTIER \"false\"", "V": [ "JSONC_PRETTIER" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 44, "Host": ":", "Starttime": 1798516626.967, "JobRuntime": 0.026, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase JSX \"false\"", "V": [ "JSX" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 45, "Host": ":", "Starttime": 1798516626.999, "JobRuntime": 0.027, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase JSX_PRETTIER \"false\"", "V": [ "JSX_PRETTIER" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 46, "Host": ":", "Starttime": 1798516627.003, "JobRuntime": 0.029, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase KOTLIN \"false\"", "V": [ "KOTLIN" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 47, "Host": ":", "Starttime": 1798516627.031, "JobRuntime": 0.030, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase KUBERNETES_KUBECONFORM \"false\"", "V": [ "KUBERNETES_KUBECONFORM" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 48, "Host": ":", "Starttime": 1798516627.037, "JobRuntime": 0.038, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase LATEX \"false\"", "V": [ "LATEX" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 49, "Host": ":", "Starttime": 1798516627.065, "JobRuntime": 0.039, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase LUA \"false\"", "V": [ "LUA" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 50, "Host": ":", "Starttime": 1798516627.081, "JobRuntime": 3.034, "Send": 0, "Receive": 113, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase MARKDOWN \"false\"", "V": [ "MARKDOWN" ], "Stdout": "2026-12-29 03:57:07 [INFO]   Linting MARKDOWN items...\u000a2026-12-29 03:57:10 [INFO]   MARKDOWN linted successfully\u000a", "Stderr": "" }
-{ "Seq": 51, "Host": ":", "Starttime": 1798516627.109, "JobRuntime": 0.026, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase MARKDOWN_PRETTIER \"false\"", "V": [ "MARKDOWN_PRETTIER" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 52, "Host": ":", "Starttime": 1798516627.139, "JobRuntime": 0.024, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase NATURAL_LANGUAGE \"false\"", "V": [ "NATURAL_LANGUAGE" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 53, "Host": ":", "Starttime": 1798516627.168, "JobRuntime": 0.023, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase OPENAPI \"false\"", "V": [ "OPENAPI" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 54, "Host": ":", "Starttime": 1798516627.197, "JobRuntime": 0.027, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase PERL \"false\"", "V": [ "PERL" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 55, "Host": ":", "Starttime": 1798516627.230, "JobRuntime": 0.026, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase PHP_BUILTIN \"false\"", "V": [ "PHP_BUILTIN" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 56, "Host": ":", "Starttime": 1798516627.261, "JobRuntime": 0.027, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase PHP_PHPCS \"false\"", "V": [ "PHP_PHPCS" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 57, "Host": ":", "Starttime": 1798516627.293, "JobRuntime": 0.028, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase PHP_PHPSTAN \"false\"", "V": [ "PHP_PHPSTAN" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 58, "Host": ":", "Starttime": 1798516627.326, "JobRuntime": 0.026, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase PHP_PSALM \"false\"", "V": [ "PHP_PSALM" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 59, "Host": ":", "Starttime": 1798516627.357, "JobRuntime": 12.800, "Send": 0, "Receive": 117, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase POWERSHELL \"false\"", "V": [ "POWERSHELL" ], "Stdout": "2026-12-29 03:57:07 [INFO]   Linting POWERSHELL items...\u000a2026-12-29 03:57:20 [INFO]   POWERSHELL linted successfully\u000a", "Stderr": "" }
-{ "Seq": 60, "Host": ":", "Starttime": 1798516628.516, "JobRuntime": 0.070, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase PRE_COMMIT \"false\"", "V": [ "PRE_COMMIT" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 61, "Host": ":", "Starttime": 1798516628.597, "JobRuntime": 0.084, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase PROTOBUF \"false\"", "V": [ "PROTOBUF" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 62, "Host": ":", "Starttime": 1798516628.691, "JobRuntime": 0.127, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase PYTHON_BLACK \"false\"", "V": [ "PYTHON_BLACK" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 63, "Host": ":", "Starttime": 1798516628.832, "JobRuntime": 0.127, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase PYTHON_PYLINT \"false\"", "V": [ "PYTHON_PYLINT" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 64, "Host": ":", "Starttime": 1798516628.973, "JobRuntime": 0.135, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase PYTHON_FLAKE8 \"false\"", "V": [ "PYTHON_FLAKE8" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 65, "Host": ":", "Starttime": 1798516629.116, "JobRuntime": 0.072, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase PYTHON_ISORT \"false\"", "V": [ "PYTHON_ISORT" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 66, "Host": ":", "Starttime": 1798516629.197, "JobRuntime": 0.091, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase PYTHON_MYPY \"false\"", "V": [ "PYTHON_MYPY" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 67, "Host": ":", "Starttime": 1798516629.302, "JobRuntime": 0.796, "Send": 0, "Receive": 213, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase PYTHON_RUFF \"false\"", "V": [ "PYTHON_RUFF" ], "Stdout": "2026-12-29 03:57:09 [INFO]   Linting PYTHON_RUFF items...\u000a2026-12-29 03:57:10 [INFO]   PYTHON_RUFF linted successfully\u000a2026-12-29 03:57:10 [INFO]   Command stdout for PYTHON_RUFF:\u000a------\u000aAll checks passed!\u000a------\u000a", "Stderr": "" }
-{ "Seq": 68, "Host": ":", "Starttime": 1798516630.016, "JobRuntime": 0.053, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase PYTHON_RUFF_FORMAT \"false\"", "V": [ "PYTHON_RUFF_FORMAT" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 69, "Host": ":", "Starttime": 1798516630.080, "JobRuntime": 0.058, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase R \"false\"", "V": [ "R" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 70, "Host": ":", "Starttime": 1798516630.104, "JobRuntime": 0.067, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase RENOVATE \"false\"", "V": [ "RENOVATE" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 71, "Host": ":", "Starttime": 1798516630.131, "JobRuntime": 0.047, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase RUBY \"false\"", "V": [ "RUBY" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 72, "Host": ":", "Starttime": 1798516630.146, "JobRuntime": 0.083, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase RUST_2015 \"false\"", "V": [ "RUST_2015" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 73, "Host": ":", "Starttime": 1798516630.179, "JobRuntime": 0.064, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase RUST_2018 \"false\"", "V": [ "RUST_2018" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 74, "Host": ":", "Starttime": 1798516630.187, "JobRuntime": 0.076, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase RUST_2021 \"false\"", "V": [ "RUST_2021" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 75, "Host": ":", "Starttime": 1798516630.243, "JobRuntime": 0.042, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase RUST_2024 \"false\"", "V": [ "RUST_2024" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 76, "Host": ":", "Starttime": 1798516630.250, "JobRuntime": 0.061, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase RUST_CLIPPY \"false\"", "V": [ "RUST_CLIPPY" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 77, "Host": ":", "Starttime": 1798516630.279, "JobRuntime": 0.067, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase SCALAFMT \"false\"", "V": [ "SCALAFMT" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 78, "Host": ":", "Starttime": 1798516630.293, "JobRuntime": 0.071, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase SHELL_SHFMT \"false\"", "V": [ "SHELL_SHFMT" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 79, "Host": ":", "Starttime": 1798516630.317, "JobRuntime": 0.047, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase SNAKEMAKE_LINT \"false\"", "V": [ "SNAKEMAKE_LINT" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 80, "Host": ":", "Starttime": 1798516630.354, "JobRuntime": 0.082, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase SNAKEMAKE_SNAKEFMT \"false\"", "V": [ "SNAKEMAKE_SNAKEFMT" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 81, "Host": ":", "Starttime": 1798516630.372, "JobRuntime": 0.065, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase SPELL_CODESPELL \"false\"", "V": [ "SPELL_CODESPELL" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 82, "Host": ":", "Starttime": 1798516630.383, "JobRuntime": 0.061, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase STATES \"false\"", "V": [ "STATES" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 83, "Host": ":", "Starttime": 1798516630.444, "JobRuntime": 0.085, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase SQLFLUFF \"false\"", "V": [ "SQLFLUFF" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 84, "Host": ":", "Starttime": 1798516630.452, "JobRuntime": 0.065, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase TERRAFORM_FMT \"false\"", "V": [ "TERRAFORM_FMT" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 85, "Host": ":", "Starttime": 1798516630.457, "JobRuntime": 0.086, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase TERRAFORM_TFLINT \"false\"", "V": [ "TERRAFORM_TFLINT" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 86, "Host": ":", "Starttime": 1798516630.529, "JobRuntime": 0.065, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase TERRAGRUNT \"false\"", "V": [ "TERRAGRUNT" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 87, "Host": ":", "Starttime": 1798516630.538, "JobRuntime": 0.066, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase TRIVY \"false\"", "V": [ "TRIVY" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 88, "Host": ":", "Starttime": 1798516630.553, "JobRuntime": 0.077, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase TSX \"false\"", "V": [ "TSX" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 89, "Host": ":", "Starttime": 1798516630.601, "JobRuntime": 0.092, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase TYPESCRIPT_ES \"false\"", "V": [ "TYPESCRIPT_ES" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 90, "Host": ":", "Starttime": 1798516630.612, "JobRuntime": 0.061, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase TYPESCRIPT_PRETTIER \"false\"", "V": [ "TYPESCRIPT_PRETTIER" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 91, "Host": ":", "Starttime": 1798516630.638, "JobRuntime": 0.089, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase VUE \"false\"", "V": [ "VUE" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 92, "Host": ":", "Starttime": 1798516630.682, "JobRuntime": 0.026, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase VUE_PRETTIER \"false\"", "V": [ "VUE_PRETTIER" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 93, "Host": ":", "Starttime": 1798516630.702, "JobRuntime": 0.062, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase XML \"false\"", "V": [ "XML" ], "Stdout": "", "Stderr": "" }
-{ "Seq": 94, "Host": ":", "Starttime": 1798516630.720, "JobRuntime": 1.168, "Send": 0, "Receive": 105, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase YAML \"false\"", "V": [ "YAML" ], "Stdout": "2026-12-29 03:57:10 [INFO]   Linting YAML items...\u000a2026-12-29 03:57:11 [INFO]   YAML linted successfully\u000a", "Stderr": "" }
-{ "Seq": 95, "Host": ":", "Starttime": 1798516630.733, "JobRuntime": 0.046, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase YAML_PRETTIER \"false\"", "V": [ "YAML_PRETTIER" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 1, "Host": ":", "Starttime": 1798516627.350, "JobRuntime": 0.029, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase ANSIBLE \"false\"", "V": [ "ANSIBLE" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 2, "Host": ":", "Starttime": 1798516627.353, "JobRuntime": 0.029, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase ARM \"false\"", "V": [ "ARM" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 3, "Host": ":", "Starttime": 1798516627.356, "JobRuntime": 4.026, "Send": 0, "Receive": 105, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase BASH \"false\"", "V": [ "BASH" ], "Stdout": "2026-12-29 03:57:07 [INFO]   Linting BASH items...\u000a2026-12-29 03:57:11 [INFO]   BASH linted successfully\u000a", "Stderr": "" }
+{ "Seq": 4, "Host": ":", "Starttime": 1798516627.360, "JobRuntime": 0.029, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase BASH_EXEC \"false\"", "V": [ "BASH_EXEC" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 5, "Host": ":", "Starttime": 1798516627.383, "JobRuntime": 0.029, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase BIOME_FORMAT \"false\"", "V": [ "BIOME_FORMAT" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 6, "Host": ":", "Starttime": 1798516627.387, "JobRuntime": 0.028, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase BIOME_LINT \"false\"", "V": [ "BIOME_LINT" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 7, "Host": ":", "Starttime": 1798516627.393, "JobRuntime": 0.030, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase CHECKOV \"false\"", "V": [ "CHECKOV" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 8, "Host": ":", "Starttime": 1798516627.416, "JobRuntime": 0.027, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase CLANG_FORMAT \"false\"", "V": [ "CLANG_FORMAT" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 9, "Host": ":", "Starttime": 1798516627.422, "JobRuntime": 0.025, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase CLOUDFORMATION \"false\"", "V": [ "CLOUDFORMATION" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 10, "Host": ":", "Starttime": 1798516627.427, "JobRuntime": 0.030, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase CLOJURE \"false\"", "V": [ "CLOJURE" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 11, "Host": ":", "Starttime": 1798516627.447, "JobRuntime": 0.027, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase COFFEESCRIPT \"false\"", "V": [ "COFFEESCRIPT" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 12, "Host": ":", "Starttime": 1798516627.451, "JobRuntime": 0.031, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase CPP \"false\"", "V": [ "CPP" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 13, "Host": ":", "Starttime": 1798516627.462, "JobRuntime": 0.031, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase CSHARP \"false\"", "V": [ "CSHARP" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 14, "Host": ":", "Starttime": 1798516627.479, "JobRuntime": 0.029, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase CSS \"false\"", "V": [ "CSS" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 15, "Host": ":", "Starttime": 1798516627.486, "JobRuntime": 0.030, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase CSS_PRETTIER \"false\"", "V": [ "CSS_PRETTIER" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 16, "Host": ":", "Starttime": 1798516627.497, "JobRuntime": 0.033, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase DART \"false\"", "V": [ "DART" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 17, "Host": ":", "Starttime": 1798516627.512, "JobRuntime": 0.028, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase DOCKERFILE_HADOLINT \"false\"", "V": [ "DOCKERFILE_HADOLINT" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 18, "Host": ":", "Starttime": 1798516627.521, "JobRuntime": 0.028, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase DOTNET_SLN_FORMAT_ANALYZERS \"false\"", "V": [ "DOTNET_SLN_FORMAT_ANALYZERS" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 19, "Host": ":", "Starttime": 1798516627.536, "JobRuntime": 0.033, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase DOTNET_SLN_FORMAT_STYLE \"false\"", "V": [ "DOTNET_SLN_FORMAT_STYLE" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 20, "Host": ":", "Starttime": 1798516627.545, "JobRuntime": 0.034, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase DOTNET_SLN_FORMAT_WHITESPACE \"false\"", "V": [ "DOTNET_SLN_FORMAT_WHITESPACE" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 21, "Host": ":", "Starttime": 1798516627.552, "JobRuntime": 0.032, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase EDITORCONFIG \"false\"", "V": [ "EDITORCONFIG" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 22, "Host": ":", "Starttime": 1798516627.575, "JobRuntime": 0.026, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase ENV \"false\"", "V": [ "ENV" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 23, "Host": ":", "Starttime": 1798516627.584, "JobRuntime": 0.817, "Send": 0, "Receive": 125, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase GITHUB_ACTIONS \"false\"", "V": [ "GITHUB_ACTIONS" ], "Stdout": "2026-12-29 03:57:07 [INFO]   Linting GITHUB_ACTIONS items...\u000a2026-12-29 03:57:08 [INFO]   GITHUB_ACTIONS linted successfully\u000a", "Stderr": "" }
+{ "Seq": 24, "Host": ":", "Starttime": 1798516627.587, "JobRuntime": 0.035, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase GITHUB_ACTIONS_ZIZMOR \"false\"", "V": [ "GITHUB_ACTIONS_ZIZMOR" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 25, "Host": ":", "Starttime": 1798516627.605, "JobRuntime": 0.039, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase GITLEAKS \"false\"", "V": [ "GITLEAKS" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 26, "Host": ":", "Starttime": 1798516627.626, "JobRuntime": 0.034, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase GIT_COMMITLINT \"false\"", "V": [ "GIT_COMMITLINT" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 27, "Host": ":", "Starttime": 1798516627.647, "JobRuntime": 0.029, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase GIT_MERGE_CONFLICT_MARKERS \"false\"", "V": [ "GIT_MERGE_CONFLICT_MARKERS" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 28, "Host": ":", "Starttime": 1798516627.663, "JobRuntime": 0.043, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase GO \"false\"", "V": [ "GO" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 29, "Host": ":", "Starttime": 1798516627.681, "JobRuntime": 0.036, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase GO_MODULES \"false\"", "V": [ "GO_MODULES" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 30, "Host": ":", "Starttime": 1798516627.712, "JobRuntime": 0.035, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase GO_RELEASER \"false\"", "V": [ "GO_RELEASER" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 31, "Host": ":", "Starttime": 1798516627.721, "JobRuntime": 0.032, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase GOOGLE_JAVA_FORMAT \"false\"", "V": [ "GOOGLE_JAVA_FORMAT" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 32, "Host": ":", "Starttime": 1798516627.751, "JobRuntime": 0.042, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase GRAPHQL_PRETTIER \"false\"", "V": [ "GRAPHQL_PRETTIER" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 33, "Host": ":", "Starttime": 1798516627.759, "JobRuntime": 0.030, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase GROOVY \"false\"", "V": [ "GROOVY" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 34, "Host": ":", "Starttime": 1798516627.794, "JobRuntime": 0.035, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase HTML \"false\"", "V": [ "HTML" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 35, "Host": ":", "Starttime": 1798516627.798, "JobRuntime": 0.036, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase HTML_PRETTIER \"false\"", "V": [ "HTML_PRETTIER" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 36, "Host": ":", "Starttime": 1798516627.834, "JobRuntime": 0.032, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase JAVA \"false\"", "V": [ "JAVA" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 37, "Host": ":", "Starttime": 1798516627.838, "JobRuntime": 2.253, "Send": 0, "Receive": 123, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase JAVASCRIPT_ES \"false\"", "V": [ "JAVASCRIPT_ES" ], "Stdout": "2026-12-29 03:57:07 [INFO]   Linting JAVASCRIPT_ES items...\u000a2026-12-29 03:57:10 [INFO]   JAVASCRIPT_ES linted successfully\u000a", "Stderr": "" }
+{ "Seq": 38, "Host": ":", "Starttime": 1798516627.872, "JobRuntime": 0.033, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase JAVASCRIPT_PRETTIER \"false\"", "V": [ "JAVASCRIPT_PRETTIER" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 39, "Host": ":", "Starttime": 1798516627.913, "JobRuntime": 0.030, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase JSCPD \"false\"", "V": [ "JSCPD" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 40, "Host": ":", "Starttime": 1798516627.959, "JobRuntime": 0.092, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase JSON \"false\"", "V": [ "JSON" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 41, "Host": ":", "Starttime": 1798516628.058, "JobRuntime": 0.087, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase JSON_PRETTIER \"false\"", "V": [ "JSON_PRETTIER" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 42, "Host": ":", "Starttime": 1798516628.160, "JobRuntime": 0.077, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase JSONC \"false\"", "V": [ "JSONC" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 43, "Host": ":", "Starttime": 1798516628.246, "JobRuntime": 0.069, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase JSONC_PRETTIER \"false\"", "V": [ "JSONC_PRETTIER" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 44, "Host": ":", "Starttime": 1798516628.321, "JobRuntime": 0.028, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase JSX \"false\"", "V": [ "JSX" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 45, "Host": ":", "Starttime": 1798516628.354, "JobRuntime": 0.024, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase JSX_PRETTIER \"false\"", "V": [ "JSX_PRETTIER" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 46, "Host": ":", "Starttime": 1798516628.382, "JobRuntime": 0.023, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase KOTLIN \"false\"", "V": [ "KOTLIN" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 47, "Host": ":", "Starttime": 1798516628.406, "JobRuntime": 0.030, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase KUBERNETES_KUBECONFORM \"false\"", "V": [ "KUBERNETES_KUBECONFORM" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 48, "Host": ":", "Starttime": 1798516628.410, "JobRuntime": 0.023, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase LATEX \"false\"", "V": [ "LATEX" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 49, "Host": ":", "Starttime": 1798516628.436, "JobRuntime": 0.020, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase LUA \"false\"", "V": [ "LUA" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 50, "Host": ":", "Starttime": 1798516628.439, "JobRuntime": 3.259, "Send": 0, "Receive": 113, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase MARKDOWN \"false\"", "V": [ "MARKDOWN" ], "Stdout": "2026-12-29 03:57:08 [INFO]   Linting MARKDOWN items...\u000a2026-12-29 03:57:11 [INFO]   MARKDOWN linted successfully\u000a", "Stderr": "" }
+{ "Seq": 51, "Host": ":", "Starttime": 1798516628.461, "JobRuntime": 0.025, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase MARKDOWN_PRETTIER \"false\"", "V": [ "MARKDOWN_PRETTIER" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 52, "Host": ":", "Starttime": 1798516628.489, "JobRuntime": 0.026, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase NATURAL_LANGUAGE \"false\"", "V": [ "NATURAL_LANGUAGE" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 53, "Host": ":", "Starttime": 1798516628.519, "JobRuntime": 0.024, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase OPENAPI \"false\"", "V": [ "OPENAPI" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 54, "Host": ":", "Starttime": 1798516628.548, "JobRuntime": 0.019, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase PERL \"false\"", "V": [ "PERL" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 55, "Host": ":", "Starttime": 1798516628.571, "JobRuntime": 0.018, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase PHP_BUILTIN \"false\"", "V": [ "PHP_BUILTIN" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 56, "Host": ":", "Starttime": 1798516628.593, "JobRuntime": 0.019, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase PHP_PHPCS \"false\"", "V": [ "PHP_PHPCS" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 57, "Host": ":", "Starttime": 1798516628.615, "JobRuntime": 0.019, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase PHP_PHPSTAN \"false\"", "V": [ "PHP_PHPSTAN" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 58, "Host": ":", "Starttime": 1798516628.637, "JobRuntime": 0.017, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase PHP_PSALM \"false\"", "V": [ "PHP_PSALM" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 59, "Host": ":", "Starttime": 1798516628.658, "JobRuntime": 13.595, "Send": 0, "Receive": 117, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase POWERSHELL \"false\"", "V": [ "POWERSHELL" ], "Stdout": "2026-12-29 03:57:08 [INFO]   Linting POWERSHELL items...\u000a2026-12-29 03:57:22 [INFO]   POWERSHELL linted successfully\u000a", "Stderr": "" }
+{ "Seq": 60, "Host": ":", "Starttime": 1798516630.102, "JobRuntime": 0.091, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase PRE_COMMIT \"false\"", "V": [ "PRE_COMMIT" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 61, "Host": ":", "Starttime": 1798516630.202, "JobRuntime": 0.098, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase PROTOBUF \"false\"", "V": [ "PROTOBUF" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 62, "Host": ":", "Starttime": 1798516630.320, "JobRuntime": 0.070, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase PYTHON_BLACK \"false\"", "V": [ "PYTHON_BLACK" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 63, "Host": ":", "Starttime": 1798516630.398, "JobRuntime": 0.078, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase PYTHON_PYLINT \"false\"", "V": [ "PYTHON_PYLINT" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 64, "Host": ":", "Starttime": 1798516630.483, "JobRuntime": 0.063, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase PYTHON_FLAKE8 \"false\"", "V": [ "PYTHON_FLAKE8" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 65, "Host": ":", "Starttime": 1798516630.552, "JobRuntime": 0.069, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase PYTHON_ISORT \"false\"", "V": [ "PYTHON_ISORT" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 66, "Host": ":", "Starttime": 1798516630.635, "JobRuntime": 0.068, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase PYTHON_MYPY \"false\"", "V": [ "PYTHON_MYPY" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 67, "Host": ":", "Starttime": 1798516630.714, "JobRuntime": 1.030, "Send": 0, "Receive": 213, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase PYTHON_RUFF \"false\"", "V": [ "PYTHON_RUFF" ], "Stdout": "2026-12-29 03:57:10 [INFO]   Linting PYTHON_RUFF items...\u000a2026-12-29 03:57:11 [INFO]   PYTHON_RUFF linted successfully\u000a2026-12-29 03:57:11 [INFO]   Command stdout for PYTHON_RUFF:\u000a------\u000aAll checks passed!\u000a------\u000a", "Stderr": "" }
+{ "Seq": 68, "Host": ":", "Starttime": 1798516631.416, "JobRuntime": 0.067, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase PYTHON_RUFF_FORMAT \"false\"", "V": [ "PYTHON_RUFF_FORMAT" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 69, "Host": ":", "Starttime": 1798516631.498, "JobRuntime": 0.082, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase R \"false\"", "V": [ "R" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 70, "Host": ":", "Starttime": 1798516631.587, "JobRuntime": 0.059, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase RENOVATE \"false\"", "V": [ "RENOVATE" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 71, "Host": ":", "Starttime": 1798516631.659, "JobRuntime": 0.075, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase RUBY \"false\"", "V": [ "RUBY" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 72, "Host": ":", "Starttime": 1798516631.712, "JobRuntime": 0.065, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase RUST_2015 \"false\"", "V": [ "RUST_2015" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 73, "Host": ":", "Starttime": 1798516631.738, "JobRuntime": 0.069, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase RUST_2018 \"false\"", "V": [ "RUST_2018" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 74, "Host": ":", "Starttime": 1798516631.749, "JobRuntime": 0.077, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase RUST_2021 \"false\"", "V": [ "RUST_2021" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 75, "Host": ":", "Starttime": 1798516631.782, "JobRuntime": 0.075, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase RUST_2024 \"false\"", "V": [ "RUST_2024" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 76, "Host": ":", "Starttime": 1798516631.812, "JobRuntime": 0.062, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase RUST_CLIPPY \"false\"", "V": [ "RUST_CLIPPY" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 77, "Host": ":", "Starttime": 1798516631.834, "JobRuntime": 0.072, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase SCALAFMT \"false\"", "V": [ "SCALAFMT" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 78, "Host": ":", "Starttime": 1798516631.865, "JobRuntime": 0.062, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase SHELL_SHFMT \"false\"", "V": [ "SHELL_SHFMT" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 79, "Host": ":", "Starttime": 1798516631.880, "JobRuntime": 0.067, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase SNAKEMAKE_LINT \"false\"", "V": [ "SNAKEMAKE_LINT" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 80, "Host": ":", "Starttime": 1798516631.914, "JobRuntime": 0.068, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase SNAKEMAKE_SNAKEFMT \"false\"", "V": [ "SNAKEMAKE_SNAKEFMT" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 81, "Host": ":", "Starttime": 1798516631.935, "JobRuntime": 0.078, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase SPELL_CODESPELL \"false\"", "V": [ "SPELL_CODESPELL" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 82, "Host": ":", "Starttime": 1798516631.956, "JobRuntime": 0.063, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase STATES \"false\"", "V": [ "STATES" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 83, "Host": ":", "Starttime": 1798516631.987, "JobRuntime": 0.059, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase SQLFLUFF \"false\"", "V": [ "SQLFLUFF" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 84, "Host": ":", "Starttime": 1798516632.020, "JobRuntime": 0.075, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase TERRAFORM_FMT \"false\"", "V": [ "TERRAFORM_FMT" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 85, "Host": ":", "Starttime": 1798516632.032, "JobRuntime": 0.077, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase TERRAFORM_TFLINT \"false\"", "V": [ "TERRAFORM_TFLINT" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 86, "Host": ":", "Starttime": 1798516632.058, "JobRuntime": 0.028, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase TERRAGRUNT \"false\"", "V": [ "TERRAGRUNT" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 87, "Host": ":", "Starttime": 1798516632.096, "JobRuntime": 0.059, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase TRIVY \"false\"", "V": [ "TRIVY" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 88, "Host": ":", "Starttime": 1798516632.102, "JobRuntime": 0.059, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase TSX \"false\"", "V": [ "TSX" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 89, "Host": ":", "Starttime": 1798516632.115, "JobRuntime": 0.046, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase TYPESCRIPT_ES \"false\"", "V": [ "TYPESCRIPT_ES" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 90, "Host": ":", "Starttime": 1798516632.161, "JobRuntime": 0.045, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase TYPESCRIPT_PRETTIER \"false\"", "V": [ "TYPESCRIPT_PRETTIER" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 91, "Host": ":", "Starttime": 1798516632.167, "JobRuntime": 0.039, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase VUE \"false\"", "V": [ "VUE" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 92, "Host": ":", "Starttime": 1798516632.174, "JobRuntime": 0.059, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase VUE_PRETTIER \"false\"", "V": [ "VUE_PRETTIER" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 93, "Host": ":", "Starttime": 1798516632.211, "JobRuntime": 0.061, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase XML \"false\"", "V": [ "XML" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 94, "Host": ":", "Starttime": 1798516632.216, "JobRuntime": 1.074, "Send": 0, "Receive": 105, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase YAML \"false\"", "V": [ "YAML" ], "Stdout": "2026-12-29 03:57:12 [INFO]   Linting YAML items...\u000a2026-12-29 03:57:13 [INFO]   YAML linted successfully\u000a", "Stderr": "" }
+{ "Seq": 95, "Host": ":", "Starttime": 1798516632.236, "JobRuntime": 0.062, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase YAML_PRETTIER \"false\"", "V": [ "YAML_PRETTIER" ], "Stdout": "", "Stderr": "" }
 
 === super-linter-output/super-linter/super-linter-worker-results-BASH.json ===
-{ "Seq": 1, "Host": ":", "Starttime": 1798516626.312, "JobRuntime": 3.448, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "shellcheck --color --rcfile /action/lib/.automation/.shellcheckrc /github/workspace/helpers/jq-family.sh /github/workspace/helpers/codex-credit-status.sh /github/workspace/helpers/mask-log.sh /github/workspace/helpers/opencode-setup.sh /github/workspace/helpers/rovo-request.sh /github/workspace/helpers/copilot-credit-status.sh /github/workspace/helpers/perplexity-search.sh /github/workspace/helpers/publish-ci-log.sh /github/workspace/helpers/twg-setup.sh /github/workspace/setup.sh /github/workspace/scripts/check-changelog.sh /github/workspace/tests/run-all.sh /github/workspace/scripts/compile-changelog.sh /github/workspace/tests/test-compile-changelog.sh /github/workspace/scripts/fix-exec-perms.sh /github/workspace/tests/test-sync-helpers.sh /github/workspace/tests/test-fix-exec-perms.sh /github/workspace/scripts/fold-and-push.sh /github/workspace/tests/test-fold-and-push.sh /github/workspace/scripts/fold-changelog.sh /github/workspace/tests/test-fold-changelog.sh /github/workspace/scripts/sync-helpers.sh /github/workspace/tests/test-mask-log.sh /github/workspace/tests/test-memory-setup.sh", "V": [ "/github/workspace/helpers/jq-family.sh","/github/workspace/helpers/codex-credit-status.sh","/github/workspace/helpers/mask-log.sh","/github/workspace/helpers/opencode-setup.sh","/github/workspace/helpers/rovo-request.sh","/github/workspace/helpers/copilot-credit-status.sh","/github/workspace/helpers/perplexity-search.sh","/github/workspace/helpers/publish-ci-log.sh","/github/workspace/helpers/twg-setup.sh","/github/workspace/setup.sh","/github/workspace/scripts/check-changelog.sh","/github/workspace/tests/run-all.sh","/github/workspace/scripts/compile-changelog.sh","/github/workspace/tests/test-compile-changelog.sh","/github/workspace/scripts/fix-exec-perms.sh","/github/workspace/tests/test-sync-helpers.sh","/github/workspace/tests/test-fix-exec-perms.sh","/github/workspace/scripts/fold-and-push.sh","/github/workspace/tests/test-fold-and-push.sh","/github/workspace/scripts/fold-changelog.sh","/github/workspace/tests/test-fold-changelog.sh","/github/workspace/scripts/sync-helpers.sh","/github/workspace/tests/test-mask-log.sh","/github/workspace/tests/test-memory-setup.sh" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 1, "Host": ":", "Starttime": 1798516627.657, "JobRuntime": 3.544, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "shellcheck --color --rcfile /action/lib/.automation/.shellcheckrc /github/workspace/helpers/jq-family.sh /github/workspace/helpers/mask-log.sh /github/workspace/helpers/codex-credit-status.sh /github/workspace/helpers/opencode-setup.sh /github/workspace/helpers/copilot-credit-status.sh /github/workspace/helpers/rovo-request.sh /github/workspace/helpers/perplexity-search.sh /github/workspace/helpers/publish-ci-log.sh /github/workspace/helpers/twg-setup.sh /github/workspace/setup.sh /github/workspace/scripts/check-changelog.sh /github/workspace/scripts/compile-changelog.sh /github/workspace/tests/run-all.sh /github/workspace/scripts/fix-exec-perms.sh /github/workspace/tests/test-compile-changelog.sh /github/workspace/tests/test-sync-helpers.sh /github/workspace/scripts/fold-and-push.sh /github/workspace/tests/test-fix-exec-perms.sh /github/workspace/scripts/fold-changelog.sh /github/workspace/tests/test-fold-and-push.sh /github/workspace/tests/test-fold-changelog.sh /github/workspace/scripts/sync-helpers.sh /github/workspace/tests/test-mask-log.sh /github/workspace/tests/test-memory-setup.sh", "V": [ "/github/workspace/helpers/jq-family.sh","/github/workspace/helpers/mask-log.sh","/github/workspace/helpers/codex-credit-status.sh","/github/workspace/helpers/opencode-setup.sh","/github/workspace/helpers/copilot-credit-status.sh","/github/workspace/helpers/rovo-request.sh","/github/workspace/helpers/perplexity-search.sh","/github/workspace/helpers/publish-ci-log.sh","/github/workspace/helpers/twg-setup.sh","/github/workspace/setup.sh","/github/workspace/scripts/check-changelog.sh","/github/workspace/scripts/compile-changelog.sh","/github/workspace/tests/run-all.sh","/github/workspace/scripts/fix-exec-perms.sh","/github/workspace/tests/test-compile-changelog.sh","/github/workspace/tests/test-sync-helpers.sh","/github/workspace/scripts/fold-and-push.sh","/github/workspace/tests/test-fix-exec-perms.sh","/github/workspace/scripts/fold-changelog.sh","/github/workspace/tests/test-fold-and-push.sh","/github/workspace/tests/test-fold-changelog.sh","/github/workspace/scripts/sync-helpers.sh","/github/workspace/tests/test-mask-log.sh","/github/workspace/tests/test-memory-setup.sh" ], "Stdout": "", "Stderr": "" }
 
 === super-linter-output/super-linter/super-linter-worker-results-GITHUB_ACTIONS.json ===
-{ "Seq": 1, "Host": ":", "Starttime": 1798516626.569, "JobRuntime": 0.349, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "actionlint -config-file /action/lib/.automation/actionlint.yml /github/workspace/.github/workflows/commit-messages.yml /github/workspace/.github/workflows/duplicates.yml /github/workspace/.github/workflows/exec-permissions.yml /github/workspace/.github/workflows/fold-changelog.yml /github/workspace/.github/workflows/release.yml /github/workspace/.github/workflows/super-linter.yml /github/workspace/.github/workflows/tests-category.yml /github/workspace/.github/workflows/tests.yml /github/workspace/.github/workflows/changelog-check.yml", "V": [ "/github/workspace/.github/workflows/commit-messages.yml","/github/workspace/.github/workflows/duplicates.yml","/github/workspace/.github/workflows/exec-permissions.yml","/github/workspace/.github/workflows/fold-changelog.yml","/github/workspace/.github/workflows/release.yml","/github/workspace/.github/workflows/super-linter.yml","/github/workspace/.github/workflows/tests-category.yml","/github/workspace/.github/workflows/tests.yml","/github/workspace/.github/workflows/changelog-check.yml" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 1, "Host": ":", "Starttime": 1798516627.921, "JobRuntime": 0.382, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "actionlint -config-file /action/lib/.automation/actionlint.yml /github/workspace/.github/workflows/commit-messages.yml /github/workspace/.github/workflows/duplicates.yml /github/workspace/.github/workflows/exec-permissions.yml /github/workspace/.github/workflows/fold-changelog.yml /github/workspace/.github/workflows/release.yml /github/workspace/.github/workflows/super-linter.yml /github/workspace/.github/workflows/tests-category.yml /github/workspace/.github/workflows/tests.yml /github/workspace/.github/workflows/changelog-check.yml", "V": [ "/github/workspace/.github/workflows/commit-messages.yml","/github/workspace/.github/workflows/duplicates.yml","/github/workspace/.github/workflows/exec-permissions.yml","/github/workspace/.github/workflows/fold-changelog.yml","/github/workspace/.github/workflows/release.yml","/github/workspace/.github/workflows/super-linter.yml","/github/workspace/.github/workflows/tests-category.yml","/github/workspace/.github/workflows/tests.yml","/github/workspace/.github/workflows/changelog-check.yml" ], "Stdout": "", "Stderr": "" }
 
 === super-linter-output/super-linter/super-linter-worker-results-JAVASCRIPT_ES.json ===
-{ "Seq": 1, "Host": ":", "Starttime": 1798516627.088, "JobRuntime": 1.158, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "eslint -c /github/workspace/.github/linters/eslint.config.mjs /github/workspace/opencode/refresh.js /github/workspace/opencode/v1.js /github/workspace/opencode/v2.js", "V": [ "/github/workspace/opencode/refresh.js","/github/workspace/opencode/v1.js","/github/workspace/opencode/v2.js" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 1, "Host": ":", "Starttime": 1798516628.320, "JobRuntime": 1.633, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "eslint -c /github/workspace/.github/linters/eslint.config.mjs /github/workspace/opencode/refresh.js /github/workspace/opencode/v1.js /github/workspace/opencode/v2.js", "V": [ "/github/workspace/opencode/refresh.js","/github/workspace/opencode/v1.js","/github/workspace/opencode/v2.js" ], "Stdout": "", "Stderr": "" }
 
 === super-linter-output/super-linter/super-linter-worker-results-MARKDOWN.json ===
-{ "Seq": 1, "Host": ":", "Starttime": 1798516627.379, "JobRuntime": 2.526, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "markdownlint -c /github/workspace/.github/linters/.markdown-lint.yml /github/workspace/ATLASSIAN.md /github/workspace/changelog.d/TEMPLATE.md /github/workspace/CHANGELOG.md /github/workspace/changelog.d/linter-lessons.md /github/workspace/GIT-CONFIG-SAFETY.md /github/workspace/claude/CLAUDE.md /github/workspace/cline/ai-agent-config.md /github/workspace/codex/AGENTS.md /github/workspace/codex/README.md /github/workspace/MAIL-ROUTING.md /github/workspace/copilot/README.md /github/workspace/README.md /github/workspace/copilot/copilot-instructions.md /github/workspace/RELEASING.md /github/workspace/REPORTING.md /github/workspace/SETUP.md /github/workspace/firecrawl/AGENTS.md /github/workspace/firecrawl/README.md /github/workspace/gemini/GEMINI.md /github/workspace/AGENTS.md /github/workspace/instructions/all-agents-ci-and-suggestions.instructions.md /github/workspace/instructions/all-agents-ci-logging.instructions.md /github/workspace/instructions/all-agents-commit-messages.instructions.md /github/workspace/instructions/all-agents-environment-and-assumptions.instructions.md /github/workspace/instructions/all-agents-fetch-and-placement.instructions.md /github/workspace/instructions/all-agents-helper-sync.instructions.md /github/workspace/instructions/all-agents-lint-writing.instructions.md /github/workspace/instructions/all-agents-scripts-and-quota.instructions.md /github/workspace/instructions/all-agents-automation-shell.instructions.md /github/workspace/instructions/all-agents.instructions.md /github/workspace/instructions/all-agents-test-design.instructions.md /github/workspace/instructions/all-agents-budget-and-status.instructions.md /github/workspace/instructions/global-preferences.instructions.md /github/workspace/instructions/all-agents-versioning.instructions.md /github/workspace/instructions/operating-policies.instructions.md /github/workspace/junie/AGENTS.md /github/workspace/rovo/AGENTS.md /github/workspace/other-agents/README.md /github/workspace/kilo/AGENTS.md /github/workspace/rovo/README.md /github/workspace/perplexity/AGENTS.md /github/workspace/kilo/README.md /github/workspace/perplexity/LOCAL-SETUP.md /github/workspace/memory/MEMORY.md /github/workspace/perplexity/README.md /github/workspace/memory/lessons-ci-and-lint.md /github/workspace/qwen/QWEN.md /github/workspace/opencode/AGENTS.md /github/workspace/qwen/README.md /github/workspace/opencode/README.md /github/workspace/twg/README.md /github/workspace/vscode/README.md /github/workspace/vscode/global-codex-preferences.instructions.md /github/workspace/windsurf/global_rules.md", "V": [ "/github/workspace/ATLASSIAN.md","/github/workspace/changelog.d/TEMPLATE.md","/github/workspace/CHANGELOG.md","/github/workspace/changelog.d/linter-lessons.md","/github/workspace/GIT-CONFIG-SAFETY.md","/github/workspace/claude/CLAUDE.md","/github/workspace/cline/ai-agent-config.md","/github/workspace/codex/AGENTS.md","/github/workspace/codex/README.md","/github/workspace/MAIL-ROUTING.md","/github/workspace/copilot/README.md","/github/workspace/README.md","/github/workspace/copilot/copilot-instructions.md","/github/workspace/RELEASING.md","/github/workspace/REPORTING.md","/github/workspace/SETUP.md","/github/workspace/firecrawl/AGENTS.md","/github/workspace/firecrawl/README.md","/github/workspace/gemini/GEMINI.md","/github/workspace/AGENTS.md","/github/workspace/instructions/all-agents-ci-and-suggestions.instructions.md","/github/workspace/instructions/all-agents-ci-logging.instructions.md","/github/workspace/instructions/all-agents-commit-messages.instructions.md","/github/workspace/instructions/all-agents-environment-and-assumptions.instructions.md","/github/workspace/instructions/all-agents-fetch-and-placement.instructions.md","/github/workspace/instructions/all-agents-helper-sync.instructions.md","/github/workspace/instructions/all-agents-lint-writing.instructions.md","/github/workspace/instructions/all-agents-scripts-and-quota.instructions.md","/github/workspace/instructions/all-agents-automation-shell.instructions.md","/github/workspace/instructions/all-agents.instructions.md","/github/workspace/instructions/all-agents-test-design.instructions.md","/github/workspace/instructions/all-agents-budget-and-status.instructions.md","/github/workspace/instructions/global-preferences.instructions.md","/github/workspace/instructions/all-agents-versioning.instructions.md","/github/workspace/instructions/operating-policies.instructions.md","/github/workspace/junie/AGENTS.md","/github/workspace/rovo/AGENTS.md","/github/workspace/other-agents/README.md","/github/workspace/kilo/AGENTS.md","/github/workspace/rovo/README.md","/github/workspace/perplexity/AGENTS.md","/github/workspace/kilo/README.md","/github/workspace/perplexity/LOCAL-SETUP.md","/github/workspace/memory/MEMORY.md","/github/workspace/perplexity/README.md","/github/workspace/memory/lessons-ci-and-lint.md","/github/workspace/qwen/QWEN.md","/github/workspace/opencode/AGENTS.md","/github/workspace/qwen/README.md","/github/workspace/opencode/README.md","/github/workspace/twg/README.md","/github/workspace/vscode/README.md","/github/workspace/vscode/global-codex-preferences.instructions.md","/github/workspace/windsurf/global_rules.md" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 1, "Host": ":", "Starttime": 1798516628.753, "JobRuntime": 2.731, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "markdownlint -c /github/workspace/.github/linters/.markdown-lint.yml /github/workspace/ATLASSIAN.md /github/workspace/changelog.d/TEMPLATE.md /github/workspace/CHANGELOG.md /github/workspace/changelog.d/linter-lessons.md /github/workspace/GIT-CONFIG-SAFETY.md /github/workspace/claude/CLAUDE.md /github/workspace/cline/ai-agent-config.md /github/workspace/codex/AGENTS.md /github/workspace/codex/README.md /github/workspace/MAIL-ROUTING.md /github/workspace/copilot/README.md /github/workspace/README.md /github/workspace/copilot/copilot-instructions.md /github/workspace/RELEASING.md /github/workspace/REPORTING.md /github/workspace/SETUP.md /github/workspace/firecrawl/AGENTS.md /github/workspace/firecrawl/README.md /github/workspace/gemini/GEMINI.md /github/workspace/AGENTS.md /github/workspace/instructions/all-agents-ci-and-suggestions.instructions.md /github/workspace/instructions/all-agents-ci-logging.instructions.md /github/workspace/instructions/all-agents-commit-messages.instructions.md /github/workspace/instructions/all-agents-environment-and-assumptions.instructions.md /github/workspace/instructions/all-agents-fetch-and-placement.instructions.md /github/workspace/instructions/all-agents-helper-sync.instructions.md /github/workspace/instructions/all-agents.instructions.md /github/workspace/instructions/all-agents-lint-writing.instructions.md /github/workspace/instructions/global-preferences.instructions.md /github/workspace/instructions/all-agents-automation-shell.instructions.md /github/workspace/instructions/all-agents-scripts-and-quota.instructions.md /github/workspace/instructions/all-agents-budget-and-status.instructions.md /github/workspace/instructions/all-agents-test-design.instructions.md /github/workspace/instructions/operating-policies.instructions.md /github/workspace/instructions/all-agents-versioning.instructions.md /github/workspace/junie/AGENTS.md /github/workspace/kilo/AGENTS.md /github/workspace/rovo/AGENTS.md /github/workspace/kilo/README.md /github/workspace/rovo/README.md /github/workspace/other-agents/README.md /github/workspace/memory/MEMORY.md /github/workspace/perplexity/AGENTS.md /github/workspace/memory/lessons-ci-and-lint.md /github/workspace/perplexity/LOCAL-SETUP.md /github/workspace/opencode/AGENTS.md /github/workspace/perplexity/README.md /github/workspace/opencode/README.md /github/workspace/qwen/QWEN.md /github/workspace/qwen/README.md /github/workspace/twg/README.md /github/workspace/vscode/README.md /github/workspace/vscode/global-codex-preferences.instructions.md /github/workspace/windsurf/global_rules.md", "V": [ "/github/workspace/ATLASSIAN.md","/github/workspace/changelog.d/TEMPLATE.md","/github/workspace/CHANGELOG.md","/github/workspace/changelog.d/linter-lessons.md","/github/workspace/GIT-CONFIG-SAFETY.md","/github/workspace/claude/CLAUDE.md","/github/workspace/cline/ai-agent-config.md","/github/workspace/codex/AGENTS.md","/github/workspace/codex/README.md","/github/workspace/MAIL-ROUTING.md","/github/workspace/copilot/README.md","/github/workspace/README.md","/github/workspace/copilot/copilot-instructions.md","/github/workspace/RELEASING.md","/github/workspace/REPORTING.md","/github/workspace/SETUP.md","/github/workspace/firecrawl/AGENTS.md","/github/workspace/firecrawl/README.md","/github/workspace/gemini/GEMINI.md","/github/workspace/AGENTS.md","/github/workspace/instructions/all-agents-ci-and-suggestions.instructions.md","/github/workspace/instructions/all-agents-ci-logging.instructions.md","/github/workspace/instructions/all-agents-commit-messages.instructions.md","/github/workspace/instructions/all-agents-environment-and-assumptions.instructions.md","/github/workspace/instructions/all-agents-fetch-and-placement.instructions.md","/github/workspace/instructions/all-agents-helper-sync.instructions.md","/github/workspace/instructions/all-agents.instructions.md","/github/workspace/instructions/all-agents-lint-writing.instructions.md","/github/workspace/instructions/global-preferences.instructions.md","/github/workspace/instructions/all-agents-automation-shell.instructions.md","/github/workspace/instructions/all-agents-scripts-and-quota.instructions.md","/github/workspace/instructions/all-agents-budget-and-status.instructions.md","/github/workspace/instructions/all-agents-test-design.instructions.md","/github/workspace/instructions/operating-policies.instructions.md","/github/workspace/instructions/all-agents-versioning.instructions.md","/github/workspace/junie/AGENTS.md","/github/workspace/kilo/AGENTS.md","/github/workspace/rovo/AGENTS.md","/github/workspace/kilo/README.md","/github/workspace/rovo/README.md","/github/workspace/other-agents/README.md","/github/workspace/memory/MEMORY.md","/github/workspace/perplexity/AGENTS.md","/github/workspace/memory/lessons-ci-and-lint.md","/github/workspace/perplexity/LOCAL-SETUP.md","/github/workspace/opencode/AGENTS.md","/github/workspace/perplexity/README.md","/github/workspace/opencode/README.md","/github/workspace/qwen/QWEN.md","/github/workspace/qwen/README.md","/github/workspace/twg/README.md","/github/workspace/vscode/README.md","/github/workspace/vscode/global-codex-preferences.instructions.md","/github/workspace/windsurf/global_rules.md" ], "Stdout": "", "Stderr": "" }
 
 === super-linter-output/super-linter/super-linter-worker-results-POWERSHELL.json ===
-{ "Seq": 1, "Host": ":", "Starttime": 1798516627.746, "JobRuntime": 3.635, "Send": 0, "Receive": 1, "Exitval": 0, "Signal": 0, "Command": "pwsh -NoProfile -NoLogo -Command \"\\$PSStyle.OutputRendering = 'Ansi'; Invoke-ScriptAnalyzer -EnableExit -Settings /github/workspace/.github/linters/.powershell-psscriptanalyzer.psd1 -Path '/github/workspace/.github/linters/.powershell-psscriptanalyzer.psd1' | Out-String; if (\\${Error}.Count) { exit 1 }\"", "V": [ "/github/workspace/.github/linters/.powershell-psscriptanalyzer.psd1" ], "Stdout": "\u000a", "Stderr": "" }
-{ "Seq": 2, "Host": ":", "Starttime": 1798516627.756, "JobRuntime": 5.641, "Send": 0, "Receive": 1, "Exitval": 0, "Signal": 0, "Command": "pwsh -NoProfile -NoLogo -Command \"\\$PSStyle.OutputRendering = 'Ansi'; Invoke-ScriptAnalyzer -EnableExit -Settings /github/workspace/.github/linters/.powershell-psscriptanalyzer.psd1 -Path '/github/workspace/helpers/codex-credit-status.ps1' | Out-String; if (\\${Error}.Count) { exit 1 }\"", "V": [ "/github/workspace/helpers/codex-credit-status.ps1" ], "Stdout": "\u000a", "Stderr": "" }
-{ "Seq": 3, "Host": ":", "Starttime": 1798516627.764, "JobRuntime": 4.228, "Send": 0, "Receive": 1, "Exitval": 0, "Signal": 0, "Command": "pwsh -NoProfile -NoLogo -Command \"\\$PSStyle.OutputRendering = 'Ansi'; Invoke-ScriptAnalyzer -EnableExit -Settings /github/workspace/.github/linters/.powershell-psscriptanalyzer.psd1 -Path '/github/workspace/helpers/opencode-setup.ps1' | Out-String; if (\\${Error}.Count) { exit 1 }\"", "V": [ "/github/workspace/helpers/opencode-setup.ps1" ], "Stdout": "\u000a", "Stderr": "" }
-{ "Seq": 4, "Host": ":", "Starttime": 1798516627.776, "JobRuntime": 5.114, "Send": 0, "Receive": 1, "Exitval": 0, "Signal": 0, "Command": "pwsh -NoProfile -NoLogo -Command \"\\$PSStyle.OutputRendering = 'Ansi'; Invoke-ScriptAnalyzer -EnableExit -Settings /github/workspace/.github/linters/.powershell-psscriptanalyzer.psd1 -Path '/github/workspace/helpers/copilot-credit-status.ps1' | Out-String; if (\\${Error}.Count) { exit 1 }\"", "V": [ "/github/workspace/helpers/copilot-credit-status.ps1" ], "Stdout": "\u000a", "Stderr": "" }
-{ "Seq": 5, "Host": ":", "Starttime": 1798516631.389, "JobRuntime": 3.322, "Send": 0, "Receive": 1, "Exitval": 0, "Signal": 0, "Command": "pwsh -NoProfile -NoLogo -Command \"\\$PSStyle.OutputRendering = 'Ansi'; Invoke-ScriptAnalyzer -EnableExit -Settings /github/workspace/.github/linters/.powershell-psscriptanalyzer.psd1 -Path '/github/workspace/helpers/opencode-version.ps1' | Out-String; if (\\${Error}.Count) { exit 1 }\"", "V": [ "/github/workspace/helpers/opencode-version.ps1" ], "Stdout": "\u000a", "Stderr": "" }
-{ "Seq": 6, "Host": ":", "Starttime": 1798516631.996, "JobRuntime": 1.855, "Send": 0, "Receive": 1, "Exitval": 0, "Signal": 0, "Command": "pwsh -NoProfile -NoLogo -Command \"\\$PSStyle.OutputRendering = 'Ansi'; Invoke-ScriptAnalyzer -EnableExit -Settings /github/workspace/.github/linters/.powershell-psscriptanalyzer.psd1 -Path '/github/workspace/helpers/perplexity-search.ps1' | Out-String; if (\\${Error}.Count) { exit 1 }\"", "V": [ "/github/workspace/helpers/perplexity-search.ps1" ], "Stdout": "\u000a", "Stderr": "" }
-{ "Seq": 7, "Host": ":", "Starttime": 1798516632.898, "JobRuntime": 2.226, "Send": 0, "Receive": 1, "Exitval": 0, "Signal": 0, "Command": "pwsh -NoProfile -NoLogo -Command \"\\$PSStyle.OutputRendering = 'Ansi'; Invoke-ScriptAnalyzer -EnableExit -Settings /github/workspace/.github/linters/.powershell-psscriptanalyzer.psd1 -Path '/github/workspace/helpers/twg-setup.ps1' | Out-String; if (\\${Error}.Count) { exit 1 }\"", "V": [ "/github/workspace/helpers/twg-setup.ps1" ], "Stdout": "\u000a", "Stderr": "" }
-{ "Seq": 8, "Host": ":", "Starttime": 1798516633.404, "JobRuntime": 2.243, "Send": 0, "Receive": 1, "Exitval": 0, "Signal": 0, "Command": "pwsh -NoProfile -NoLogo -Command \"\\$PSStyle.OutputRendering = 'Ansi'; Invoke-ScriptAnalyzer -EnableExit -Settings /github/workspace/.github/linters/.powershell-psscriptanalyzer.psd1 -Path '/github/workspace/helpers/rovo-request.ps1' | Out-String; if (\\${Error}.Count) { exit 1 }\"", "V": [ "/github/workspace/helpers/rovo-request.ps1" ], "Stdout": "\u000a", "Stderr": "" }
-{ "Seq": 9, "Host": ":", "Starttime": 1798516633.857, "JobRuntime": 3.843, "Send": 0, "Receive": 1, "Exitval": 0, "Signal": 0, "Command": "pwsh -NoProfile -NoLogo -Command \"\\$PSStyle.OutputRendering = 'Ansi'; Invoke-ScriptAnalyzer -EnableExit -Settings /github/workspace/.github/linters/.powershell-psscriptanalyzer.psd1 -Path '/github/workspace/tests/test-sync-helpers.ps1' | Out-String; if (\\${Error}.Count) { exit 1 }\"", "V": [ "/github/workspace/tests/test-sync-helpers.ps1" ], "Stdout": "\u000a", "Stderr": "" }
-{ "Seq": 10, "Host": ":", "Starttime": 1798516634.718, "JobRuntime": 3.130, "Send": 0, "Receive": 1, "Exitval": 0, "Signal": 0, "Command": "pwsh -NoProfile -NoLogo -Command \"\\$PSStyle.OutputRendering = 'Ansi'; Invoke-ScriptAnalyzer -EnableExit -Settings /github/workspace/.github/linters/.powershell-psscriptanalyzer.psd1 -Path '/github/workspace/scripts/sync-helpers.ps1' | Out-String; if (\\${Error}.Count) { exit 1 }\"", "V": [ "/github/workspace/scripts/sync-helpers.ps1" ], "Stdout": "\u000a", "Stderr": "" }
-{ "Seq": 11, "Host": ":", "Starttime": 1798516635.131, "JobRuntime": 4.519, "Send": 0, "Receive": 1, "Exitval": 0, "Signal": 0, "Command": "pwsh -NoProfile -NoLogo -Command \"\\$PSStyle.OutputRendering = 'Ansi'; Invoke-ScriptAnalyzer -EnableExit -Settings /github/workspace/.github/linters/.powershell-psscriptanalyzer.psd1 -Path '/github/workspace/setup.ps1' | Out-String; if (\\${Error}.Count) { exit 1 }\"", "V": [ "/github/workspace/setup.ps1" ], "Stdout": "\u000a", "Stderr": "" }
-{ "Seq": 12, "Host": ":", "Starttime": 1798516635.656, "JobRuntime": 4.443, "Send": 0, "Receive": 1, "Exitval": 0, "Signal": 0, "Command": "pwsh -NoProfile -NoLogo -Command \"\\$PSStyle.OutputRendering = 'Ansi'; Invoke-ScriptAnalyzer -EnableExit -Settings /github/workspace/.github/linters/.powershell-psscriptanalyzer.psd1 -Path '/github/workspace/tests/test-memory-setup.ps1' | Out-String; if (\\${Error}.Count) { exit 1 }\"", "V": [ "/github/workspace/tests/test-memory-setup.ps1" ], "Stdout": "\u000a", "Stderr": "" }
+{ "Seq": 1, "Host": ":", "Starttime": 1798516628.918, "JobRuntime": 3.687, "Send": 0, "Receive": 1, "Exitval": 0, "Signal": 0, "Command": "pwsh -NoProfile -NoLogo -Command \"\\$PSStyle.OutputRendering = 'Ansi'; Invoke-ScriptAnalyzer -EnableExit -Settings /github/workspace/.github/linters/.powershell-psscriptanalyzer.psd1 -Path '/github/workspace/.github/linters/.powershell-psscriptanalyzer.psd1' | Out-String; if (\\${Error}.Count) { exit 1 }\"", "V": [ "/github/workspace/.github/linters/.powershell-psscriptanalyzer.psd1" ], "Stdout": "\u000a", "Stderr": "" }
+{ "Seq": 2, "Host": ":", "Starttime": 1798516628.925, "JobRuntime": 6.420, "Send": 0, "Receive": 1, "Exitval": 0, "Signal": 0, "Command": "pwsh -NoProfile -NoLogo -Command \"\\$PSStyle.OutputRendering = 'Ansi'; Invoke-ScriptAnalyzer -EnableExit -Settings /github/workspace/.github/linters/.powershell-psscriptanalyzer.psd1 -Path '/github/workspace/helpers/codex-credit-status.ps1' | Out-String; if (\\${Error}.Count) { exit 1 }\"", "V": [ "/github/workspace/helpers/codex-credit-status.ps1" ], "Stdout": "\u000a", "Stderr": "" }
+{ "Seq": 3, "Host": ":", "Starttime": 1798516628.931, "JobRuntime": 4.394, "Send": 0, "Receive": 1, "Exitval": 0, "Signal": 0, "Command": "pwsh -NoProfile -NoLogo -Command \"\\$PSStyle.OutputRendering = 'Ansi'; Invoke-ScriptAnalyzer -EnableExit -Settings /github/workspace/.github/linters/.powershell-psscriptanalyzer.psd1 -Path '/github/workspace/helpers/opencode-setup.ps1' | Out-String; if (\\${Error}.Count) { exit 1 }\"", "V": [ "/github/workspace/helpers/opencode-setup.ps1" ], "Stdout": "\u000a", "Stderr": "" }
+{ "Seq": 4, "Host": ":", "Starttime": 1798516628.939, "JobRuntime": 5.242, "Send": 0, "Receive": 1, "Exitval": 0, "Signal": 0, "Command": "pwsh -NoProfile -NoLogo -Command \"\\$PSStyle.OutputRendering = 'Ansi'; Invoke-ScriptAnalyzer -EnableExit -Settings /github/workspace/.github/linters/.powershell-psscriptanalyzer.psd1 -Path '/github/workspace/helpers/copilot-credit-status.ps1' | Out-String; if (\\${Error}.Count) { exit 1 }\"", "V": [ "/github/workspace/helpers/copilot-credit-status.ps1" ], "Stdout": "\u000a", "Stderr": "" }
+{ "Seq": 5, "Host": ":", "Starttime": 1798516632.613, "JobRuntime": 1.642, "Send": 0, "Receive": 1, "Exitval": 0, "Signal": 0, "Command": "pwsh -NoProfile -NoLogo -Command \"\\$PSStyle.OutputRendering = 'Ansi'; Invoke-ScriptAnalyzer -EnableExit -Settings /github/workspace/.github/linters/.powershell-psscriptanalyzer.psd1 -Path '/github/workspace/helpers/opencode-version.ps1' | Out-String; if (\\${Error}.Count) { exit 1 }\"", "V": [ "/github/workspace/helpers/opencode-version.ps1" ], "Stdout": "\u000a", "Stderr": "" }
+{ "Seq": 6, "Host": ":", "Starttime": 1798516633.330, "JobRuntime": 1.973, "Send": 0, "Receive": 1, "Exitval": 0, "Signal": 0, "Command": "pwsh -NoProfile -NoLogo -Command \"\\$PSStyle.OutputRendering = 'Ansi'; Invoke-ScriptAnalyzer -EnableExit -Settings /github/workspace/.github/linters/.powershell-psscriptanalyzer.psd1 -Path '/github/workspace/helpers/perplexity-search.ps1' | Out-String; if (\\${Error}.Count) { exit 1 }\"", "V": [ "/github/workspace/helpers/perplexity-search.ps1" ], "Stdout": "\u000a", "Stderr": "" }
+{ "Seq": 7, "Host": ":", "Starttime": 1798516634.188, "JobRuntime": 2.408, "Send": 0, "Receive": 1, "Exitval": 0, "Signal": 0, "Command": "pwsh -NoProfile -NoLogo -Command \"\\$PSStyle.OutputRendering = 'Ansi'; Invoke-ScriptAnalyzer -EnableExit -Settings /github/workspace/.github/linters/.powershell-psscriptanalyzer.psd1 -Path '/github/workspace/helpers/twg-setup.ps1' | Out-String; if (\\${Error}.Count) { exit 1 }\"", "V": [ "/github/workspace/helpers/twg-setup.ps1" ], "Stdout": "\u000a", "Stderr": "" }
+{ "Seq": 8, "Host": ":", "Starttime": 1798516634.260, "JobRuntime": 4.193, "Send": 0, "Receive": 1, "Exitval": 0, "Signal": 0, "Command": "pwsh -NoProfile -NoLogo -Command \"\\$PSStyle.OutputRendering = 'Ansi'; Invoke-ScriptAnalyzer -EnableExit -Settings /github/workspace/.github/linters/.powershell-psscriptanalyzer.psd1 -Path '/github/workspace/helpers/rovo-request.ps1' | Out-String; if (\\${Error}.Count) { exit 1 }\"", "V": [ "/github/workspace/helpers/rovo-request.ps1" ], "Stdout": "\u000a", "Stderr": "" }
+{ "Seq": 9, "Host": ":", "Starttime": 1798516635.310, "JobRuntime": 4.847, "Send": 0, "Receive": 1, "Exitval": 0, "Signal": 0, "Command": "pwsh -NoProfile -NoLogo -Command \"\\$PSStyle.OutputRendering = 'Ansi'; Invoke-ScriptAnalyzer -EnableExit -Settings /github/workspace/.github/linters/.powershell-psscriptanalyzer.psd1 -Path '/github/workspace/tests/test-sync-helpers.ps1' | Out-String; if (\\${Error}.Count) { exit 1 }\"", "V": [ "/github/workspace/tests/test-sync-helpers.ps1" ], "Stdout": "\u000a", "Stderr": "" }
+{ "Seq": 10, "Host": ":", "Starttime": 1798516635.372, "JobRuntime": 4.579, "Send": 0, "Receive": 1, "Exitval": 0, "Signal": 0, "Command": "pwsh -NoProfile -NoLogo -Command \"\\$PSStyle.OutputRendering = 'Ansi'; Invoke-ScriptAnalyzer -EnableExit -Settings /github/workspace/.github/linters/.powershell-psscriptanalyzer.psd1 -Path '/github/workspace/scripts/sync-helpers.ps1' | Out-String; if (\\${Error}.Count) { exit 1 }\"", "V": [ "/github/workspace/scripts/sync-helpers.ps1" ], "Stdout": "\u000a", "Stderr": "" }
+{ "Seq": 11, "Host": ":", "Starttime": 1798516636.604, "JobRuntime": 2.203, "Send": 0, "Receive": 1, "Exitval": 0, "Signal": 0, "Command": "pwsh -NoProfile -NoLogo -Command \"\\$PSStyle.OutputRendering = 'Ansi'; Invoke-ScriptAnalyzer -EnableExit -Settings /github/workspace/.github/linters/.powershell-psscriptanalyzer.psd1 -Path '/github/workspace/setup.ps1' | Out-String; if (\\${Error}.Count) { exit 1 }\"", "V": [ "/github/workspace/setup.ps1" ], "Stdout": "\u000a", "Stderr": "" }
+{ "Seq": 12, "Host": ":", "Starttime": 1798516638.458, "JobRuntime": 3.736, "Send": 0, "Receive": 1, "Exitval": 0, "Signal": 0, "Command": "pwsh -NoProfile -NoLogo -Command \"\\$PSStyle.OutputRendering = 'Ansi'; Invoke-ScriptAnalyzer -EnableExit -Settings /github/workspace/.github/linters/.powershell-psscriptanalyzer.psd1 -Path '/github/workspace/tests/test-memory-setup.ps1' | Out-String; if (\\${Error}.Count) { exit 1 }\"", "V": [ "/github/workspace/tests/test-memory-setup.ps1" ], "Stdout": "\u000a", "Stderr": "" }
 
 === super-linter-output/super-linter/super-linter-worker-results-PYTHON_RUFF.json ===
-{ "Seq": 1, "Host": ":", "Starttime": 1798516629.847, "JobRuntime": 0.066, "Send": 0, "Receive": 19, "Exitval": 0, "Signal": 0, "Command": "ruff check --config /github/workspace/.github/linters/.ruff.toml /github/workspace/helpers/check_links.py /github/workspace/helpers/opencode-version.py /github/workspace/helpers/test_other_agents.py /github/workspace/helpers/send-completion-report.py /github/workspace/helpers/install-request-hooks.py /github/workspace/helpers/test_publish_ci_log.py /github/workspace/helpers/setup_status.py /github/workspace/helpers/test_setup_status_agents.py /github/workspace/helpers/split_lint_log.py /github/workspace/helpers/test_split_lint_log.py /github/workspace/helpers/test_agent_usage.py /github/workspace/helpers/track_agent_usage.py /github/workspace/helpers/test_check_links.py /github/workspace/helpers/test_completion_report.py /github/workspace/helpers/test_generic_agent_usage.py /github/workspace/helpers/test_mask_log.py /github/workspace/helpers/test_opencode.py /github/workspace/helpers/write-backup-loader.py", "V": [ "/github/workspace/helpers/check_links.py","/github/workspace/helpers/opencode-version.py","/github/workspace/helpers/test_other_agents.py","/github/workspace/helpers/send-completion-report.py","/github/workspace/helpers/install-request-hooks.py","/github/workspace/helpers/test_publish_ci_log.py","/github/workspace/helpers/setup_status.py","/github/workspace/helpers/test_setup_status_agents.py","/github/workspace/helpers/split_lint_log.py","/github/workspace/helpers/test_split_lint_log.py","/github/workspace/helpers/test_agent_usage.py","/github/workspace/helpers/track_agent_usage.py","/github/workspace/helpers/test_check_links.py","/github/workspace/helpers/test_completion_report.py","/github/workspace/helpers/test_generic_agent_usage.py","/github/workspace/helpers/test_mask_log.py","/github/workspace/helpers/test_opencode.py","/github/workspace/helpers/write-backup-loader.py" ], "Stdout": "All checks passed!\u000a", "Stderr": "" }
+{ "Seq": 1, "Host": ":", "Starttime": 1798516631.444, "JobRuntime": 0.065, "Send": 0, "Receive": 19, "Exitval": 0, "Signal": 0, "Command": "ruff check --config /github/workspace/.github/linters/.ruff.toml /github/workspace/helpers/check_links.py /github/workspace/helpers/opencode-version.py /github/workspace/helpers/test_other_agents.py /github/workspace/helpers/install-request-hooks.py /github/workspace/helpers/send-completion-report.py /github/workspace/helpers/test_publish_ci_log.py /github/workspace/helpers/setup_status.py /github/workspace/helpers/test_setup_status_agents.py /github/workspace/helpers/split_lint_log.py /github/workspace/helpers/test_split_lint_log.py /github/workspace/helpers/test_agent_usage.py /github/workspace/helpers/track_agent_usage.py /github/workspace/helpers/test_check_links.py /github/workspace/helpers/test_completion_report.py /github/workspace/helpers/test_generic_agent_usage.py /github/workspace/helpers/test_mask_log.py /github/workspace/helpers/write-backup-loader.py /github/workspace/helpers/test_opencode.py", "V": [ "/github/workspace/helpers/check_links.py","/github/workspace/helpers/opencode-version.py","/github/workspace/helpers/test_other_agents.py","/github/workspace/helpers/install-request-hooks.py","/github/workspace/helpers/send-completion-report.py","/github/workspace/helpers/test_publish_ci_log.py","/github/workspace/helpers/setup_status.py","/github/workspace/helpers/test_setup_status_agents.py","/github/workspace/helpers/split_lint_log.py","/github/workspace/helpers/test_split_lint_log.py","/github/workspace/helpers/test_agent_usage.py","/github/workspace/helpers/track_agent_usage.py","/github/workspace/helpers/test_check_links.py","/github/workspace/helpers/test_completion_report.py","/github/workspace/helpers/test_generic_agent_usage.py","/github/workspace/helpers/test_mask_log.py","/github/workspace/helpers/write-backup-loader.py","/github/workspace/helpers/test_opencode.py" ], "Stdout": "All checks passed!\u000a", "Stderr": "" }
 
 === super-linter-output/super-linter/super-linter-worker-results-YAML.json ===
-{ "Seq": 1, "Host": ":", "Starttime": 1798516631.205, "JobRuntime": 0.538, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "yamllint -c /github/workspace/.github/linters/.yaml-lint.yml -f parsable /github/workspace/.commitlintrc.yml /github/workspace/.github/workflows/commit-messages.yml /github/workspace/.github/workflows/duplicates.yml /github/workspace/.github/actions/test-log/action.yml /github/workspace/.github/workflows/exec-permissions.yml /github/workspace/.github/workflows/fold-changelog.yml /github/workspace/.github/linters/.markdown-lint.yml /github/workspace/.github/workflows/release.yml /github/workspace/.github/workflows/super-linter.yml /github/workspace/.github/workflows/tests-category.yml /github/workspace/.github/linters/.yaml-lint.yml /github/workspace/.github/workflows/tests.yml /github/workspace/.github/workflows/changelog-check.yml", "V": [ "/github/workspace/.commitlintrc.yml","/github/workspace/.github/workflows/commit-messages.yml","/github/workspace/.github/workflows/duplicates.yml","/github/workspace/.github/actions/test-log/action.yml","/github/workspace/.github/workflows/exec-permissions.yml","/github/workspace/.github/workflows/fold-changelog.yml","/github/workspace/.github/linters/.markdown-lint.yml","/github/workspace/.github/workflows/release.yml","/github/workspace/.github/workflows/super-linter.yml","/github/workspace/.github/workflows/tests-category.yml","/github/workspace/.github/linters/.yaml-lint.yml","/github/workspace/.github/workflows/tests.yml","/github/workspace/.github/workflows/changelog-check.yml" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 1, "Host": ":", "Starttime": 1798516632.645, "JobRuntime": 0.558, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "yamllint -c /github/workspace/.github/linters/.yaml-lint.yml -f parsable /github/workspace/.commitlintrc.yml /github/workspace/.github/workflows/commit-messages.yml /github/workspace/.github/workflows/duplicates.yml /github/workspace/.github/workflows/exec-permissions.yml /github/workspace/.github/actions/test-log/action.yml /github/workspace/.github/workflows/fold-changelog.yml /github/workspace/.github/linters/.markdown-lint.yml /github/workspace/.github/workflows/release.yml /github/workspace/.github/workflows/super-linter.yml /github/workspace/.github/workflows/tests-category.yml /github/workspace/.github/linters/.yaml-lint.yml /github/workspace/.github/workflows/tests.yml /github/workspace/.github/workflows/changelog-check.yml", "V": [ "/github/workspace/.commitlintrc.yml","/github/workspace/.github/workflows/commit-messages.yml","/github/workspace/.github/workflows/duplicates.yml","/github/workspace/.github/workflows/exec-permissions.yml","/github/workspace/.github/actions/test-log/action.yml","/github/workspace/.github/workflows/fold-changelog.yml","/github/workspace/.github/linters/.markdown-lint.yml","/github/workspace/.github/workflows/release.yml","/github/workspace/.github/workflows/super-linter.yml","/github/workspace/.github/workflows/tests-category.yml","/github/workspace/.github/linters/.yaml-lint.yml","/github/workspace/.github/workflows/tests.yml","/github/workspace/.github/workflows/changelog-check.yml" ], "Stdout": "", "Stderr": "" }
