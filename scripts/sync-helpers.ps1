@@ -20,6 +20,9 @@ $files = @(
   '.github/workflows/changelog-check.yml'
   '.github/workflows/exec-permissions.yml'
   '.github/workflows/duplicates.yml'
+  '.github/workflows/commit-messages.yml'
+  '.github/linters/.jscpd.json'
+  '.commitlintrc.yml'
 )
 
 function Test-ExecutablePath([string]$Path) {
@@ -51,7 +54,7 @@ try {
     }
   }
 
-  git status --short -- scripts helpers changelog.d .github/workflows
+  git status --short -- scripts helpers changelog.d .github .commitlintrc.yml
 }
 finally {
   Remove-Item -Recurse -Force -LiteralPath $tmp -ErrorAction SilentlyContinue

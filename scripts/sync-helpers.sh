@@ -19,6 +19,9 @@ main() {
     .github/workflows/changelog-check.yml
     .github/workflows/exec-permissions.yml
     .github/workflows/duplicates.yml
+    .github/workflows/commit-messages.yml
+    .github/linters/.jscpd.json
+    .commitlintrc.yml
   )
   local tmp; tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
 
@@ -36,7 +39,7 @@ main() {
     case "$f" in scripts/*.sh|scripts/*.ps1|helpers/*.sh) git update-index --add --chmod=+x -- "$f";; esac
   done
 
-  git status --short -- scripts helpers changelog.d .github/workflows
+  git status --short -- scripts helpers changelog.d .github .commitlintrc.yml
   exit 0
 }
 
