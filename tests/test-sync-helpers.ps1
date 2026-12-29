@@ -44,11 +44,13 @@ function Test-Case([bool]$Condition, [string]$Good, [string]$Bad) {
   if ($Condition) { Write-Ok $Good } else { Write-Bad $Bad }
 }
 
-# The fake gh answers from the folder in $script:upstream and sets the exit code as gh does
-$script:upstream = ''
+# The fake gh answers from the folder in the environment variable SYNC_TEST_UPSTREAM and sets
+# the exit code as gh does. It runs inside sync-helpers.ps1, where a script-scope variable of
+# this test is not visible, so the folder cannot be a script variable.
+$env:SYNC_TEST_UPSTREAM = ''
 function gh {
   $path = $args[-1] -replace '^repos/suhancz/ai-agent-config/contents/', ''
-  $file = Join-Path $script:upstream $path
+  $file = Join-Path $env:SYNC_TEST_UPSTREAM $path
   if (-not (Test-Path -LiteralPath $file)) {
     [Console]::Error.WriteLine("gh: Not Found: $path")
     Set-Variable -Name LASTEXITCODE -Value 1 -Scope Global
@@ -94,13 +96,14 @@ function New-LocalRepository([string]$Dir, [bool]$Old) {
 }
 
 function Invoke-Sync([string]$Dir, [string]$Upstream) {
-  $script:upstream = $Upstream
+  $env:SYNC_TEST_UPSTREAM = $Upstream
   Push-Location $Dir
   try {
     & (Join-Path $Dir 'scripts/sync-helpers.ps1') | Out-Null
     return $true
   }
   catch {
+    Write-Host "sync error: $($_.Exception.Message)"
     return $false
   }
   finally {
