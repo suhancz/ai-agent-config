@@ -3,21 +3,21 @@
     "name": "BASH-1",
     "group": "BASH",
     "tool": "shellcheck",
-    "exit": "0",
-    "passed": true,
+    "exit": "1",
+    "passed": false,
     "log": "linters/BASH-1.log",
     "json": "linters/BASH-1.json",
-    "bytes": 1157
+    "bytes": 1561
   },
   {
     "name": "GITHUB_ACTIONS-1",
     "group": "GITHUB_ACTIONS",
     "tool": "actionlint",
-    "exit": "1",
-    "passed": false,
+    "exit": "0",
+    "passed": true,
     "log": "linters/GITHUB_ACTIONS-1.log",
     "json": "linters/GITHUB_ACTIONS-1.json",
-    "bytes": 1102
+    "bytes": 873
   },
   {
     "name": "JAVASCRIPT_ES-1",
@@ -127,7 +127,7 @@
     "passed": true,
     "log": "linters/POWERSHELL-9.log",
     "json": "linters/POWERSHELL-9.json",
-    "bytes": 316
+    "bytes": 331
   },
   {
     "name": "POWERSHELL-10",
@@ -137,7 +137,27 @@
     "passed": true,
     "log": "linters/POWERSHELL-10.log",
     "json": "linters/POWERSHELL-10.json",
+    "bytes": 316
+  },
+  {
+    "name": "POWERSHELL-11",
+    "group": "POWERSHELL",
+    "tool": "pwsh",
+    "exit": "0",
+    "passed": true,
+    "log": "linters/POWERSHELL-11.log",
+    "json": "linters/POWERSHELL-11.json",
     "bytes": 334
+  },
+  {
+    "name": "POWERSHELL-12",
+    "group": "POWERSHELL",
+    "tool": "pwsh",
+    "exit": "11",
+    "passed": false,
+    "log": "linters/POWERSHELL-12.log",
+    "json": "linters/POWERSHELL-12.json",
+    "bytes": 4115
   },
   {
     "name": "PYTHON_RUFF-1",
