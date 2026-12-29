@@ -2,8 +2,8 @@ result of the lint job: failure
 result of the regression tests: skipped
 tested commit: a73ee1c43e433301af3344daf001d6dbd24c5958
 branch: docs/linter-lessons-release
-event: push
-run: https://github.com/suhancz/ai-agent-config/actions/runs/52442033034
+event: pull_request
+run: https://github.com/suhancz/ai-agent-config/actions/runs/52442040036
 
 linter runs: 18, failed: 2
 details: index.json, one file per run in lint/linters/
