@@ -1,7 +1,10 @@
 #!/usr/bin/env pwsh
-# Windows form of scripts/sync-helpers.sh: the same files from the same source, installed only
-# after every download has succeeded. Keep the list equal to the one of the bash script;
-# tests/test-sync-helpers.sh fails when the lists differ. Run it from the root of the repository.
+# Windows form of the Linux and macOS script, with the same files from the same source,
+# installed only after every download has succeeded:
+# https://github.com/suhancz/ai-agent-config/blob/main/scripts/sync-helpers.sh
+# Keep the list equal to the one of the bash script; the test fails when the lists differ:
+# https://github.com/suhancz/ai-agent-config/blob/main/tests/test-sync-helpers.sh
+# Run it from the root of the repository.
 $ErrorActionPreference = 'Stop'
 
 $repo = 'suhancz/ai-agent-config'

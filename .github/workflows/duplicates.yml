@@ -3,10 +3,11 @@ name: Duplicates
 # jscpd limits the duplicated code to 5 percent for the whole repository and for every folder and
 # every parent folder of it (a/b/c, a/b and a), so that the duplicates of one folder do not hide
 # behind the rest. A repeated block is removed by one shared copy, never by a higher limit or an
-# ignore entry. The repository may have .github/linters/.jscpd.json for its formats and paths;
-# without it jscpd runs with its defaults. Other repositories get this file from the helper sync
-# (scripts/sync-helpers.sh or scripts/sync-helpers.ps1) or call it with `uses`; a caller grants
-# contents: write for the report.
+# ignore entry. The config .github/linters/.jscpd.json sets the formats and paths; without it
+# jscpd runs with its defaults. Other repositories get this file and the config from the helper
+# sync, or call it with `uses`; a caller grants contents: write for the report. The sync scripts:
+# https://github.com/suhancz/ai-agent-config/blob/main/scripts/sync-helpers.sh
+# https://github.com/suhancz/ai-agent-config/blob/main/scripts/sync-helpers.ps1
 
 on:
   push:

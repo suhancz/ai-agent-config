@@ -5,7 +5,8 @@ main() {
   local repo="suhancz/ai-agent-config"
   # Keep this list explicit: add every new shared repository helper in the
   # same change that introduces it. Do not distribute agent-local helpers.
-  # scripts/sync-helpers.ps1 (Windows) lists the same files.
+  # The Windows form lists the same files:
+  # https://github.com/suhancz/ai-agent-config/blob/main/scripts/sync-helpers.ps1
   local files=(
     scripts/check-changelog.sh
     scripts/compile-changelog.sh

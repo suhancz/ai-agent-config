@@ -1,4 +1,5 @@
 ---
-# Conventional Commits; see instructions/all-agents-commit-messages.instructions.md
+# Conventional Commits. The rules are in
+# https://github.com/suhancz/ai-agent-config/blob/main/instructions/all-agents-commit-messages.instructions.md
 extends:
   - "@commitlint/config-conventional"
