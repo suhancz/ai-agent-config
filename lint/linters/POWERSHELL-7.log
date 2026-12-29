@@ -1,4 +1,4 @@
-command: pwsh -NoProfile -NoLogo -Command "\$PSStyle.OutputRendering = 'Ansi'; Invoke-ScriptAnalyzer -EnableExit -Settings /github/workspace/.github/linters/.powershell-psscriptanalyzer.psd1 -Path '/github/workspace/helpers/twg-setup.ps1' | Out-String; if (\${Error}.Count) { exit 1 }"
+command: pwsh -NoProfile -NoLogo -Command "\$PSStyle.OutputRendering = 'Ansi'; Invoke-ScriptAnalyzer -EnableExit -Settings /github/workspace/.github/linters/.powershell-psscriptanalyzer.psd1 -Path '/github/workspace/helpers/perplexity-search.ps1' | Out-String; if (\${Error}.Count) { exit 1 }"
 exit: 0
 
 === stdout ===
