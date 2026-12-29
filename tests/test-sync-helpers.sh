@@ -31,9 +31,10 @@ ok()  { pass=$((pass+1)); echo "ok   - $1"; }
 bad() { fail=$((fail+1)); echo "FAIL - $1"; }
 check() { local good="$1" msg="$2"; shift 2; if "$@"; then ok "$good"; else bad "$msg"; fi; }
 
-# The bash script, the Windows script and this test list the same files
+# The bash script, the Windows script and this test list the same files. The .ps1 file has CRLF
+# line endings in the working tree (.gitattributes), so carriage returns are removed.
 list_sh="$(sed -n '/local files=(/,/^  )/p' "$real" | grep -E '^    [^ ]' | tr -d ' ' | sort)"
-list_ps="$(sed -n '/^[$]files = @(/,/^)/p' "$root/scripts/sync-helpers.ps1" | grep -E "^  '" | tr -d " '" | sort)"
+list_ps="$(sed -n '/^[$]files = @(/,/^)/p' "$root/scripts/sync-helpers.ps1" | tr -d '\r' | grep -E "^  '" | tr -d " '" | sort)"
 list_test="$(printf '%s\n' "${files[@]}" | sort)"
 check "sync-helpers.sh and this test list the same files" "the list of sync-helpers.sh differs from the test" test "$list_sh" = "$list_test"
 check "sync-helpers.ps1 and sync-helpers.sh list the same files" "the lists of sync-helpers.ps1 and sync-helpers.sh differ" test "$list_ps" = "$list_sh"
