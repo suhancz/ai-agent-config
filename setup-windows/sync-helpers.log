@@ -1,0 +1,50 @@
+result of the test: success
+test: test-sync-helpers.ps1
+category: setup-windows
+commit: d421ed6f2db147c61a3085ff1f6018d262747ea1
+run: https://github.com/suhancz/ai-agent-config/actions/runs/52447144420
+
+::group::test-sync-helpers.ps1
+ok   - sync-helpers.ps1 and this test list the same files
+ok   - sync succeeds
+ok   - fetched: scripts/check-changelog.sh
+ok   - fetched: scripts/compile-changelog.sh
+ok   - fetched: scripts/fix-exec-perms.sh
+ok   - fetched: scripts/sync-helpers.sh
+ok   - fetched: helpers/mask-log.sh
+ok   - fetched: helpers/publish-ci-log.sh
+ok   - fetched: helpers/split_lint_log.py
+ok   - fetched: changelog.d/TEMPLATE.md
+ok   - fetched: .github/workflows/changelog-check.yml
+ok   - fetched: .github/workflows/exec-permissions.yml
+ok   - fetched: .github/workflows/duplicates.yml
+ok   - fetched: .github/workflows/commit-messages.yml
+ok   - fetched: .github/linters/.jscpd.json
+ok   - fetched: .commitlintrc.yml
+ok   - script updated itself
+ok   - index mode 100755: scripts/check-changelog.sh
+ok   - index mode 100755: scripts/compile-changelog.sh
+ok   - index mode 100755: scripts/fix-exec-perms.sh
+ok   - index mode 100755: scripts/sync-helpers.sh
+ok   - index mode 100755: scripts/sync-helpers.ps1
+ok   - index mode 100755: helpers/mask-log.sh
+ok   - index mode 100755: helpers/publish-ci-log.sh
+ok   - not executable: helpers/split_lint_log.py
+ok   - not executable: changelog.d/TEMPLATE.md
+ok   - not executable: .github/workflows/changelog-check.yml
+ok   - not executable: .github/workflows/exec-permissions.yml
+ok   - not executable: .github/workflows/duplicates.yml
+ok   - not executable: .github/workflows/commit-messages.yml
+ok   - not executable: .github/linters/.jscpd.json
+ok   - not executable: .commitlintrc.yml
+ok   - no leftover .new files
+ok   - second run (using the updated script) succeeds
+gh: Not Found: .github/workflows/exec-permissions.yml
+sync error: download failed: .github/workflows/exec-permissions.yml
+ok   - failed download makes sync fail
+ok   - failed download leaves repo unchanged
+ok   - no .new files after failure
+passed=37 failed=0
+PASS test-sync-helpers.ps1
+::endgroup::
+ran=1 failed=0
