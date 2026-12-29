@@ -10,19 +10,28 @@ files=(
   scripts/compile-changelog.sh
   scripts/fix-exec-perms.sh
   scripts/sync-helpers.sh
+  scripts/sync-helpers.ps1
   helpers/mask-log.sh
   helpers/publish-ci-log.sh
   helpers/split_lint_log.py
   changelog.d/TEMPLATE.md
   .github/workflows/changelog-check.yml
   .github/workflows/exec-permissions.yml
+  .github/workflows/duplicates.yml
 )
-scripts=(scripts/check-changelog.sh scripts/compile-changelog.sh scripts/fix-exec-perms.sh scripts/sync-helpers.sh helpers/mask-log.sh helpers/publish-ci-log.sh)
+scripts=(scripts/check-changelog.sh scripts/compile-changelog.sh scripts/fix-exec-perms.sh scripts/sync-helpers.sh scripts/sync-helpers.ps1 helpers/mask-log.sh helpers/publish-ci-log.sh)
 
 pass=0; fail=0
 ok()  { pass=$((pass+1)); echo "ok   - $1"; }
 bad() { fail=$((fail+1)); echo "FAIL - $1"; }
 check() { local good="$1" msg="$2"; shift 2; if "$@"; then ok "$good"; else bad "$msg"; fi; }
+
+# The bash script, the Windows script and this test list the same files
+list_sh="$(sed -n '/local files=(/,/^  )/p' "$real" | grep -E '^    [^ ]' | tr -d ' ' | sort)"
+list_ps="$(sed -n '/^\$files = @(/,/^)/p' "$root/scripts/sync-helpers.ps1" | grep -E "^  '" | tr -d " '" | sort)"
+list_test="$(printf '%s\n' "${files[@]}" | sort)"
+check "sync-helpers.sh and this test list the same files" "the list of sync-helpers.sh differs from the test" test "$list_sh" = "$list_test"
+check "sync-helpers.ps1 and sync-helpers.sh list the same files" "the lists of sync-helpers.ps1 and sync-helpers.sh differ" test "$list_ps" = "$list_sh"
 
 bin="$tmp/bin"; mkdir -p "$bin"
 cat > "$bin/gh" <<'EOF'
@@ -60,7 +69,8 @@ make_local() {
 }
 
 run_sync() { (cd "$1" && PATH="$bin:$PATH" UPSTREAM="$2" bash scripts/sync-helpers.sh); }
-sums() { (cd "$1" && find scripts helpers changelog.d .github -type f 2>/dev/null | sort | xargs sha256sum); }
+# shasum exists on Linux and macOS; sha256sum does not exist on macOS
+sums() { (cd "$1" && find scripts helpers changelog.d .github -type f 2>/dev/null | sort | xargs shasum -a 256); }
 
 up="$tmp/upstream"; make_upstream "$up"
 
@@ -80,7 +90,7 @@ for f in "${scripts[@]}"; do
   m="$(git -C "$loc" ls-files -s -- "$f" | cut -d' ' -f1)"
   check "index mode 100755: $f" "index mode $m: $f" test "$m" = 100755
 done
-for f in changelog.d/TEMPLATE.md .github/workflows/changelog-check.yml .github/workflows/exec-permissions.yml helpers/split_lint_log.py; do
+for f in changelog.d/TEMPLATE.md .github/workflows/changelog-check.yml .github/workflows/exec-permissions.yml .github/workflows/duplicates.yml helpers/split_lint_log.py; do
   check "not executable: $f" "wrongly executable: $f" test ! -x "$loc/$f"
 done
 

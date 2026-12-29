@@ -1,8 +1,9 @@
 name: tests-sync
 
-# Tests of the helper syncing, one parallel job per test script. Called by
-# tests.yml, which passes the test names as a JSON array. The masked log of
-# every test goes to the folder sync/ of ci-results.
+# Tests of the helper syncing (scripts/sync-helpers.sh) on Linux and macOS, one parallel job per
+# test script and system. Called by tests.yml, which passes the test names as a JSON array. The
+# masked log of every test goes to the folder sync-linux or sync-macos of ci-results. The Windows
+# script scripts/sync-helpers.ps1 is tested on Windows by tests-setup-powershell.yml.
 
 on:
   workflow_call:
@@ -17,12 +18,18 @@ permissions:
 
 jobs:
   sync:
-    name: ${{ matrix.test }}
-    runs-on: ubuntu-latest
+    name: ${{ matrix.test }} on ${{ matrix.system }}
+    runs-on: ${{ matrix.runner }}
     strategy:
       fail-fast: false
       matrix:
+        runner: [ubuntu-latest, macos-latest]
         test: ${{ fromJSON(inputs.tests) }}
+        include:
+          - runner: ubuntu-latest
+            system: linux
+          - runner: macos-latest
+            system: macos
     steps:
       - uses: actions/checkout@v4
       - name: Run the test
@@ -36,6 +43,6 @@ jobs:
         if: ${{ always() }}
         uses: ./.github/actions/test-log
         with:
-          category: sync
+          category: sync-${{ matrix.system }}
           test: ${{ matrix.test }}
           status: ${{ job.status }}
