@@ -1,0 +1,74 @@
+name: tests-category
+
+# One reusable workflow for every category of tests (tests/categories.txt). Called by tests.yml,
+# which passes the test names and the systems as JSON. Every test script runs as its own job on
+# every system of its category, all at the same time. The label is the suffix of the job name
+# and the folder is the folder of ci-results that gets the masked log of the test. Every job
+# publishes its own log right after the test, so a queued runner never holds back the others.
+
+on:
+  workflow_call:
+    inputs:
+      tests:
+        description: JSON array of test script names
+        required: true
+        type: string
+      systems:
+        description: JSON array of objects with the runner, the job name label and the log folder
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  category:
+    name: ${{ matrix.test }}${{ matrix.system.label }}
+    runs-on: ${{ matrix.system.runner }}
+    permissions:
+      contents: write
+    defaults:
+      run:
+        shell: bash
+    strategy:
+      fail-fast: false
+      matrix:
+        system: ${{ fromJSON(inputs.systems) }}
+        test: ${{ fromJSON(inputs.tests) }}
+    steps:
+      - name: Keep the line endings of the repository
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run the test
+        env:
+          TEST: ${{ matrix.test }}
+        run: |
+          set -o pipefail
+          mkdir -p "${RUNNER_TEMP}/raw"
+          bash tests/run-all.sh --only "$TEST" 2>&1 | tee "${RUNNER_TEMP}/raw/${TEST}.raw"
+      - name: Mask the log and upload it
+        if: ${{ always() }}
+        uses: ./.github/actions/test-log
+        with:
+          category: ${{ matrix.system.folder }}
+          test: ${{ matrix.test }}
+          status: ${{ job.status }}
+      # Never for pull requests from forks, which get no write token. A failure to publish
+      # never changes the result of the test. The many jobs push at the same time, so the
+      # script gets more attempts.
+      - name: Publish the masked log on the ci-results branch
+        if: ${{ always() && github.event.pull_request.head.repo.full_name == github.repository }}
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CI_LOG_ATTEMPTS: 8
+          TEST: ${{ matrix.test }}
+          FOLDER: ${{ matrix.system.folder }}
+          COMMIT_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          bash helpers/publish-ci-log.sh "${RUNNER_TEMP}/logs" "Test log of ${TEST} in ${FOLDER} for ${COMMIT_SHA}"

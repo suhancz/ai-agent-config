@@ -1,0 +1,90 @@
+name: CI report
+
+# Publishes the masked logs of the lint run, the regression tests and the shebang mode test on the
+# ci-results branch. super-linter.yml includes it with `uses: ./.github/workflows/ci-report.yml`
+# after the other jobs, and grants contents: write; it passes the checked commit and the results.
+# The caller skips it for pull requests from forks, which get no write token.
+
+on:
+  workflow_call:
+    inputs:
+      sha:
+        description: The commit that was checked
+        required: true
+        type: string
+      lint-result:
+        description: Result of the lint job
+        required: true
+        type: string
+      test-result:
+        description: Result of the regression tests
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    name: Publish the masked logs on the ci-results branch
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      # The commit comes from the event itself and never from a job output.
+      - name: Check out the tested commit of a pull request for the publishing helper
+        if: ${{ github.event_name == 'pull_request' }}
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Check out the tested commit of a push or a manual run for the publishing helper
+        if: ${{ github.event_name != 'pull_request' }}
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Download the masked logs
+        uses: actions/download-artifact@v4
+        with:
+          pattern: '*-log'
+          path: result
+      - name: Add the masked logs to the ci-results branch history
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LINT_RESULT: ${{ inputs.lint-result }}
+          TEST_RESULT: ${{ inputs.test-result }}
+          COMMIT_SHA: ${{ inputs.sha }}
+          BRANCH_NAME: ${{ github.head_ref || github.ref_name }}
+          EVENT_NAME: ${{ github.event_name }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -eu
+          mkdir publish-files
+          header() {
+            echo "result of the lint job: ${LINT_RESULT}"
+            echo "result of the regression tests: ${TEST_RESULT}"
+            echo "tested commit: ${COMMIT_SHA}"
+            echo "branch: ${BRANCH_NAME}"
+            echo "event: ${EVENT_NAME}"
+            echo "run: ${RUN_URL}"
+            echo
+          }
+          # The regression suite of the helpers and the test of the mode check are the category unit
+          if [ -f result/test-log/test.log ]; then
+            mkdir -p publish-files/unit
+            { header; cat result/test-log/test.log; } > publish-files/unit/helpers.log
+          fi
+          if [ -f result/modes-test-log/test.log ]; then
+            mkdir -p publish-files/unit
+            { header; cat result/modes-test-log/test.log; } > publish-files/unit/modes.log
+          fi
+          if [ -f result/lint-log/lint.log ]; then
+            mkdir publish-files/lint
+            cp -R result/lint-log/. publish-files/lint/
+            rm -f publish-files/lint/lint.log
+            { header; cat result/lint-log/lint.log; } > publish-files/lint.log
+            # Files of an earlier lint run must not stay next to the new ones
+            export CI_LOG_CLEAN=lint
+          fi
+          bash helpers/publish-ci-log.sh publish-files "CI results of ${COMMIT_SHA}"

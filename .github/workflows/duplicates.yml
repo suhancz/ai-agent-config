@@ -1,0 +1,124 @@
+name: Duplicates
+
+# jscpd limits the duplicated code to 5 percent for the whole repository and for every folder and
+# every parent folder of it (a/b/c, a/b and a), so that the duplicates of one folder do not hide
+# behind the rest. A repeated block is removed by one shared copy, never by a higher limit or an
+# ignore entry. The config .github/linters/.jscpd.json sets the formats and paths; without it
+# jscpd runs with its defaults. This workflow has no triggers of its own: the lint workflow of the
+# repository includes it as a job with `uses: ./.github/workflows/duplicates.yml` and
+# `permissions: contents: write` for the report, and it can be started by hand. Other repositories
+# get this file and the config from the helper sync. The sync scripts:
+# https://github.com/suhancz/ai-agent-config/blob/main/scripts/sync-helpers.sh
+# https://github.com/suhancz/ai-agent-config/blob/main/scripts/sync-helpers.ps1
+
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: duplicates-${{ github.event_name }}-${{ github.event.pull_request.head.repo.full_name || github.repository }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  duplicates:
+    name: Limit the duplicates of every folder to 5 percent
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out the commit
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Run jscpd for the repository and for every folder
+        shell: bash
+        run: |
+          set +e
+          status=0
+          config_args=()
+          if [[ -f .github/linters/.jscpd.json ]]; then
+            config_args=(--config .github/linters/.jscpd.json)
+          fi
+          mapfile -t folders < <(
+            git ls-files -z | xargs -0 -n1 dirname | sort -u | awk '
+              $0 != "." {
+                n = split($0, part, "/"); path = ""
+                for (i = 1; i <= n; i++) {
+                  path = (i == 1 ? part[i] : path "/" part[i]); print path
+                }
+              }' | sort -u
+          )
+          : > jscpd-folders.log
+          for folder in . "${folders[@]}"; do
+            printf '=== jscpd: %s (threshold 5) ===\n' "${folder}" | tee -a jscpd-folders.log
+            npx --yes jscpd "${config_args[@]}" --threshold 5 "${folder}" 2>&1 | tee -a jscpd-folders.log
+            if [[ "${PIPESTATUS[0]}" -ne 0 ]]; then
+              status=1
+            fi
+          done
+          exit "${status}"
+      - name: Mask and collect the log
+        if: ${{ always() }}
+        shell: bash
+        # Only the masked log is uploaded; if masking fails, nothing of the raw log is published
+        run: |
+          set +e
+          mkdir -p duplicates-result
+          if [[ ! -f jscpd-folders.log ]]; then
+            echo 'no jscpd output' > jscpd-folders.log
+          fi
+          if ! bash helpers/mask-log.sh < jscpd-folders.log > duplicates-result/duplicates.log; then
+            echo 'masking failed, log withheld' > duplicates-result/duplicates.log
+          fi
+          exit 0
+      - name: Upload the masked log
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: duplicates-log
+          path: duplicates-result
+          if-no-files-found: warn
+
+  report:
+    name: Publish the duplicates log on the ci-results branch
+    needs: duplicates
+    # Pull requests from forks only get a read-only token; cancelled (superseded) runs publish nothing
+    if: ${{ !cancelled() && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out the checked commit for the publishing helper
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Download the masked log
+        uses: actions/download-artifact@v4
+        with:
+          name: duplicates-log
+          path: result
+      - name: Add the log to the ci-results branch history
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DUPLICATES_RESULT: ${{ needs.duplicates.result }}
+          COMMIT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          BRANCH_NAME: ${{ github.head_ref || github.ref_name }}
+          EVENT_NAME: ${{ github.event_name }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -eu
+          mkdir -p publish-files/workflows
+          {
+            echo "result of the duplicates job: ${DUPLICATES_RESULT}"
+            echo "checked commit: ${COMMIT_SHA}"
+            echo "branch: ${BRANCH_NAME}"
+            echo "event: ${EVENT_NAME}"
+            echo "run: ${RUN_URL}"
+            echo
+            cat result/duplicates.log
+          } > publish-files/workflows/duplicates.log
+          bash helpers/publish-ci-log.sh publish-files "Duplicates results of ${COMMIT_SHA}"

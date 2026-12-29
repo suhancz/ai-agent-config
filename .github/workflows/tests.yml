@@ -1,9 +1,10 @@
 name: tests
 
-# One reusable workflow per category of tests (tests/categories.txt). Every
-# test script runs as its own job, all at the same time. The job tests is the
-# gate and keeps the name of the check that was there before. The job report
-# adds the masked logs to ci-results, one folder per category.
+# One call of the reusable workflow tests-category.yml per category of tests
+# (tests/categories.txt). Every test script runs as its own job, all at the same
+# time, on the systems of its category, and publishes its masked log to ci-results
+# (one folder per category and system) as soon as it ends. The job tests is the
+# gate and keeps the name of the check that was there before.
 
 on:
   pull_request:
@@ -49,39 +50,57 @@ jobs:
 
   changelog:
     needs: plan
-    uses: ./.github/workflows/tests-changelog.yml
+    uses: ./.github/workflows/tests-category.yml
+    permissions:
+      contents: write
     with:
       tests: ${{ needs.plan.outputs.changelog }}
+      systems: '[{"runner":"ubuntu-latest","label":"","folder":"changelog"}]'
 
   exec-perms:
     needs: plan
-    uses: ./.github/workflows/tests-exec-perms.yml
+    uses: ./.github/workflows/tests-category.yml
+    permissions:
+      contents: write
     with:
       tests: ${{ needs.plan.outputs.exec_perms }}
+      systems: '[{"runner":"ubuntu-latest","label":"","folder":"exec-perms"}]'
 
   sync:
     needs: plan
-    uses: ./.github/workflows/tests-sync.yml
+    uses: ./.github/workflows/tests-category.yml
+    permissions:
+      contents: write
     with:
       tests: ${{ needs.plan.outputs.sync }}
+      systems: '[{"runner":"ubuntu-latest","label":" on linux","folder":"sync-linux"},{"runner":"macos-15","label":" on macos","folder":"sync-macos"}]'
 
   setup-unix:
     needs: plan
-    uses: ./.github/workflows/tests-setup-unix.yml
+    uses: ./.github/workflows/tests-category.yml
+    permissions:
+      contents: write
     with:
       tests: ${{ needs.plan.outputs.setup_unix }}
+      systems: '[{"runner":"ubuntu-latest","label":" on linux","folder":"setup-linux"},{"runner":"macos-15","label":" on macos","folder":"setup-macos"}]'
 
   setup-powershell:
     needs: plan
-    uses: ./.github/workflows/tests-setup-powershell.yml
+    uses: ./.github/workflows/tests-category.yml
+    permissions:
+      contents: write
     with:
       tests: ${{ needs.plan.outputs.setup_powershell }}
+      systems: '[{"runner":"windows-latest","label":" on windows","folder":"setup-windows"}]'
 
   masking:
     needs: plan
-    uses: ./.github/workflows/tests-masking.yml
+    uses: ./.github/workflows/tests-category.yml
+    permissions:
+      contents: write
     with:
       tests: ${{ needs.plan.outputs.masking }}
+      systems: '[{"runner":"ubuntu-latest","label":" on linux","folder":"masking-linux"},{"runner":"macos-15","label":" on macos","folder":"masking-macos"}]'
 
   tests:
     needs: [plan, changelog, exec-perms, sync, setup-unix, setup-powershell, masking]
@@ -96,33 +115,3 @@ jobs:
           for r in $RESULTS; do
             [ "$r" = success ] || { echo "::error::a job did not succeed: $r"; exit 1; }
           done
-
-  report:
-    needs: [changelog, exec-perms, sync, setup-unix, setup-powershell, masking]
-    # Never for pull requests from forks, which get no write token. A failure
-    # to publish never changes the result of the tests.
-    if: ${{ !cancelled() && github.event.pull_request.head.repo.full_name == github.repository }}
-    continue-on-error: true
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Download the masked test logs
-        uses: actions/download-artifact@v4
-        with:
-          pattern: tests-log-*
-          merge-multiple: true
-          path: publish-files
-      - name: Add the masked test logs to the ci-results branch history
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          COMMIT_SHA: ${{ github.event.pull_request.head.sha }}
-        run: |
-          set -eu
-          mkdir -p publish-files
-          find publish-files -type f | sort
-          bash helpers/publish-ci-log.sh publish-files "Test logs of ${COMMIT_SHA}"

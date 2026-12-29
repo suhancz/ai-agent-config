@@ -1,8 +1,10 @@
 # category  test-script
 # Every tests/test-*.sh and tests/test-*.ps1 is listed exactly once. tests/run-all.sh --plan
 # fails when one is missing, listed twice or not found, and builds the CI
-# matrix of each category from this list. The two memory setup tests check two
-# different scripts, setup.sh on Linux and macOS and setup.ps1 on Windows.
+# matrix of each category from this list. The PowerShell tests run on Windows:
+# the memory setup test checks setup.ps1, and test-sync-helpers.ps1 checks
+# scripts/sync-helpers.ps1. The bash tests run on Linux and macOS: setup.sh and
+# scripts/sync-helpers.sh.
 changelog         test-compile-changelog.sh
 changelog         test-fold-changelog.sh
 changelog         test-fold-and-push.sh
@@ -10,4 +12,5 @@ exec-perms        test-fix-exec-perms.sh
 sync              test-sync-helpers.sh
 setup-unix        test-memory-setup.sh
 setup-powershell  test-memory-setup.ps1
+setup-powershell  test-sync-helpers.ps1
 masking           test-mask-log.sh
