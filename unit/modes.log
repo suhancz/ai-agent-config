@@ -1,7 +1,7 @@
 result of the lint job: success
 result of the regression tests: success
-tested commit: 858299ab19f2e3b12a26fe0e2f7b1e0949cf2b27
+tested commit: 48d8a03e0b1fafc7cbd8a2d211fbd5eaeca1a900
 branch: docs/linter-lessons-release
-event: push
-run: https://github.com/suhancz/ai-agent-config/actions/runs/52445615704
+event: pull_request
+run: https://github.com/suhancz/ai-agent-config/actions/runs/52446180001
 
