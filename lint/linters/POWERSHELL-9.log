@@ -5,37 +5,37 @@ exit: 11
 
 RuleName                            Severity     ScriptName Line  Message
 --------                            --------     ---------- ----  -------
-PSAvoidUsingPositionalParameters    Information  test-sync- 126   Cmdlet 'Test-Case' has positional parameter. Please us
+PSAvoidUsingPositionalParameters    Information  test-sync- 129   Cmdlet 'Test-Case' has positional parameter. Please us
                                                  helpers.ps       e named parameters instead of positional parameters wh
                                                  1                en calling a command.
-PSAvoidUsingPositionalParameters    Information  test-sync- 132   Cmdlet 'Test-Case' has positional parameter. Please us
+PSAvoidUsingPositionalParameters    Information  test-sync- 135   Cmdlet 'Test-Case' has positional parameter. Please us
                                                  helpers.ps       e named parameters instead of positional parameters wh
                                                  1                en calling a command.
-PSAvoidUsingPositionalParameters    Information  test-sync- 138   Cmdlet 'Test-Case' has positional parameter. Please us
+PSAvoidUsingPositionalParameters    Information  test-sync- 141   Cmdlet 'Test-Case' has positional parameter. Please us
                                                  helpers.ps       e named parameters instead of positional parameters wh
                                                  1                en calling a command.
-PSAvoidUsingPositionalParameters    Information  test-sync- 142   Cmdlet 'Test-Case' has positional parameter. Please us
-                                                 helpers.ps       e named parameters instead of positional parameters wh
-                                                 1                en calling a command.
-PSAvoidUsingPositionalParameters    Information  test-sync- 147   Cmdlet 'Test-Case' has positional parameter. Please us
+PSAvoidUsingPositionalParameters    Information  test-sync- 145   Cmdlet 'Test-Case' has positional parameter. Please us
                                                  helpers.ps       e named parameters instead of positional parameters wh
                                                  1                en calling a command.
 PSAvoidUsingPositionalParameters    Information  test-sync- 150   Cmdlet 'Test-Case' has positional parameter. Please us
                                                  helpers.ps       e named parameters instead of positional parameters wh
                                                  1                en calling a command.
-PSAvoidUsingPositionalParameters    Information  test-sync- 154   Cmdlet 'Test-Case' has positional parameter. Please us
+PSAvoidUsingPositionalParameters    Information  test-sync- 153   Cmdlet 'Test-Case' has positional parameter. Please us
                                                  helpers.ps       e named parameters instead of positional parameters wh
                                                  1                en calling a command.
-PSAvoidUsingPositionalParameters    Information  test-sync- 155   Cmdlet 'Test-Case' has positional parameter. Please us
+PSAvoidUsingPositionalParameters    Information  test-sync- 157   Cmdlet 'Test-Case' has positional parameter. Please us
                                                  helpers.ps       e named parameters instead of positional parameters wh
                                                  1                en calling a command.
-PSAvoidUsingPositionalParameters    Information  test-sync- 163   Cmdlet 'Test-Case' has positional parameter. Please us
+PSAvoidUsingPositionalParameters    Information  test-sync- 158   Cmdlet 'Test-Case' has positional parameter. Please us
                                                  helpers.ps       e named parameters instead of positional parameters wh
                                                  1                en calling a command.
-PSAvoidUsingPositionalParameters    Information  test-sync- 164   Cmdlet 'Test-Case' has positional parameter. Please us
+PSAvoidUsingPositionalParameters    Information  test-sync- 166   Cmdlet 'Test-Case' has positional parameter. Please us
                                                  helpers.ps       e named parameters instead of positional parameters wh
                                                  1                en calling a command.
-PSAvoidUsingPositionalParameters    Information  test-sync- 165   Cmdlet 'Test-Case' has positional parameter. Please us
+PSAvoidUsingPositionalParameters    Information  test-sync- 167   Cmdlet 'Test-Case' has positional parameter. Please us
+                                                 helpers.ps       e named parameters instead of positional parameters wh
+                                                 1                en calling a command.
+PSAvoidUsingPositionalParameters    Information  test-sync- 168   Cmdlet 'Test-Case' has positional parameter. Please us
                                                  helpers.ps       e named parameters instead of positional parameters wh
                                                  1                en calling a command.
 
