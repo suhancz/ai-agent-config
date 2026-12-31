@@ -16,3 +16,12 @@ Part of the all-agent contract in [all-agents.instructions.md](all-agents.instru
 - Log commit headers: the header (first line) of every commit on a log branch ends with the branch that the logged run tested, in parentheses, for example `Full build results of 8254b09 (feature/release-2.8)`. Several branches publish to the same files on the log branch, so the header is how an agent or a person tells their runs apart in its history, and a run that a later run overwrote stays findable. `helpers/publish-ci-log.sh` adds the branch from `CI_LOG_RUN_BRANCH`, or from `GITHUB_HEAD_REF` or `GITHUB_REF_NAME` when that is not set, and never adds it twice. An agent that commits to a log branch by hand, or a repository with its own publishing script, writes the branch into the header the same way.
 - Actions that an agent takes outside CI are not covered by this section. Do not add the log branch to a work repository.
 - This applies to work in every repository and project, including those whose own instructions do not mention it.
+
+## Print progress as it runs
+
+- Every current and successor agent makes every workflow, job, and test or helper script that it writes or changes print its progress while it runs, as a standing user preference. A run must never look stalled: a silent gap in a log cannot be told from a hang.
+- Before each step, print what the step is about to do, with the time, for example `##### step: install the packages (12:03:41)`. Print the command it runs and its result, and a closing line that says whether every check passed.
+- A step that can be quiet for more than about 10 seconds, such as a package install, a download, an image build, or waiting for a service, prints a heartbeat line every 10 seconds, with the elapsed time and the command, until it ends. Many tools print no progress when their output is not a terminal, so do not rely on the tool. The heartbeat keeps the exit status of the command it wraps.
+- The log excerpts and report patterns of the workflow keep these lines, so that the progress is also readable in the logs on `ci-results`.
+- A test checks that a script announces its steps and that the excerpt keeps them. When a run looks stalled, add the missing progress lines in the same task; a longer timeout is not an answer.
+- This applies to work in every repository and project, including those whose own instructions do not mention it.
