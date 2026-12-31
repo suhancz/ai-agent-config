@@ -2,11 +2,11 @@ result of the lint job: success
 result of the regression tests: success
 tested commit: 69e549632459f253648dc2854decbf7617b5574e
 branch: feature/ci-progress-logs
-event: push
-run: https://github.com/suhancz/ai-agent-config/actions/runs/52891888791
+event: pull_request
+run: https://github.com/suhancz/ai-agent-config/actions/runs/52891933179
 
 === Excerpt: failures and recap ===
-82:Ran 55 tests in 0.940s
+82:Ran 55 tests in 1.270s
 84:OK
 
 === Full log (masked) ===
@@ -91,6 +91,6 @@ test_targets_are_confirmed_or_not (test_split_lint_log.SplitLintLogTest.test_tar
 A target is confirmed by the command lines that name it. ... ok
 
 ----------------------------------------------------------------------
-Ran 55 tests in 0.940s
+Ran 55 tests in 1.270s
 
 OK

@@ -2,6 +2,6 @@ result of the lint job: success
 result of the regression tests: success
 tested commit: 69e549632459f253648dc2854decbf7617b5574e
 branch: feature/ci-progress-logs
-event: push
-run: https://github.com/suhancz/ai-agent-config/actions/runs/52891888791
+event: pull_request
+run: https://github.com/suhancz/ai-agent-config/actions/runs/52891933179
 
