@@ -1,8 +1,8 @@
 result of the test: success
 test: test-sync-helpers.sh
 category: sync-linux
-commit: db09b1b9d380425a4d123e949d2157e9fa0f3985
-run: https://github.com/suhancz/ai-agent-config/actions/runs/52448979274
+commit: 69e549632459f253648dc2854decbf7617b5574e
+run: https://github.com/suhancz/ai-agent-config/actions/runs/52891933025
 
 ::group::test-sync-helpers.sh
 ok   - sync-helpers.sh and this test list the same files
